@@ -39204,6 +39204,27 @@
    "type": "preference",
    "updatedAt": "2026-11-23T22:01:31.884Z",
    "version": 1
+  },
+  {
+   "concepts": [],
+   "content": "OpenCode desktop (v2.4.1, ai.opencode.desktop) reads provider API credentials from the SQLite DB %USERPROFILE%\\.local\\share\\opencode\\opencode.db, table `credential` (id, integration_id, label, value JSON {type:'key',key:'<token>'}). The legacy auth.json and opencode.jsonc options.apiKey are IGNORED when a credential row exists — updating only those files leaves stale tokens causing 401s. Fix: UPDATE credential SET value WHERE integration_id='<provider>' (node >=22 has node:sqlite DatabaseSync). Diagnose such mismatches by logging-proxy + decoding JWT payload jti to see which token is actually sent.",
+   "createdAt": "2026-11-25T09:27:03.981Z",
+   "files": [],
+   "id": "mem_mwvx6h59_93b4f0e2a9df",
+   "isLatest": true,
+   "kbAuthor": "accc0068",
+   "origin": {
+    "capturedAt": "2026-11-25T09:27:03.981Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "OpenCode desktop (v2.4.1, ai.opencode.desktop) reads provider API credentials fr",
+   "type": "fact",
+   "updatedAt": "2026-11-25T09:27:03.981Z",
+   "version": 1
   }
  ],
  "observations": {
