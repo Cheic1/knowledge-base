@@ -39252,6 +39252,33 @@
    "type": "preference",
    "updatedAt": "2026-12-02T19:15:05.123Z",
    "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-my-knowledge-base/memory/MEMORY.md]\n- [Servizi mini PC di casa](home-server-services.md) — porte, percorsi, OpenCode Manager\n- [Pubblica sempre su CTM](feedback-publish-via-ctm.md) — niente solo-Tailscale per i nuovi servizi\n- [Telefono Xiaomi in HA](ha-xiaomi-phone.md) — nome notify mobile_app_xiaomi12, si rompe se l'app si ri-registra",
+   "createdAt": "2026-12-02T19:30:04.424Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-my-knowledge-base/memory/MEMORY.md"
+   ],
+   "id": "mem_mx6isvi5_a4cb07471685",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-02T19:30:04.424Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-my-knowledge-base/memory/MEMORY.",
+   "type": "preference",
+   "updatedAt": "2026-12-02T19:30:04.424Z",
+   "version": 1
   }
  ],
  "observations": {
