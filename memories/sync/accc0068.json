@@ -39225,6 +39225,60 @@
    "type": "fact",
    "updatedAt": "2026-11-25T09:27:03.981Z",
    "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-my-knowledge-base/memory/ha-xiaomi-phone.md]\nXiaomi 12 Lite (modello 2203129G) è nel companion app di HA. Il 2026-12-02 è stato ri-registrato col nome \"Xiaomi12\": servizio legacy `notify.mobile_app_xiaomi12`, entità `notify.xiaomi12`, tracker `device_tracker.2203129g` (usato da person.francesco_maggiulli). I tracker `device_tracker.xiaomi_12_lite(_2)` sono del router/Deco, non dell'app.\n\nDue automazioni chiamano il servizio legacy per nome (Riassunto chat: notifica, Tapo persona in casa, ~righe 954/990 di automations.yaml): ogni volta che l'app si ri-registra con un nome diverso si rompono (\"Action notify.mobile_app_xxx not found\"). Già successo 16-23/11 (nome \"Xiaomi\") e 02/12 (corretto in xiaomi12, backup automations.yaml.bak-20261202).\n\n**Why:** il nome dispositivo nell'app cambia il nome del servizio notify.\n**How to apply:** se le notifiche al telefono smettono, controlla il titolo dell'entry mobile_app in core.config_entries e allinea le automazioni. Nessun token API HA sul server: per ricaricare serve `docker restart -t 60 homeassistant`. Collegato a [[home-server-services]].",
+   "createdAt": "2026-12-02T19:15:05.123Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-my-knowledge-base/memory/ha-xiaomi-phone.md"
+   ],
+   "id": "mem_mx6i9lmb_7937ee73fc63",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-02T19:15:05.123Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-my-knowledge-base/memory/ha-xiao",
+   "type": "preference",
+   "updatedAt": "2026-12-02T19:15:05.123Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-my-knowledge-base/memory/MEMORY.md]\n- [Servizi mini PC di casa](home-server-services.md) — porte, percorsi, OpenCode Manager\n- [Pubblica sempre su CTM](feedback-publish-via-ctm.md) — niente solo-Tailscale per i nuovi servizi\n- [Telefono Xiaomi in HA](ha-xiaomi-phone.md) — nome notify mobile_app_xiaomi12, si rompe se l'app si ri-registra",
+   "createdAt": "2026-12-02T19:30:04.424Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-my-knowledge-base/memory/MEMORY.md"
+   ],
+   "id": "mem_mx6isvi5_a4cb07471685",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-02T19:30:04.424Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-my-knowledge-base/memory/MEMORY.",
+   "type": "preference",
+   "updatedAt": "2026-12-02T19:30:04.424Z",
+   "version": 1
   }
  ],
  "observations": {
