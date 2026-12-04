@@ -39336,6 +39336,33 @@
    "type": "preference",
    "updatedAt": "2026-12-04T21:15:03.579Z",
    "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/iptv-epg-setup.md]\n32LK6200 TV): Italia 1 primary stream 1254 \"UHD\" (verified h264 on 10-30) had become HEVC 1080p at the provider -> TV reports VideoCodecNotSupported -> software HEVC->libx264 at 0.39x -> stalls. Fix: Italia 1 (channel 15) order swapped so 1466 \"HD ◉\" (h264 720p) is first (backup dispatcharr_channelstream_italia1_backup_2026-12-04.txt); deleted HEVC-tagged probes in /cache/mediainfo. Lesson: provider codecs drift; the LG TV client cannot take HEVC, so any channel whose first stream turns HEVC will stutter. Check `stream_stats.video_codec` in dispatcharr_channels_stream and the Jellyfin /Sessions TranscodeReasons.\n- 2026-12-05 follow-up (Sky Cinema Family stalls): (1) Litefin 2.10 leaks live streams: consumer count goes 3,4,5 (opens 2-3x per play, closes once), so Jellyfin kept Italia 1 open ~2 h after he left it; zapping to Family meant 2 provider connections -> both failed over repeatedly. Italia 1 reorder never took effect because he re-entered the leaked shared stream. (2) Provider moved many streams to HEVC (Family 1313 \"4K\" now HEVC 720p; Dispatcharr stream_stats are stale, still say h264). Transcode HEVC 720p -> x264 ran 0.8x with preset auto; set EncoderPreset=ultrafast via API (backup /DATA/AppData/arr/jellyfin_encoding_backup_2026-12-05.xml). (3) Wrote /home/francesco/livetv-test/livetv_watchdog.py (stops Dispatcharr channels whose clients are only Jellyfin and that no Jellyfin session plays for 90 s, via ChannelService.stop_channel in manage.py shell; Jellyfin then drops its SharedHttpStream on EOF). Installing it as user service livetv-watchdog.service was blocked pending his OK.",
+   "createdAt": "2026-12-04T23:45:04.728Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/iptv-epg-setup.md"
+   ],
+   "id": "mem_mx9msip2_0a5c3899e2ec",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-04T23:45:04.728Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/iptv-epg-setup.md]\n32",
+   "type": "preference",
+   "updatedAt": "2026-12-04T23:45:04.728Z",
+   "version": 1
   }
  ],
  "observations": {
