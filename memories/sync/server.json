@@ -39349,7 +39349,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/iptv-epg-setup.md"
    ],
    "id": "mem_mx9msip2_0a5c3899e2ec",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-04T23:45:04.728Z",
@@ -39362,6 +39362,63 @@
    "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/iptv-epg-setup.md]\n32",
    "type": "preference",
    "updatedAt": "2026-12-04T23:45:04.728Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/iptv-epg-setup.md]\n32LK6200 TV): Italia 1 primary stream 1254 \"UHD\" (verified h264 on 10-30) had become HEVC 1080p at the provider -> TV reports VideoCodecNotSupported -> software HEVC->libx264 at 0.39x -> stalls. Fix: Italia 1 (channel 15) order swapped so 1466 \"HD ◉\" (h264 720p) is first (backup dispatcharr_channelstream_italia1_backup_2026-12-04.txt); deleted HEVC-tagged probes in /cache/mediainfo. Lesson: provider codecs drift; the LG TV client cannot take HEVC, so any channel whose first stream turns HEVC will stutter. Check `stream_stats.video_codec` in dispatcharr_channels_stream and the Jellyfin /Sessions TranscodeReasons.\n- 2026-12-05 follow-up (Sky Cinema Family stalls): (1) Litefin 2.10 leaks live streams: consumer count goes 3,4,5 (opens 2-3x per play, closes once), so Jellyfin kept Italia 1 open ~2 h after he left it; zapping to Family meant 2 provider connections -> both failed over repeatedly. Italia 1 reorder never took effect because he re-entered the leaked shared stream. (2) Provider moved many streams to HEVC (Family 1313 \"4K\" now HEVC 720p; Dispatcharr stream_stats are stale, still say h264). Transcode HEVC 720p -> x264 ran 0.8x with preset auto; set EncoderPreset=ultrafast via API (backup /DATA/AppData/arr/jellyfin_encoding_backup_2026-12-05.xml). (3) Wrote /home/francesco/livetv-test/livetv_watchdog.py (stops Dispatcharr channels whose clients are only Jellyfin and that no Jellyfin session plays for 90 s, via ChannelService.stop_channel in manage.py shell; Jellyfin then drops its SharedHttpStream on EOF). Installed 2026-12-05 with his OK as user service livetv-watchdog.service (enabled; logs: journalctl --user -u livetv-watchdog).\n- 2026-12-05 at his request (\"metti come primo HD\"): 33 channels reordered so the HD (h264 720p) stream is first; channels without an HD variant got the plain-named stream first; REALTIME kept UHD (h264); Sky Cinema Due +24 HD is HEVC, untouched. Backup of all orders: /DATA/AppData/arr/dispatcharr_channelstream_backup_2026-12-05.txt. Spot probes 1621/1479/1435 = h264 1280x720. UHD/4K labels now often HEVC -> transcode on the LG TV, so HD-first is the standing preference.",
+   "createdAt": "2026-12-05T13:30:03.727Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/iptv-epg-setup.md"
+   ],
+   "id": "mem_mxag9gax_f8cbd61e0160",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-05T13:30:03.727Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mx9msip2_0a5c3899e2ec",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mx9msip2_0a5c3899e2ec"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/iptv-epg-setup.md]\n32",
+   "type": "preference",
+   "updatedAt": "2026-12-05T13:30:03.727Z",
+   "version": 2
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/streamingcommunity-teldrive.md]\n- \"teldrove\" = Teldrive (Telegram storage). rclone mount teldrive:/Media -> /DATA/AppData/Media/teldrive (ro, user service teldrive-media), used by Jellyfin.\n- StreamingCommunity panel: compose in /DATA/AppData/streamingcommunity-downloader, runs as 1000, volume nfs_storage = /DATA/AppData/Film -> /app/videos; registry in panel/panel.db table library_folder (missing_since; forgotten after 30 days).\n- ~/teldrive/scripts/move-films.sh (timer 03:10) rclone-moves Film/ and SerieTV/ to teldrive:/Media, so the panel sees folders as missing.\n- FIXED 2026-11-12: user service ~/.config/systemd/user/sc-videos-union.service (mergerfs /DATA/AppData/Film=RW:/DATA/AppData/Media/teldrive=NC -> /DATA/AppData/streamingcommunity-downloader/videos). Compose now binds that dir to /app/videos (backup docker-compose.yml.bak-20261112).\n- Pitfall: a FUSE remount on the exact bind source is NOT seen by the running container (ENOTCONN) even with rslave, so the unit's ExecStartPost restarts the container. Mountpoint must stay writable by francesco (fusermount needs it).\n- Panel reconcile can be forced: curl -X POST http://localhost:7028/api/library/reconcile\n\nRelated: [[iptv-epg-setup]]\n- 2026-12-05 \"non vedo Modern Family\" on Jellyfin: the jellyfin container (recreated 2026-12-04 19:06 UTC by an unknown action) had NO /Media mount at all -> \"Could not find file /Media/teldrive/...\". Plain `docker compose up -d` said Running and changed nothing; `docker compose up -d --force-recreate` in /DATA/AppData/jellyfin restored it. Check with `docker inspect jellyfin --format '{{range .Mounts}}{{.Destination}} {{end}}'` (the rslave bind shows in Mounts, not HostConfig.Binds).",
+   "createdAt": "2026-12-05T13:30:03.957Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/streamingcommunity-teldrive.md"
+   ],
+   "id": "mem_mxag9gkn_d37ed36bb555",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-05T13:30:03.957Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/streamingcommunity-te",
+   "type": "preference",
+   "updatedAt": "2026-12-05T13:30:03.957Z",
    "version": 1
   }
  ],
