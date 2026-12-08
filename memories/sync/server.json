@@ -39420,6 +39420,33 @@
    "type": "preference",
    "updatedAt": "2026-12-05T13:30:03.957Z",
    "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/iptv-epg-setup.md]\n## Jellyfin version (2026-12-08)\nCompose in /DATA/AppData/jellyfin pins a version tag (not :latest). Upgraded 12.1 → 12.4 (latest stable). Backup: /DATA/AppData/jellyfin/config-backup-20261208-v12.1.tgz (config without metadata, 1.1G) + docker-compose.yml.bak-20261208. ffmpeg wrapper still works on 12.4. Docker Hub \"2026…\" numeric tags are unstable builds, ignore them.",
+   "createdAt": "2026-12-08T12:30:09.054Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/iptv-epg-setup.md"
+   ],
+   "id": "mem_mxeofyoj_3d2f7173df59",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-08T12:30:09.054Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/iptv-epg-setup.md]\n##",
+   "type": "preference",
+   "updatedAt": "2026-12-08T12:30:09.054Z",
+   "version": 1
   }
  ],
  "observations": {
