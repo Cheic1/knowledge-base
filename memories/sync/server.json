@@ -39447,6 +39447,33 @@
    "type": "preference",
    "updatedAt": "2026-12-08T12:30:09.054Z",
    "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/server-audit-2026-11.md]\n## 2026-12-09: \"riavvio\" delle 7\nNessun reboot vero (uptime 44 gg). apt-daily-upgrade ~06:58 + unattended-upgrades (libc6/dbus/kernel) → needrestart riavvia quasi tutti i servizi alle 07:00 (containerd, ssh, NoMachine, gnome-remote-desktop, smbd): sembra un riavvio. Automatic-Reboot è false. reboot-required pendente (kernel 6.8.0-155, gnome-shell). Proposto spostare orario/needrestart in modalità list; in attesa di risposta.\nSchede terminale sul PC di Francesco: probabile Orca (orcad in ~/.orca-remote sul server, avviato dall'app Orca sul suo PC).",
+   "createdAt": "2026-12-09T21:00:04.097Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/server-audit-2026-11.md"
+   ],
+   "id": "mem_mxgm3klh_bedd634b7605",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-09T21:00:04.097Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/server-audit-2026-11.",
+   "type": "preference",
+   "updatedAt": "2026-12-09T21:00:04.097Z",
+   "version": 1
   }
  ],
  "observations": {
