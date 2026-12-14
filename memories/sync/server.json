@@ -39601,7 +39601,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md"
    ],
    "id": "mem_mxnsdgmc_58a6c584e065",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-14T21:30:06.280Z",
@@ -39658,7 +39658,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/teldrive-updates.md"
    ],
    "id": "mem_mxnswrqw_ef65b4106305",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-14T21:45:07.227Z",
@@ -39672,6 +39672,66 @@
    "type": "preference",
    "updatedAt": "2026-12-14T21:45:07.227Z",
    "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EPG setup](iptv-epg-setup.md) — Dispatcharr→Jellyfin chain, EPG sources, pitfalls, ffmpeg wrapper fix for live TV freeze/loop\n- [Server audit Nov 2026](server-audit-2026-11.md) — CPU hogs (hermes-webui loop, crowdsec healthcheck, GNOME), disk 87%, half-done folder migration\n- [Immich](immich.md) — stack foto in /DATA/AppData/immich-app, stato e cose da chiudere\n- [StreamingCommunity + Teldrive](streamingcommunity-teldrive.md) — panel loses moved files; mergerfs union fix (done 2026-11-12)\n- [HA Diorama 3D](home-assistant-diorama.md) — Casa 3D view, floor plan from Drive, Diorama config schema\n- [VidBee](vidbee.md) — downloader on 3010/3110, yt-dlp Alpine wrapper fix, no transcription in Docker, publish via CTM\n- [WhatsApp lettore](whatsapp-lettore.md) — read-only whatsmeow reader in secondbrain, login via QR from his terminal, 14-day purge, pending send/scope decisions\n- [Tuya local](tuya-local.md) — tuya_local fix Luce Camera, pending Smart IR/battery, how to edit root-owned HA storage\n- [Jarvis HA](jarvis-ha.md) — brain-mcp :8765, HA token file, agent/pipeline config via API, pending items\n- [Sono a casa → Emma](sono-a-casa-emma.md) — HA event + host service sends WhatsApp on arrival, guard vs flappy trackers, prova/attivo switch\n- [Khoj](khoj.md) — AI assistant on secondbrain notes, khoj.cheic2.it, local e5 embeddings, pending cron + CF Access\n- [Agent Reach](agent-reach.md) — internet/social CLI for agents, channel status, Reddit 403 + YouTube 429 pitfalls\n- [Teldrive updates](teldrive-updates.md) — never apply without consent; upgraded to :latest (2.0.19) 2026-12-14, rollback assets, rclone switch pending",
+   "createdAt": "2026-12-14T21:50:33.113Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md"
+   ],
+   "id": "mem_mxnt3r3x_0f370656eecc",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-14T21:50:33.113Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxnsdgmc_58a6c584e065",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxnsdgmc_58a6c584e065"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EP",
+   "type": "preference",
+   "updatedAt": "2026-12-14T21:50:33.113Z",
+   "version": 14
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/teldrive-updates.md]\n- User rule (2026-12-09): check teldrive updates but NEVER apply them without Francesco's explicit consent.\n- Checked 2026-12-14: server runs ghcr.io/tgdrive/teldrive:v2 (pre-release, built 2026-10-04, rev 9194da3), compose at /DATA/AppData/storage/teldrive. Upstream rewrote main on 2026-10-10 (2.0.0) and dropped the `:v2` tag (no `latest` either); latest 2.0.19 (2026-12-13). Upgrade = pin `ghcr.io/tgdrive/teldrive:<ver>`, new config format, one-way DB migration; release notes only cover v1→2.0, not pre-release v2→2.0, so pg_dump + test first.\n- rclone fork tgdrive/rclone now has official release v1.76.1 with the teldrive v2 backend (could replace the local build in ~/teldrive/bin, built from 5895a84).\n- 2026-12-14: verified the DB is at migration 7 and 2.0.19 migrations 1-7 are byte-identical to the installed ones (only 8-16 to apply; config keys unchanged; legacy v1 migration won't retrigger). `migrate down` rolls back ONE app migration per call, not River. Plan in ~/teldrive/PIANO-AGGIORNAMENTO-2.0.19.md (backup → clone test with `migrate up` only, never `run` on a clone since it touches real Telegram → upgrade → rollback via dump; rclone separately). DONE 2026-12-14 22:45 CET with user consent: compose now `ghcr.io/tgdrive/teldrive:latest` (user wants latest; = 2.0.19 at that time), DB at migration 16, all smoke tests OK (web, lsf, cat, upload/check, mount, Jellyfin). Rollback assets: image `teldrive-local:prerelease-9194da3`, dump+config in ~/teldrive/backups/pre-2.0.19-20261214/. `latest` exists on ghcr despite 2.0.0 notes. rclone fork v1.76.1 switch (phase 4) not done yet.\n\nRelated: [[streamingcommunity-teldrive]]",
+   "createdAt": "2026-12-14T21:50:33.300Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/teldrive-updates.md"
+   ],
+   "id": "mem_mxnt3rcu_b1ef6def64fc",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-14T21:50:33.300Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxnswrqw_ef65b4106305",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxnswrqw_ef65b4106305"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/teldrive-updates.md]\n",
+   "type": "preference",
+   "updatedAt": "2026-12-14T21:50:33.300Z",
+   "version": 2
   }
  ],
  "observations": {
