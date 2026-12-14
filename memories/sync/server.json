@@ -39544,7 +39544,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md"
    ],
    "id": "mem_mxnp5oo6_5c1714989535",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-14T20:00:04.778Z",
@@ -39587,6 +39587,63 @@
    "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/agent-reach.md]\nInsta",
    "type": "preference",
    "updatedAt": "2026-12-14T20:00:04.999Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EPG setup](iptv-epg-setup.md) — Dispatcharr→Jellyfin chain, EPG sources, pitfalls, ffmpeg wrapper fix for live TV freeze/loop\n- [Server audit Nov 2026](server-audit-2026-11.md) — CPU hogs (hermes-webui loop, crowdsec healthcheck, GNOME), disk 87%, half-done folder migration\n- [Immich](immich.md) — stack foto in /DATA/AppData/immich-app, stato e cose da chiudere\n- [StreamingCommunity + Teldrive](streamingcommunity-teldrive.md) — panel loses moved files; mergerfs union fix (done 2026-11-12)\n- [HA Diorama 3D](home-assistant-diorama.md) — Casa 3D view, floor plan from Drive, Diorama config schema\n- [VidBee](vidbee.md) — downloader on 3010/3110, yt-dlp Alpine wrapper fix, no transcription in Docker, publish via CTM\n- [WhatsApp lettore](whatsapp-lettore.md) — read-only whatsmeow reader in secondbrain, login via QR from his terminal, 14-day purge, pending send/scope decisions\n- [Tuya local](tuya-local.md) — tuya_local fix Luce Camera, pending Smart IR/battery, how to edit root-owned HA storage\n- [Jarvis HA](jarvis-ha.md) — brain-mcp :8765, HA token file, agent/pipeline config via API, pending items\n- [Sono a casa → Emma](sono-a-casa-emma.md) — HA event + host service sends WhatsApp on arrival, guard vs flappy trackers, prova/attivo switch\n- [Khoj](khoj.md) — AI assistant on secondbrain notes, khoj.cheic2.it, local e5 embeddings, pending cron + CF Access\n- [Agent Reach](agent-reach.md) — internet/social CLI for agents, channel status, Reddit 403 + YouTube 429 pitfalls\n- [Teldrive updates](teldrive-updates.md) — never apply without consent; :v2 pre-release → 2.0.19 is a big migration (checked 2026-12-14)",
+   "createdAt": "2026-12-14T21:30:06.280Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md"
+   ],
+   "id": "mem_mxnsdgmc_58a6c584e065",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-14T21:30:06.280Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxnp5oo6_5c1714989535",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxnp5oo6_5c1714989535"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EP",
+   "type": "preference",
+   "updatedAt": "2026-12-14T21:30:06.280Z",
+   "version": 13
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/teldrive-updates.md]\n- User rule (2026-12-09): check teldrive updates but NEVER apply them without Francesco's explicit consent.\n- Checked 2026-12-14: server runs ghcr.io/tgdrive/teldrive:v2 (pre-release, built 2026-10-04, rev 9194da3), compose at /DATA/AppData/storage/teldrive. Upstream rewrote main on 2026-10-10 (2.0.0) and dropped the `:v2` tag (no `latest` either); latest 2.0.19 (2026-12-13). Upgrade = pin `ghcr.io/tgdrive/teldrive:<ver>`, new config format, one-way DB migration; release notes only cover v1→2.0, not pre-release v2→2.0, so pg_dump + test first.\n- rclone fork tgdrive/rclone now has official release v1.76.1 with the teldrive v2 backend (could replace the local build in ~/teldrive/bin, built from 5895a84).\n- Status: summary sent, waiting for user go-ahead to plan the upgrade.\n\nRelated: [[streamingcommunity-teldrive]]",
+   "createdAt": "2026-12-14T21:30:06.889Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/teldrive-updates.md"
+   ],
+   "id": "mem_mxnsdh6m_857d1d8c89ae",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-14T21:30:06.889Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/teldrive-updates.md]\n",
+   "type": "preference",
+   "updatedAt": "2026-12-14T21:30:06.889Z",
    "version": 1
   }
  ],
