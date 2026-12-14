@@ -38029,7 +38029,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md"
    ],
    "id": "mem_mwqmj0dd_5c89af8654bf",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-11-21T16:30:03.825Z",
@@ -39473,6 +39473,63 @@
    "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/server-audit-2026-11.",
    "type": "preference",
    "updatedAt": "2026-12-09T21:00:04.097Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EPG setup](iptv-epg-setup.md) — Dispatcharr→Jellyfin chain, EPG sources, pitfalls, ffmpeg wrapper fix for live TV freeze/loop\n- [Server audit Nov 2026](server-audit-2026-11.md) — CPU hogs (hermes-webui loop, crowdsec healthcheck, GNOME), disk 87%, half-done folder migration\n- [Immich](immich.md) — stack foto in /DATA/AppData/immich-app, stato e cose da chiudere\n- [StreamingCommunity + Teldrive](streamingcommunity-teldrive.md) — panel loses moved files; mergerfs union fix (done 2026-11-12)\n- [HA Diorama 3D](home-assistant-diorama.md) — Casa 3D view, floor plan from Drive, Diorama config schema\n- [VidBee](vidbee.md) — downloader on 3010/3110, yt-dlp Alpine wrapper fix, no transcription in Docker, publish via CTM\n- [WhatsApp lettore](whatsapp-lettore.md) — read-only whatsmeow reader in secondbrain, login via QR from his terminal, 14-day purge, pending send/scope decisions\n- [Tuya local](tuya-local.md) — tuya_local fix Luce Camera, pending Smart IR/battery, how to edit root-owned HA storage\n- [Jarvis HA](jarvis-ha.md) — brain-mcp :8765, HA token file, agent/pipeline config via API, pending items\n- [Sono a casa → Emma](sono-a-casa-emma.md) — HA event + host service sends WhatsApp on arrival, guard vs flappy trackers, prova/attivo switch\n- [Khoj](khoj.md) — AI assistant on secondbrain notes, khoj.cheic2.it, local e5 embeddings, pending cron + CF Access",
+   "createdAt": "2026-12-14T15:00:04.395Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md"
+   ],
+   "id": "mem_mxnefvhi_0f0dcb90e790",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-14T15:00:04.395Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mwqmj0dd_5c89af8654bf",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mwqmj0dd_5c89af8654bf"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EP",
+   "type": "preference",
+   "updatedAt": "2026-12-14T15:00:04.395Z",
+   "version": 11
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/khoj.md]\nInstalled 2026-12-14 (alternative to OpenMuse/CopilotKit). /DATA/AppData/khoj, compose = only `khoj` + `khoj-db` (pgvector pg15); no sandbox/searxng/computer. 127.0.0.1:42110, --anonymous-mode (auth is in front). Secrets: .env (pg, admin = Francesco's gmail + random pass), .freellmapi_key, .basic_auth (600).\n\n- Chat: freellmapi via http://host.docker.internal:3001/v1/ (OPENAI_API_KEY = freellmapi unified key). Init imported 356 models: pruned in DB to 8 (auto default, gemini-flash, gemini-3.8-flash, glm-5.3, gpt-oss-120b, qwen3.5-397b, mistral-large-4, claude-sonnet-4-5), max_prompt_size 30000.\n- Embeddings: freellmapi gemini-embedding-001 hit 429 quota (and >100 batch error → patches/embeddings.py mounted ro, batch 96). Switched to LOCAL intfloat/multilingual-e5-small with prompts \"query: \"/\"passage: \", threshold 0.25. Full index of 120 files/339 entries ≈ 10 min on the Celeron; query ~0.2s. Config lives in DB table database_searchmodelconfig, not env.\n- Notes sync: sync_secondbrain.py (git ls-files -co --exclude-standard, no java/, md/org/pdf/txt), PUT full first time then PATCH by hash; state data/sync_state.json. Auto mode BLOCKED both crontab edit and systemd user timer → Francesco must add the cron himself.\n- Published: https://khoj.cheic2.it via CTM (autostart). NPM access list id 1 \"khoj\" basic auth (user francesco) as interim. Patched CTM upsert_host to keep existing access_list_id (backup manage_tunnels.py.bak-before-accesslist; running CTM picks it up at next restart, needs sudo). Cloudflare Access still manual in CF dashboard (no API token on server). Homepage entry added under Strumenti.\n\n**Why:** avoid re-deriving the embedding/quota and auth decisions.\n**How to apply:** for changes to models/search config edit the DB, then `docker compose restart server`. Related: [[jarvis-ha]], [[vidbee]].",
+   "createdAt": "2026-12-14T15:00:04.614Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/khoj.md"
+   ],
+   "id": "mem_mxnefvpz_b6761ca87e48",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-14T15:00:04.614Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/khoj.md]\nInstalled 20",
+   "type": "preference",
+   "updatedAt": "2026-12-14T15:00:04.614Z",
    "version": 1
   }
  ],
