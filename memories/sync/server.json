@@ -39792,6 +39792,33 @@
    "type": "preference",
    "updatedAt": "2026-12-16T00:45:03.570Z",
    "version": 3
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/iptv-epg-setup.md]\n## Jellyfin version (2026-12-08)\nCompose in /DATA/AppData/jellyfin pins a version tag (not :latest). Upgraded 12.1 → 12.4 (latest stable). Backup: /DATA/AppData/jellyfin/config-backup-20261208-v12.1.tgz (config without metadata, 1.1G) + docker-compose.yml.bak-20261208. ffmpeg wrapper still works on 12.4. Docker Hub \"2026…\" numeric tags are unstable builds, ignore them.\n\n**Jellyfin diagnosi rapida (2026-12-16):** host port 8097 (non 8096), pubblico jellyfin.cheic2.it via cloudflared (~/.cloudflared/home.yml) → NPM proxy-host-16 (log in /DATA/AppData/nginxproxymanager/data/logs/proxy-host-16_*.log) → 172.17.0.1:8097. Log ffmpeg: `docker exec jellyfin ls -t /config/log`. Container log in UTC. I WS \"closed without handshake\" ogni ~30-60s sono rumore normale del tunnel.",
+   "createdAt": "2026-12-16T18:00:03.226Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/iptv-epg-setup.md"
+   ],
+   "id": "mem_mxqfr1aa_95a0c4d8f548",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-16T18:00:03.226Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/iptv-epg-setup.md]\n##",
+   "type": "preference",
+   "updatedAt": "2026-12-16T18:00:03.226Z",
+   "version": 1
   }
  ],
  "observations": {
