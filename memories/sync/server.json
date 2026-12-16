@@ -39745,7 +39745,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/streamingcommunity-teldrive.md"
    ],
    "id": "mem_mxp8ckjt_273641db9558",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-15T21:45:04.837Z",
@@ -39762,6 +39762,36 @@
    "type": "preference",
    "updatedAt": "2026-12-15T21:45:04.837Z",
    "version": 2
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/streamingcommunity-teldrive.md]\n- \"teldrove\" = Teldrive (Telegram storage). rclone mount teldrive:/Media -> /DATA/AppData/Media/teldrive (ro, user service teldrive-media), used by Jellyfin.\n- StreamingCommunity panel: compose in /DATA/AppData/streamingcommunity-downloader, runs as 1000, volume nfs_storage = /DATA/AppData/Film -> /app/videos; registry in panel/panel.db table library_folder (missing_since; forgotten after 30 days).\n- ~/teldrive/scripts/move-films.sh (timer 03:10) rclone-moves Film/ and SerieTV/ to teldrive:/Media, so the panel sees folders as missing.\n- FIXED 2026-11-12: user service ~/.config/systemd/user/sc-videos-union.service (mergerfs /DATA/AppData/Film=RW:/DATA/AppData/Media/teldrive=NC -> /DATA/AppData/streamingcommunity-downloader/videos). Compose now binds that dir to /app/videos (backup docker-compose.yml.bak-20261112).\n- Pitfall: a FUSE remount on the exact bind source is NOT seen by the running container (ENOTCONN) even with rslave, so the unit's ExecStartPost restarts the container. Mountpoint must stay writable by francesco (fusermount needs it).\n- Panel reconcile can be forced: curl -X POST http://localhost:7028/api/library/reconcile\n\nRelated: [[iptv-epg-setup]]\n- 2026-12-05 \"non vedo Modern Family\" on Jellyfin: the jellyfin container (recreated 2026-12-04 19:06 UTC by an unknown action) had NO /Media mount at all -> \"Could not find file /Media/teldrive/...\". Plain `docker compose up -d` said Running and changed nothing; `docker compose up -d --force-recreate` in /DATA/AppData/jellyfin restored it. Check with `docker inspect jellyfin --format '{{range .Mounts}}{{.Destination}} {{end}}'` (the rslave bind shows in Mounts, not HostConfig.Binds).\n- 2026-12-15 sottotitoli Percy Jackson S03E06 (client Astra su FireTV, utente emma): sottotitoli incorporati (WebVTT ita/eng) ok, ma su Teldrive l'estrazione al volo richiede di scaricare tutto il file (45-170 s) e il client va in timeout. Fix: chiamare GET http://localhost:8097/Videos/<id>/<id senza trattini>/Subtitles/<idx>/0/Stream.vtt (anonimo) per pre-estrarli; cache in jellyfin/config/data/subtitles/<2 char>/<id>/. Script ~/teldrive/scripts/prefetch-subs.sh [max] (413 elementi teldrive con sub testuali). Timer notturno NON installato: l'auto mode l'ha bloccato, serve ok di Francesco.\n- 2026-12-16: Francesco NON vuole pre-estrarre tutti i sottotitoli (script prefetch-subs.sh resta inutilizzato). Messo subtitle_mode \"external\" in /app/config/data.json del downloader (backup data.json.bak-20261216): i nuovi download salvano i .vtt accanto al video, rclone move li porta su Teldrive insieme al file. I vecchi file restano con sottotitoli incorporati (estrazione lenta, fare a mano per singola serie se serve).",
+   "createdAt": "2026-12-16T00:45:03.570Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/streamingcommunity-teldrive.md"
+   ],
+   "id": "mem_mxpes0wl_5f0a0add3956",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-16T00:45:03.570Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxp8ckjt_273641db9558",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxp8ckjt_273641db9558"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/streamingcommunity-te",
+   "type": "preference",
+   "updatedAt": "2026-12-16T00:45:03.570Z",
+   "version": 3
   }
  ],
  "observations": {
