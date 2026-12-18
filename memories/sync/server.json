@@ -39685,7 +39685,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md"
    ],
    "id": "mem_mxnt3r3x_0f370656eecc",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-14T21:50:33.113Z",
@@ -39889,7 +39889,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/agent-reach.md"
    ],
    "id": "mem_mxsyb2kf_2e2a14aaec84",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-18T12:15:03.485Z",
@@ -39906,6 +39906,93 @@
    "type": "preference",
    "updatedAt": "2026-12-18T12:15:03.485Z",
    "version": 2
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EPG setup](iptv-epg-setup.md) — Dispatcharr→Jellyfin chain, EPG sources, pitfalls, ffmpeg wrapper fix for live TV freeze/loop\n- [Server audit Nov 2026](server-audit-2026-11.md) — CPU hogs (hermes-webui loop, crowdsec healthcheck, GNOME), disk 87%, half-done folder migration\n- [Immich](immich.md) — stack foto in /DATA/AppData/immich-app, stato e cose da chiudere\n- [StreamingCommunity + Teldrive](streamingcommunity-teldrive.md) — panel loses moved files; mergerfs union fix (done 2026-11-12)\n- [HA Diorama 3D](home-assistant-diorama.md) — Casa 3D view, floor plan from Drive, Diorama config schema\n- [VidBee](vidbee.md) — downloader on 3010/3110, yt-dlp Alpine wrapper fix, no transcription in Docker, publish via CTM\n- [WhatsApp lettore](whatsapp-lettore.md) — read-only whatsmeow reader in secondbrain, login via QR from his terminal, 14-day purge, pending send/scope decisions\n- [Tuya local](tuya-local.md) — tuya_local fix Luce Camera, pending Smart IR/battery, how to edit root-owned HA storage\n- [Jarvis HA](jarvis-ha.md) — brain-mcp :8765, HA token file, agent/pipeline config via API, pending items\n- [Sono a casa → Emma](sono-a-casa-emma.md) — HA event + host service sends WhatsApp on arrival, guard vs flappy trackers, prova/attivo switch\n- [Khoj](khoj.md) — AI assistant on secondbrain notes, khoj.cheic2.it, local e5 embeddings, pending cron + CF Access\n- [Agent Reach](agent-reach.md) — internet/social CLI for agents, channel status, Reddit 403 + YouTube 429 pitfalls\n- [Teldrive updates](teldrive-updates.md) — never apply without consent; upgraded to :latest (2.0.19) 2026-12-14, rollback assets, rclone switch pending\n- [freellmapi](freellmapi.md) — free LLM API aggregator on :3001, keys per built-in provider, Sail needs Francesco's signup",
+   "createdAt": "2026-12-18T12:45:04.451Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md"
+   ],
+   "id": "mem_mxszdo7d_19094e0d8d87",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-18T12:45:04.451Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxnt3r3x_0f370656eecc",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxnt3r3x_0f370656eecc"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EP",
+   "type": "preference",
+   "updatedAt": "2026-12-18T12:45:04.451Z",
+   "version": 15
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/agent-reach.md]\nInstalled 2026-12-14 via `uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip` (NOT the PyPI package of the same name). Binary ~/.local/bin/agent-reach, config ~/.agent-reach/, skill copied/linked to claude-code, hermes, openclaw, codex, gemini, copilot. CLI only, no web service (so no CTM/CF Access needed). Headless cloakbrowser starts on demand, auto-closes after 600s idle.\n\nChannels added: defaults + reddit + twitter (opencli 2.0.3 in ~/.agent-reach/tools/npm-global).\n\nStatus at install:\n- OK: GitHub (api, no gh CLI), web search/read (exa/jina), V2EX, Bilibili search/hot, Reddit *search* (public web, includes top comments), YouTube read/search/subtitle (check passed).\n- YouTube: `subtitle` defaults to zh-Hans; repeated calls → HTTP 429 and Reach pauses channel ~1h. Always pass `--lang it` or `--lang en`.\n- Reddit direct read/subreddit: Reddit returns \"blocked by network security\" 403 from this home IP (also via opencli). Login won't fix it; options: `agent-reach configure proxy` or rely on search.\n- Twitter/X, Facebook, Instagram, LinkedIn: need `agent-reach login <channel>` done by Francesco in a visible window (not done yet).\n\n**How to apply:** for Reddit content use `agent-reach reddit search`; don't retry blocked endpoints in a loop.\n\n2026-12-18: Reddit still 403 for share links (/s/...), subreddit listing and search; share links can't be resolved. WebSearch refuses reddit.com; Exa doesn't index recent FreeAICredits posts; auto-mode blocks curl workarounds (other reddit domains, web-fetch agent). Only real fixes: Francesco runs `agent-reach login reddit` (block page says login passes), a proxy, or he pastes the text/screenshot.\n\nWORKING Reddit route (2026-12-18, Francesco approved): helper `~/.local/bin/arctic-shift '<api path>'` (curl GET to arctic-shift.photon-reddit.com/api/...), allowed in ~/.claude/settings.json. E.g. `posts/search?subreddit=X&limit=40&sort=desc`, `comments/search?link_id=<id>`. Share links (/s/...) still can't be resolved: match by date/title.",
+   "createdAt": "2026-12-18T12:45:04.688Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/agent-reach.md"
+   ],
+   "id": "mem_mxszdoez_86df9f2d965d",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-18T12:45:04.688Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxsyb2kf_2e2a14aaec84",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxsyb2kf_2e2a14aaec84"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/agent-reach.md]\nInsta",
+   "type": "preference",
+   "updatedAt": "2026-12-18T12:45:04.688Z",
+   "version": 3
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/freellmapi.md]\n/DATA/AppData/freellmapi (compose + .env with ENCRYPTION_KEY). DB /app/server/data/freeapi.db (better-sqlite3 in /app/node_modules; table api_keys, keys encrypted). Many providers are built in (dist/providers/*.js, e.g. sail.js); any OpenAI-compatible one can be added as platform 'custom' with base URL. Keys as of 2026-12-18: aihorde, aisense, custom, google, halx, keenable, kilo, mistral, nvidia, openrouter, orcarouter, ovh, parallel, unorouter.\n\nPending 2026-12-18: Sail Research (from r/FreeAICredits post: $5/month free, card required) is built in but needs Francesco to sign up at app.sailresearch.com and give/insert the API key. Free-provider posts are read via [[agent-reach]] arctic-shift helper.",
+   "createdAt": "2026-12-18T12:45:04.919Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/freellmapi.md"
+   ],
+   "id": "mem_mxszdooi_d0763e85805a",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-18T12:45:04.919Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/freellmapi.md]\n/DATA/",
+   "type": "preference",
+   "updatedAt": "2026-12-18T12:45:04.919Z",
+   "version": 1
   }
  ],
  "observations": {
