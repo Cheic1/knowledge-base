@@ -39993,6 +39993,33 @@
    "type": "preference",
    "updatedAt": "2026-12-18T12:45:04.919Z",
    "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/freellmapi.md]\n/DATA/AppData/freellmapi (compose + .env with ENCRYPTION_KEY). DB /app/server/data/freeapi.db (better-sqlite3 in /app/node_modules; table api_keys, keys encrypted). Many providers are built in (dist/providers/*.js, e.g. sail.js); any OpenAI-compatible one can be added as platform 'custom' with base URL. Keys as of 2026-12-18: aihorde, aisense, custom, google, halx, keenable, kilo, mistral, nvidia, openrouter, orcarouter, ovh, parallel, unorouter.\n\nEarlier note: Sail Research (from r/FreeAICredits post: $5/month free, card required) is built in but needs Francesco to sign up at app.sailresearch.com and give/insert the API key. Free-provider posts are read via [[agent-reach]] arctic-shift helper.\n\n2026-12-18 update: Francesco added the Sail key (platform 'sail', id 17, healthy). But install uses the free 'monthly' catalog (settings catalog_applied_tier), which has NO sail models (premium only), so the router can't use it. Sail supports OpenAI chat/completions at https://api.sailresearch.com/v1 (12 models: Kimi K3/K3.1-Pro, GLM-5.3(+Flash), DeepSeek V4/V4.1 Flash, Gemma-4-31B, Qwen3.6-35B-A3B, Inkling-2-Mini, Ergo). Fix: add as Custom endpoint in dashboard (asked Francesco). Dashboard API needs a session (requireAuth); auto-mode blocks minting a session in the DB, so dashboard changes must be done by Francesco or with his credentials.",
+   "createdAt": "2026-12-18T13:00:03.658Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/freellmapi.md"
+   ],
+   "id": "mem_mxszwy2b_713f5d23da06",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-18T13:00:03.658Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/freellmapi.md]\n/DATA/",
+   "type": "preference",
+   "updatedAt": "2026-12-18T13:00:03.658Z",
+   "version": 1
   }
  ],
  "observations": {
