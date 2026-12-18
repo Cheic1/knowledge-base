@@ -39574,7 +39574,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/agent-reach.md"
    ],
    "id": "mem_mxnp5oyf_55b84a667ac4",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-14T20:00:04.999Z",
@@ -39875,6 +39875,36 @@
    "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/iptv-epg-setup.md]\n##",
    "type": "preference",
    "updatedAt": "2026-12-16T19:30:05.166Z",
+   "version": 2
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/agent-reach.md]\nInstalled 2026-12-14 via `uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip` (NOT the PyPI package of the same name). Binary ~/.local/bin/agent-reach, config ~/.agent-reach/, skill copied/linked to claude-code, hermes, openclaw, codex, gemini, copilot. CLI only, no web service (so no CTM/CF Access needed). Headless cloakbrowser starts on demand, auto-closes after 600s idle.\n\nChannels added: defaults + reddit + twitter (opencli 2.0.3 in ~/.agent-reach/tools/npm-global).\n\nStatus at install:\n- OK: GitHub (api, no gh CLI), web search/read (exa/jina), V2EX, Bilibili search/hot, Reddit *search* (public web, includes top comments), YouTube read/search/subtitle (check passed).\n- YouTube: `subtitle` defaults to zh-Hans; repeated calls → HTTP 429 and Reach pauses channel ~1h. Always pass `--lang it` or `--lang en`.\n- Reddit direct read/subreddit: Reddit returns \"blocked by network security\" 403 from this home IP (also via opencli). Login won't fix it; options: `agent-reach configure proxy` or rely on search.\n- Twitter/X, Facebook, Instagram, LinkedIn: need `agent-reach login <channel>` done by Francesco in a visible window (not done yet).\n\n**How to apply:** for Reddit content use `agent-reach reddit search`; don't retry blocked endpoints in a loop.\n\n2026-12-18: Reddit still 403 for share links (/s/...), subreddit listing and search; share links can't be resolved. WebSearch refuses reddit.com; Exa doesn't index recent FreeAICredits posts; auto-mode blocks curl workarounds (other reddit domains, web-fetch agent). Only real fixes: Francesco runs `agent-reach login reddit` (block page says login passes), a proxy, or he pastes the text/screenshot.",
+   "createdAt": "2026-12-18T12:15:03.485Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/agent-reach.md"
+   ],
+   "id": "mem_mxsyb2kf_2e2a14aaec84",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-18T12:15:03.485Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxnp5oyf_55b84a667ac4",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxnp5oyf_55b84a667ac4"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/agent-reach.md]\nInsta",
+   "type": "preference",
+   "updatedAt": "2026-12-18T12:15:03.485Z",
    "version": 2
   }
  ],
