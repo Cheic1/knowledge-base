@@ -40063,7 +40063,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md"
    ],
    "id": "mem_mxucg44f_ccaf71e280d4",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-19T11:38:39.526Z",
@@ -40107,6 +40107,123 @@
    "type": "preference",
    "updatedAt": "2026-12-19T11:38:39.840Z",
    "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EPG setup](iptv-epg-setup.md) — Dispatcharr→Jellyfin chain, EPG sources, pitfalls, ffmpeg wrapper fix for live TV freeze/loop\n- [Server audit Nov 2026](server-audit-2026-11.md) — CPU hogs (hermes-webui loop, crowdsec healthcheck, GNOME), disk 87%, half-done folder migration\n- [Immich](immich.md) — stack foto in /DATA/AppData/immich-app, stato e cose da chiudere\n- [StreamingCommunity + Teldrive](streamingcommunity-teldrive.md) — panel loses moved files; mergerfs union fix (done 2026-11-12)\n- [HA Diorama 3D](home-assistant-diorama.md) — Casa 3D view, floor plan from Drive, Diorama config schema\n- [VidBee](vidbee.md) — downloader on 3010/3110, yt-dlp Alpine wrapper fix, no transcription in Docker, publish via CTM\n- [WhatsApp lettore + riassunti chat](whatsapp-lettore.md) — read-only reader, agente_chat v2 (2026-12-19) → HA card/notify, scripts lost 14/12 rebuilt, WA needs QR relogin\n- [Tuya local](tuya-local.md) — tuya_local fix Luce Camera, pending Smart IR/battery, how to edit root-owned HA storage\n- [Jarvis HA](jarvis-ha.md) — brain-mcp :8765, HA token file, agent/pipeline config via API, pending items\n- [Sono a casa → Emma](sono-a-casa-emma.md) — HA event + host service sends WhatsApp on arrival, guard vs flappy trackers, prova/attivo switch\n- [Khoj](khoj.md) — AI assistant on secondbrain notes, khoj.cheic2.it, local e5 embeddings, pending cron + CF Access\n- [Agent Reach](agent-reach.md) — internet/social CLI for agents, channel status, Reddit 403 + YouTube 429 pitfalls\n- [Teldrive updates](teldrive-updates.md) — never apply without consent; upgraded to :latest (2.0.19) 2026-12-14, rollback assets, rclone switch pending\n- [freellmapi](freellmapi.md) — free LLM API aggregator on :3001, keys per built-in provider, Sail needs Francesco's signup\n- [HA dashboard + perf](ha-dashboard-perf.md) — 2026-12-19 recorder slim, default dashboard casa-home (Mushroom/Bubble), Assist local intents, Jarvis LLM hang",
+   "createdAt": "2026-12-19T12:10:00.405Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md"
+   ],
+   "id": "mem_mxudkfl7_d64cf545b768",
+   "isLatest": false,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T12:10:00.405Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxucg44f_ccaf71e280d4",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxucg44f_ccaf71e280d4"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EP",
+   "type": "preference",
+   "updatedAt": "2026-12-19T12:10:00.405Z",
+   "version": 17
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/whatsapp-lettore.md]\nRead-only WhatsApp reader at /DATA/AppData/secondbrain/99_Sistema/Script/whatsapp (Go, whatsmeow; Go SDK in ~/go-sdk). Linked 2026-11-12 by Francesco from his own SSH terminal (`./wa_lettore login`, QR). Extracts in privato/estratti (all history since 2019 saved at relink with chat_importanti = \"*\" + Emma Ferrari).\n\n**Why:** Francesco wants WhatsApp context for the SecondBrain, but explicitly read-only (no send, no ports).\n\n**How to apply:**\n- Pairing-code login failed (\"controlla il numero\" / missing link_code_pairing_wrapped_primary_ephemeral_pub); QR from his terminal works. QRs relayed via chat expire too fast.\n- History only arrives at link time: chats must be in chat_importanti.txt BEFORE login.\n- Normal mode (`./wa_lettore`, `-minuti N`) deletes extracts older than 14 days. Full history (2019→12/11/2026) is backed up in privato/estratti_backup_2026-11-12; back up again before runs if needed.\n- Never two wa_lettore at once (same sessione.db). No systemd/cron without his request.\n- Sending: separate tool invio/wa_invia (--conferma NUMERO \"testo\", private chats only, logs to privato/inviati.log). Allowed in ~/.claude/settings.json by one narrow rule. Use ONLY when Francesco explicitly gives chat + text; reader must be stopped. First send 2026-11-13 00:27 \"Ti voglio bene\" to Emma. Pending: keep \"*\" or Emma-only.\n- Agent pipeline (2026-11-15/17): giro_mattina.sh via cron 7/13/19 → wa_lettore -minuti 5 + telegram_lettore --ore 48 + agente_chat.py (freellmapi 127.0.0.1:3001, auto:smart; key in agente_chat/privato/config.json) → 06_Comunicazioni/*/<date>_riassunto.md → HA webhook: phone notification + dashboard \"Riassunti chat\" (sensor.riassunto_chat). HA edits only via narrow-allowed scripts agente_chat/installa_*_ha.sh. Telegram rule: private+bots+groups ≤50 people, channels/big groups only if named in chat_importanti.txt. Self-chat photos → whatsapp/privato/media/.\n- 2026-12-19 v2 (thread \"migliorare riassunti chat su HA\"): the Nov scripts (giro_mattina.sh, agente_chat.py, config, invio/) were LOST on 2026-12-14 (folder recreated by sync; untracked files gone). Rebuilt and committed to git (a63d461): giro_mattina.sh (flock, passes reader status --fonti), agente_chat/agente_chat.py (only new msgs since privato/stato.json, noise filter Meta AI/unnamed channels, JSON per chat/da_rispondere/scadenze/da_fare/spunti, chain of 9 freellmapi models across providers starting with Sail \"deepseek-aideepseek-v4.1-flash-1017\"; never use \"auto\" (hangs); OVH models have tiny daily quota; rule-based fallback). Key in agente_chat/privato/.k (from freellmapi settings unified_api_key), webhook in privato/config.json. Output 06_Comunicazioni/Chat/<date>.md. HA: sensor.riassunto_chat attributes are lists (template in configuration.yaml), automation id 1794740751000 sends notify with clickAction /casa-home/home#chat; dashboard casa-home has \"Chat\" section + bubble pop-up #chat (generator chat_dash.py was in session scratchpad). HA backup backup_manuali/20261219_124543_riassunti_v2.\n- WhatsApp linked device got LOGGED OUT (whatsmeow failure reason=\"401\") sometime after 14/12: needs Francesco to re-run `./wa_lettore login` (QR) from his terminal. sono-a-casa-emma.service is in a restart loop because its script was lost too.\n\n- 2026-12-19: Francesco wrote \"Chiedimi prima che mi s[erve]\" (arrived after v2 was built): for further changes to the chat summaries, ask him what he needs before building, even if the coordinator says not to ask.",
+   "createdAt": "2026-12-19T12:10:01.402Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/whatsapp-lettore.md"
+   ],
+   "id": "mem_mxudkgfq_aa068f314c99",
+   "isLatest": false,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T12:10:01.402Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/whatsapp-lettore.md]\n",
+   "type": "preference",
+   "updatedAt": "2026-12-19T12:10:01.402Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EPG setup](iptv-epg-setup.md) — Dispatcharr→Jellyfin chain, EPG sources, pitfalls, ffmpeg wrapper fix for live TV freeze/loop\n- [Server audit Nov 2026](server-audit-2026-11.md) — CPU hogs (hermes-webui loop, crowdsec healthcheck, GNOME), disk 87%, half-done folder migration\n- [Immich](immich.md) — stack foto in /DATA/AppData/immich-app, stato e cose da chiudere\n- [StreamingCommunity + Teldrive](streamingcommunity-teldrive.md) — panel loses moved files; mergerfs union fix (done 2026-11-12)\n- [HA Diorama 3D](home-assistant-diorama.md) — Casa 3D view, floor plan from Drive, Diorama config schema\n- [VidBee](vidbee.md) — downloader on 3010/3110, yt-dlp Alpine wrapper fix, no transcription in Docker, publish via CTM\n- [WhatsApp lettore + riassunti chat](whatsapp-lettore.md) — read-only reader, agente_chat v2 (2026-12-19) → HA card/notify, scripts lost 14/12 rebuilt, WA needs QR relogin\n- [Tuya local](tuya-local.md) — tuya_local fix Luce Camera, pending Smart IR/battery, how to edit root-owned HA storage\n- [Jarvis HA](jarvis-ha.md) — brain-mcp :8765, HA token file, agent/pipeline config via API, pending items\n- [Sono a casa → Emma](sono-a-casa-emma.md) — HA event + host service sends WhatsApp on arrival, guard vs flappy trackers, prova/attivo switch\n- [Khoj](khoj.md) — AI assistant on secondbrain notes, khoj.cheic2.it, local e5 embeddings, pending cron + CF Access\n- [Agent Reach](agent-reach.md) — internet/social CLI for agents, channel status, Reddit 403 + YouTube 429 pitfalls\n- [Teldrive updates](teldrive-updates.md) — never apply without consent; upgraded to :latest (2.0.19) 2026-12-14, rollback assets, rclone switch pending\n- [freellmapi](freellmapi.md) — free LLM API aggregator on :3001, keys per built-in provider, Sail needs Francesco's signup\n- [HA dashboard + perf](ha-dashboard-perf.md) — 2026-12-19 recorder slim, default dashboard casa-home (Mushroom/Bubble), Assist local intents, Jarvis LLM hang",
+   "createdAt": "2026-12-19T12:10:07.051Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md"
+   ],
+   "id": "mem_mxudkkkl_817b1233c4aa",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T12:10:07.051Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxudkfl7_d64cf545b768",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxudkfl7_d64cf545b768"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EP",
+   "type": "preference",
+   "updatedAt": "2026-12-19T12:10:07.051Z",
+   "version": 18
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/whatsapp-lettore.md]\nRead-only WhatsApp reader at /DATA/AppData/secondbrain/99_Sistema/Script/whatsapp (Go, whatsmeow; Go SDK in ~/go-sdk). Linked 2026-11-12 by Francesco from his own SSH terminal (`./wa_lettore login`, QR). Extracts in privato/estratti (all history since 2019 saved at relink with chat_importanti = \"*\" + Emma Ferrari).\n\n**Why:** Francesco wants WhatsApp context for the SecondBrain, but explicitly read-only (no send, no ports).\n\n**How to apply:**\n- Pairing-code login failed (\"controlla il numero\" / missing link_code_pairing_wrapped_primary_ephemeral_pub); QR from his terminal works. QRs relayed via chat expire too fast.\n- History only arrives at link time: chats must be in chat_importanti.txt BEFORE login.\n- Normal mode (`./wa_lettore`, `-minuti N`) deletes extracts older than 14 days. Full history (2019→12/11/2026) is backed up in privato/estratti_backup_2026-11-12; back up again before runs if needed.\n- Never two wa_lettore at once (same sessione.db). No systemd/cron without his request.\n- Sending: separate tool invio/wa_invia (--conferma NUMERO \"testo\", private chats only, logs to privato/inviati.log). Allowed in ~/.claude/settings.json by one narrow rule. Use ONLY when Francesco explicitly gives chat + text; reader must be stopped. First send 2026-11-13 00:27 \"Ti voglio bene\" to Emma. Pending: keep \"*\" or Emma-only.\n- Agent pipeline (2026-11-15/17): giro_mattina.sh via cron 7/13/19 → wa_lettore -minuti 5 + telegram_lettore --ore 48 + agente_chat.py (freellmapi 127.0.0.1:3001, auto:smart; key in agente_chat/privato/config.json) → 06_Comunicazioni/*/<date>_riassunto.md → HA webhook: phone notification + dashboard \"Riassunti chat\" (sensor.riassunto_chat). HA edits only via narrow-allowed scripts agente_chat/installa_*_ha.sh. Telegram rule: private+bots+groups ≤50 people, channels/big groups only if named in chat_importanti.txt. Self-chat photos → whatsapp/privato/media/.\n- 2026-12-19 v2 (thread \"migliorare riassunti chat su HA\"): the Nov scripts (giro_mattina.sh, agente_chat.py, config, invio/) were LOST on 2026-12-14 (folder recreated by sync; untracked files gone). Rebuilt and committed to git (a63d461): giro_mattina.sh (flock, passes reader status --fonti), agente_chat/agente_chat.py (only new msgs since privato/stato.json, noise filter Meta AI/unnamed channels, JSON per chat/da_rispondere/scadenze/da_fare/spunti, chain of 9 freellmapi models across providers starting with Sail \"deepseek-aideepseek-v4.1-flash-1017\"; never use \"auto\" (hangs); OVH models have tiny daily quota; rule-based fallback). Key in agente_chat/privato/.k (from freellmapi settings unified_api_key), webhook in privato/config.json. Output 06_Comunicazioni/Chat/<date>.md. HA: sensor.riassunto_chat attributes are lists (template in configuration.yaml), automation id 1794740751000 sends notify with clickAction /casa-home/home#chat; dashboard casa-home has \"Chat\" section + bubble pop-up #chat (generator chat_dash.py was in session scratchpad). HA backup backup_manuali/20261219_124543_riassunti_v2.\n- WhatsApp linked device got LOGGED OUT (whatsmeow failure reason=\"401\") sometime after 14/12: needs Francesco to re-run `./wa_lettore login` (QR) from his terminal. sono-a-casa-emma.service is in a restart loop because its script was lost too.\n\n- 2026-12-19: Francesco wrote \"Chiedimi prima che mi s[erve]\" (arrived after v2 was built): for further changes to the chat summaries, ask him what he needs before building, even if the coordinator says not to ask.",
+   "createdAt": "2026-12-19T12:10:07.872Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/whatsapp-lettore.md"
+   ],
+   "id": "mem_mxudklol_13a5e06712e3",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T12:10:07.872Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxudkgfq_aa068f314c99",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxudkgfq_aa068f314c99"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/whatsapp-lettore.md]\n",
+   "type": "preference",
+   "updatedAt": "2026-12-19T12:10:07.872Z",
+   "version": 2
   }
  ],
  "observations": {
