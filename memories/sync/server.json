@@ -40267,7 +40267,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md"
    ],
    "id": "mem_mxufw3ie_713ce7211c9c",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-19T13:15:04.125Z",
@@ -40341,6 +40341,117 @@
    "type": "preference",
    "updatedAt": "2026-12-19T13:45:04.020Z",
    "version": 2
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EPG setup](iptv-epg-setup.md) — Dispatcharr→Jellyfin chain, EPG sources, pitfalls, ffmpeg wrapper fix for live TV freeze/loop\n- [Server audit Nov 2026](server-audit-2026-11.md) — CPU hogs (hermes-webui loop, crowdsec healthcheck, GNOME), disk 87%, half-done folder migration\n- [Immich](immich.md) — stack foto in /DATA/AppData/immich-app, stato e cose da chiudere\n- [StreamingCommunity + Teldrive](streamingcommunity-teldrive.md) — panel loses moved files; mergerfs union fix (done 2026-11-12)\n- [HA Diorama 3D](home-assistant-diorama.md) — Casa 3D view, floor plan from Drive, Diorama config schema\n- [VidBee](vidbee.md) — downloader on 3010/3110, yt-dlp Alpine wrapper fix, no transcription in Docker, publish via CTM\n- [WhatsApp lettore + riassunti chat](whatsapp-lettore.md) — read-only reader, agente_chat v2 (2026-12-19) → HA card/notify, scripts lost 14/12 rebuilt, WA needs QR relogin\n- [Tuya local](tuya-local.md) — tuya_local fix Luce Camera, pending Smart IR/battery, how to edit root-owned HA storage\n- [Jarvis HA](jarvis-ha.md) — brain-mcp :8765, HA token file, agent/pipeline config via API, pending items\n- [Sono a casa → Emma](sono-a-casa-emma.md) — HA event + host service sends WhatsApp on arrival, guard vs flappy trackers, prova/attivo switch\n- [Khoj](khoj.md) — AI assistant on secondbrain notes, khoj.cheic2.it, local e5 embeddings, pending cron + CF Access\n- [Agent Reach](agent-reach.md) — internet/social CLI for agents, channel status, Reddit 403 + YouTube 429 pitfalls\n- [Teldrive updates](teldrive-updates.md) — never apply without consent; upgraded to :latest (2.0.19) 2026-12-14, rollback assets, rclone switch pending\n- [freellmapi](freellmapi.md) — free LLM API aggregator on :3001, keys per built-in provider, Sail needs Francesco's signup\n- [HA dashboard + perf](ha-dashboard-perf.md) — 2026-12-19 recorder slim, default dashboard casa-home (Mushroom/Bubble), Assist local intents, Jarvis LLM hang\n- [Reddit bisogni → app](reddit-bisogni.md) — script Arctic Shift ripetibile, report in 02_Progetti/idee-app-reddit, idea artigiani WhatsApp\n- [Second brain sync](secondbrain-sync.md) — 2 clones (~/SecondBrain synced every 15 min, /DATA/AppData/secondbrain NOT synced), backup 19/12, fix pending ok",
+   "createdAt": "2026-12-19T13:57:02.916Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md"
+   ],
+   "id": "mem_mxuhe30o_12356967b990",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T13:57:02.916Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxufw3ie_713ce7211c9c",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxufw3ie_713ce7211c9c"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EP",
+   "type": "preference",
+   "updatedAt": "2026-12-19T13:57:02.916Z",
+   "version": 20
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/secondbrain-sync.md]\nState checked 2026-12-19:\n- Two separate git clones of Cheic1/SecondBrain on the mini PC: `~/SecondBrain` (inode differs, not a symlink) and `/DATA/AppData/secondbrain`.\n- User crontab: `*/15 * * * * cd ~/SecondBrain && python3 99_Sistema/Script/sync/sync.py` (commit -A, fetch, rebase, push; log in 99_Sistema/Script/sync/sync.log). Works fine, branch main (no per-computer branches, no \"Gino\" weekly merge in use).\n- `/DATA/AppData/secondbrain` has NO auto sync, yet giro_mattina.sh, directa cron, Claude threads and Hermes Agent write there → work stays uncommitted (19/12: 6 modified + 13 untracked files incl. aggiorna_secondbrain.py).\n- Cron `0 6 aggiorna_secondbrain.py` runs in ~/SecondBrain where the file doesn't exist yet → fails until /DATA is pushed.\n- Hermes Agent (gateway, ~/.hermes) has no cron touching SB (only gas-price, travel-email jobs); interactive sessions cd into both clones.\n- Backup of uncommitted /DATA state: ~/backups/secondbrain-presync-20261219-1453.{tar.gz,diff}.\n- Auto mode classifier blocked running sync.py (git push) on /DATA without explicit user go.\n\n**Why:** two clones + one-sided sync = silent divergence and lost files (14/12 incident).\n**How to apply:** proposed fix = add cron `*/15 ... sync.py /DATA/AppData/secondbrain` (offset e.g. 7,22,37,52) or replace ~/SecondBrain with symlink to /DATA. Needs Francesco's explicit ok for the push. See [[whatsapp-lettore]].",
+   "createdAt": "2026-12-19T13:57:03.174Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/secondbrain-sync.md"
+   ],
+   "id": "mem_mxuhe3ek_825bae55bde8",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T13:57:03.174Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/secondbrain-sync.md]\n",
+   "type": "preference",
+   "updatedAt": "2026-12-19T13:57:03.174Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-pre-ape/memory/MEMORY.md]\n- [CENED XML import](cened-xml-import.md) — CENED+2 import needs engine hash; no forging, needs ARIA licence\n- [Pre-APE launch plan](pre-ape-launch.md) — go-to-market doc link, proposed pricing/target, commercial gaps",
+   "createdAt": "2026-12-19T13:57:03.672Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-pre-ape/memory/MEMORY.md"
+   ],
+   "id": "mem_mxuhe3nl_4adedb6e03a6",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T13:57:03.672Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-pre-ape/memory/MEMORY.md]\n- [CEN",
+   "type": "preference",
+   "updatedAt": "2026-12-19T13:57:03.672Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-pre-ape/memory/pre-ape-launch.md]\nLaunch plan doc (Claude Docs, 2026-12-19): https://claude.ai/artifact/FuSKqmySqEYWgaUYXEdVCE\n\nProposed (not yet confirmed by Francesco): target = geometri certificatori in Lombardia (CENED export is the edge); price 19 €/mese o 190 €/anno, Studio 39 €/mese, 10 soci fondatori a 99 €/anno; pilot 7 Jan – 31 Mar 2027, go/no-go = ≥5 paganti + 8 utenti attivi.\n\nGaps found in code/config at 2026-12-19: no payments; no password reset / email verification (only register, login, accept-terms); `LEGAL_*` fields empty in production `.env`; app hosted at home via cloudflared tunnel; no studio logo on report.\n\n**Why:** later threads may pick up the technical to-dos (password reset, logo, VPS migration, Stripe).\n**How to apply:** check the doc for current decisions before starting launch-related work. Related: [[cened-xml-import]]",
+   "createdAt": "2026-12-19T13:57:03.908Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-pre-ape/memory/pre-ape-launch.md"
+   ],
+   "id": "mem_mxuhe3t1_6be6ed23203a",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T13:57:03.908Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-pre-ape/memory/pre-ape-launch.md",
+   "type": "preference",
+   "updatedAt": "2026-12-19T13:57:03.908Z",
+   "version": 1
   }
  ],
  "observations": {
