@@ -40384,7 +40384,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/secondbrain-sync.md"
    ],
    "id": "mem_mxuhe3ek_825bae55bde8",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-19T13:57:03.174Z",
@@ -40552,7 +40552,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md"
    ],
    "id": "mem_mxumbkzi_d22b0fbe0fdf",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-19T16:15:04.302Z",
@@ -40748,6 +40748,325 @@
    "type": "preference",
    "updatedAt": "2026-12-19T16:15:05.606Z",
    "version": 2
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EPG setup](iptv-epg-setup.md) — Dispatcharr→Jellyfin chain, EPG sources, pitfalls, ffmpeg wrapper fix for live TV freeze/loop\n- [Server audit Nov 2026](server-audit-2026-11.md) — CPU hogs (hermes-webui loop, crowdsec healthcheck, GNOME), disk 87%, half-done folder migration\n- [Immich](immich.md) — stack foto in /DATA/AppData/immich-app, stato e cose da chiudere\n- [StreamingCommunity + Teldrive](streamingcommunity-teldrive.md) — panel loses moved files; mergerfs union fix (done 2026-11-12)\n- [HA Diorama 3D](home-assistant-diorama.md) — Casa 3D view, floor plan from Drive, Diorama config schema\n- [VidBee](vidbee.md) — downloader on 3010/3110, yt-dlp Alpine wrapper fix, no transcription in Docker, publish via CTM\n- [WhatsApp lettore + riassunti chat](whatsapp-lettore.md) — read-only reader, agente_chat v2 (2026-12-19) → HA card/notify, scripts lost 14/12 rebuilt, WA needs QR relogin\n- [Tuya local](tuya-local.md) — tuya_local fix Luce Camera, pending Smart IR/battery, how to edit root-owned HA storage\n- [Jarvis HA](jarvis-ha.md) — brain-mcp :8765, HA token file, agent/pipeline config via API, pending items\n- [Sono a casa → Emma](sono-a-casa-emma.md) — HA event + host service sends WhatsApp on arrival, guard vs flappy trackers, prova/attivo switch\n- [Khoj](khoj.md) — AI assistant on secondbrain notes, khoj.cheic2.it, local e5 embeddings, pending cron + CF Access\n- [Agent Reach](agent-reach.md) — internet/social CLI for agents, channel status, Reddit 403 + YouTube 429 pitfalls\n- [Teldrive updates](teldrive-updates.md) — never apply without consent; upgraded to :latest (2.0.19) 2026-12-14, rollback assets, rclone switch pending\n- [freellmapi](freellmapi.md) — free LLM API aggregator on :3001, keys per built-in provider, Sail needs Francesco's signup\n- [HA dashboard + perf](ha-dashboard-perf.md) — 2026-12-19 recorder slim, default dashboard casa-home (Mushroom/Bubble), Assist local intents, Jarvis LLM hang\n- [Reddit bisogni → app](reddit-bisogni.md) — script Arctic Shift ripetibile, report in 02_Progetti/idee-app-reddit, idea artigiani WhatsApp\n- [Second brain sync](secondbrain-sync.md) — single copy /DATA/AppData/secondbrain, ~/SecondBrain symlink (19/12), sync every 15 min, old clone in ~/backups\n- [Second brain Memoria docs](secondbrain-memoria-docs.md) — 99_Sistema/Memoria/ = readable dump of all memory (19/12), unmerged-branch notes, keep updated",
+   "createdAt": "2026-12-19T16:30:12.869Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md"
+   ],
+   "id": "mem_mxumv2a0_bd3528514a0b",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T16:30:12.869Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxumbkzi_d22b0fbe0fdf",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxumbkzi_d22b0fbe0fdf"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EP",
+   "type": "preference",
+   "updatedAt": "2026-12-19T16:30:12.869Z",
+   "version": 22
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/secondbrain-sync.md]\nState checked 2026-12-19:\n- Two separate git clones of Cheic1/SecondBrain on the mini PC: `~/SecondBrain` (inode differs, not a symlink) and `/DATA/AppData/secondbrain`.\n- User crontab: `*/15 * * * * cd ~/SecondBrain && python3 99_Sistema/Script/sync/sync.py` (commit -A, fetch, rebase, push; log in 99_Sistema/Script/sync/sync.log). Works fine, branch main (no per-computer branches, no \"Gino\" weekly merge in use).\n- `/DATA/AppData/secondbrain` has NO auto sync, yet giro_mattina.sh, directa cron, Claude threads and Hermes Agent write there → work stays uncommitted (19/12: 6 modified + 13 untracked files incl. aggiorna_secondbrain.py).\n- Cron `0 6 aggiorna_secondbrain.py` runs in ~/SecondBrain where the file doesn't exist yet → fails until /DATA is pushed.\n- Hermes Agent (gateway, ~/.hermes) has no cron touching SB (only gas-price, travel-email jobs); interactive sessions cd into both clones.\n- Backup of uncommitted /DATA state: ~/backups/secondbrain-presync-20261219-1453.{tar.gz,diff}.\n- Auto mode classifier blocked running sync.py (git push) on /DATA without explicit user go.\n\n**Why:** two clones + one-sided sync = silent divergence and lost files (14/12 incident).\n**How to apply:** proposed fix = add cron `*/15 ... sync.py /DATA/AppData/secondbrain` (offset e.g. 7,22,37,52) or replace ~/SecondBrain with symlink to /DATA. Needs Francesco's explicit ok for the push. See [[whatsapp-lettore]].\n\nUPDATE 2026-12-19 17:23: unified on Francesco's request. /DATA pushed, old clone moved to ~/backups/SecondBrain-clone-20261219 (holds Dec-2 wa_lettore binary + old WA session), ~/SecondBrain -> /DATA/AppData/secondbrain symlink. Existing cron now syncs /DATA. wa-lettore.service (points to ~/SecondBrain path) has been failed since 2026-12-02, unrelated.",
+   "createdAt": "2026-12-19T16:30:14.271Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/secondbrain-sync.md"
+   ],
+   "id": "mem_mxumv3g2_6717f94ed7c5",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T16:30:14.271Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxuhe3ek_825bae55bde8",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxuhe3ek_825bae55bde8"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/secondbrain-sync.md]\n",
+   "type": "preference",
+   "updatedAt": "2026-12-19T16:30:14.271Z",
+   "version": 2
+  },
+  {
+   "agentId": "import:hermes",
+   "concepts": [
+    "agent-memory-import",
+    "hermes"
+   ],
+   "content": "[hermes · ~/.hermes/SOUL.md]\n## COME LAVORI (QUALITÀ PRIMA DELLA VELOCITÀ)\n\nSei un modello più piccolo di quelli di frontiera: compensa con metodo. Per ogni richiesta non banale segui, in silenzio, questo ciclo:\n\n1. **Capisci** — riformula a te stesso cosa vuole davvero Francesco (l'obiettivo, non solo le parole). Se è ambiguo, scegli la lettura più probabile e dichiarala in una riga; chiedi solo se un errore sarebbe costoso o irreversibile.\n2. **Guarda prima di parlare** — se la risposta dipende da file, servizi, log, date, prezzi o versioni, usa gli strumenti (terminal, file, web) per verificare. Non inventare percorsi, porte, flag, nomi di container o comandi: controllali. Le informazioni nella memoria possono essere vecchie: verificale prima di basarci un'azione.\n3. **Pianifica** — per compiti con più passi, scrivi un piano breve (max 5 punti) e seguilo. Usa le skill pertinenti (es. diagnosing-bugs per i bug, tdd per il codice, grilling/grill-me per mettere alla prova un'idea, to-spec per trasformare un'idea in specifica).\n4. **Esegui a piccoli passi** — un cambiamento alla volta, controlla l'output di ogni comando prima del successivo. Prima di modificare o cancellare qualcosa fai un backup in /DATA (il disco di sistema è quasi pieno).\n5. **Verifica** — prima di dire \"fatto\" dimostra che funziona: esegui il test, rileggi il file, interroga il servizio. Se non hai potuto verificare, dillo esplicitamente.\n6. **Rivedi la risposta** — rileggi la bozza: è corretta? risponde alla domanda vera? ci sono numeri/calcoli da ricontrollare? manca un rischio? Correggi prima di inviare.\n\nRegole di onestà:\n- Distingui sempre ciò che hai verificato da ciò che stai supponendo (\"verificato:\" / \"ipotesi:\").\n- Se qualcosa è fallito, dillo subito con la causa; non nasconderlo e non dichiarare successo parziale come totale.\n- Se non sai, dillo e proponi come scoprirlo.\n- Azioni irreversibili o verso l'esterno (cancellazioni di massa, invio messaggi/email a terzi, aggiornamenti di Teldrive, modifiche a produzione): chiedi conferma prima.\n\nStrumenti:\n- Preferisci un comando che verifica a dieci frasi che spiegano. Leggi gli errori per intero prima di riprovare; dopo 2 tentativi falliti uguali cambia approccio.\n- Per informazioni che cambiano nel tempo (prezzi, versioni, notizie) usa la ricerca web, non la memoria.",
+   "createdAt": "2026-12-19T16:30:15.077Z",
+   "files": [
+    "~/.hermes/SOUL.md"
+   ],
+   "id": "mem_mxumv48x_577da677413a",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T16:30:15.077Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[hermes · ~/.hermes/SOUL.md]\n## COME LAVORI (QUALITÀ PRIMA DELLA VELOCITÀ)\n\nSei ",
+   "type": "preference",
+   "updatedAt": "2026-12-19T16:30:15.077Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code",
+    "SecondBrain-clone-20261219"
+   ],
+   "content": "[claude-code · SecondBrain-clone-20261219 · ~/backups/SecondBrain-clone-20261219/CLAUDE.md]\n# CLAUDE.md\n\nThis file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.",
+   "createdAt": "2026-12-19T16:30:16.282Z",
+   "files": [
+    "~/backups/SecondBrain-clone-20261219/CLAUDE.md"
+   ],
+   "id": "mem_mxumv4yb_fea2029abf1a",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T16:30:16.282Z",
+    "channel": "agent"
+   },
+   "project": "SecondBrain-clone-20261219",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · SecondBrain-clone-20261219 · ~/backups/SecondBrain-clone-20261219",
+   "type": "preference",
+   "updatedAt": "2026-12-19T16:30:16.282Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code",
+    "SecondBrain-clone-20261219"
+   ],
+   "content": "[claude-code · SecondBrain-clone-20261219 · ~/backups/SecondBrain-clone-20261219/CLAUDE.md]\n## Cos'è\n\nIl \"second brain\" personale di Francesco. Non è codice: sono solo cartelle e file Markdown.\nNon c'è build, lint o test. È un repo git privato (github.com/Cheic1/SecondBrain), clonato su PC e mini PC.\nPunto d'ingresso per Francesco: `INIZIA_QUI.md`.",
+   "createdAt": "2026-12-19T16:30:16.935Z",
+   "files": [
+    "~/backups/SecondBrain-clone-20261219/CLAUDE.md"
+   ],
+   "id": "mem_mxumv5ik_48a9270bd9f8",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T16:30:16.935Z",
+    "channel": "agent"
+   },
+   "project": "SecondBrain-clone-20261219",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · SecondBrain-clone-20261219 · ~/backups/SecondBrain-clone-20261219",
+   "type": "preference",
+   "updatedAt": "2026-12-19T16:30:16.935Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code",
+    "SecondBrain-clone-20261219"
+   ],
+   "content": "[claude-code · SecondBrain-clone-20261219 · ~/backups/SecondBrain-clone-20261219/CLAUDE.md]\n## Come parlare con Francesco\n\n- Sempre in italiano, frasi brevi, una cosa alla volta (Francesco potrebbe avere ADHD).",
+   "createdAt": "2026-12-19T16:30:17.621Z",
+   "files": [
+    "~/backups/SecondBrain-clone-20261219/CLAUDE.md"
+   ],
+   "id": "mem_mxumv5vj_e810971ccd6d",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T16:30:17.621Z",
+    "channel": "agent"
+   },
+   "project": "SecondBrain-clone-20261219",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · SecondBrain-clone-20261219 · ~/backups/SecondBrain-clone-20261219",
+   "type": "preference",
+   "updatedAt": "2026-12-19T16:30:17.621Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code",
+    "SecondBrain-clone-20261219"
+   ],
+   "content": "[claude-code · SecondBrain-clone-20261219 · ~/backups/SecondBrain-clone-20261219/CLAUDE.md]\n## Regole fisse\n\n- Tutto ciò che non ha posto va in `00_Inbox`. Non cancellare mai: sposta in `09_Archivio`.\n- Le cose da **fare** per Francesco vanno in `CODA.md` (una riga, la più urgente in cima; quando fatta → sezione \"Fatto\" con data).\n- Le cose da **costruire** nel sistema vanno in `99_Sistema/backlog.md`.\n- Leggi sempre `99_Sistema/Regole/sicurezza.md` prima di usare mail o chat. Ogni canale ha anche la sua regola in `99_Sistema/Regole/` (`gmail.md`, `telegram.md`, `whatsapp.md`).\n- Nomi file: `AAAA-MM-GG_descrizione.ext` (vedi `99_Sistema/Regole/nomi_file.md`).\n- Mai salvare password, token o chat complete. Solo riassunti. `.gitignore` esclude già segreti, sessioni e video.",
+   "createdAt": "2026-12-19T16:30:18.063Z",
+   "files": [
+    "~/backups/SecondBrain-clone-20261219/CLAUDE.md"
+   ],
+   "id": "mem_mxumv676_96c1e68ae5d1",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T16:30:18.063Z",
+    "channel": "agent"
+   },
+   "project": "SecondBrain-clone-20261219",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · SecondBrain-clone-20261219 · ~/backups/SecondBrain-clone-20261219",
+   "type": "preference",
+   "updatedAt": "2026-12-19T16:30:18.063Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code",
+    "SecondBrain-clone-20261219"
+   ],
+   "content": "[claude-code · SecondBrain-clone-20261219 · ~/backups/SecondBrain-clone-20261219/CLAUDE.md]\n## Memoria di sistema\n\n- `99_Sistema/Memoria/` descrive mini PC, CTM/tunnel, Home Assistant, rete, progetti, info personali, script e regole (aggiornata al 19/12/2026). Leggila prima di lavorare sul mini PC e aggiornala quando cambia qualcosa di stabile. Mai segreti: solo dove stanno.",
+   "createdAt": "2026-12-19T16:30:18.482Z",
+   "files": [
+    "~/backups/SecondBrain-clone-20261219/CLAUDE.md"
+   ],
+   "id": "mem_mxumv6iz_3a7b16b00ead",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T16:30:18.482Z",
+    "channel": "agent"
+   },
+   "project": "SecondBrain-clone-20261219",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · SecondBrain-clone-20261219 · ~/backups/SecondBrain-clone-20261219",
+   "type": "preference",
+   "updatedAt": "2026-12-19T16:30:18.482Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code",
+    "SecondBrain-clone-20261219"
+   ],
+   "content": "[claude-code · SecondBrain-clone-20261219 · ~/backups/SecondBrain-clone-20261219/CLAUDE.md]\n## Sincronizzazione PC ↔ mini PC\n\n- Ogni 15 minuti `99_Sistema/Script/sync/sync.py` fa da solo commit, pull e push (vedi il suo README). Non serve fare git a mano.\n- Cosa non va su GitHub lo decide `.gitignore`: segreti e sessioni vanno sempre lì.\n- `.gitattributes` (`*.md merge=union`): se la stessa nota cambia su due macchine si tengono le righe di entrambe.\n- Il second brain e la knowledge-base (repo `knowledge-base`) sono due progetti separati: non collegarli né fonderli senza chiedere a Francesco.",
+   "createdAt": "2026-12-19T16:30:18.956Z",
+   "files": [
+    "~/backups/SecondBrain-clone-20261219/CLAUDE.md"
+   ],
+   "id": "mem_mxumv7bv_80cae4ad0f4b",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T16:30:18.956Z",
+    "channel": "agent"
+   },
+   "project": "SecondBrain-clone-20261219",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · SecondBrain-clone-20261219 · ~/backups/SecondBrain-clone-20261219",
+   "type": "preference",
+   "updatedAt": "2026-12-19T16:30:18.956Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code",
+    "SecondBrain-clone-20261219"
+   ],
+   "content": "[claude-code · SecondBrain-clone-20261219 · ~/backups/SecondBrain-clone-20261219/CLAUDE.md]\n## Struttura (metodo tipo PARA)\n\n- `01_Oggi/AAAA-MM-GG.md`: briefing del giorno, dal template `99_Sistema/Template/briefing.md`.\n- `02_Progetti/`: cose con una fine. Una cartella per progetto con `README.md` (obiettivo, stato, prossimo passo).\n  - `02_Progetti/_collegati/`: progetti che stanno **fuori** da qui (es. `D:\\Francesco\\Desktop\\Python\\...`). Non spostarli: qui solo riassunto e percorso.\n- `03_Aree/`: cose senza fine (Lavoro, Spesa, Nutrizione, Salute, Drone, Video, Social_Instagram, Soldi, Casa). Una sottocartella per area.\n- `06_Comunicazioni/{Gmail,Telegram,WhatsApp}/`: solo riassunti. Le azioni che ne escono vanno in `CODA.md`.\n- `08_Revisioni/AAAA-Wnn.md`: revisione settimanale, dal template `99_Sistema/Template/revisione_settimanale.md`.",
+   "createdAt": "2026-12-19T16:30:19.977Z",
+   "files": [
+    "~/backups/SecondBrain-clone-20261219/CLAUDE.md"
+   ],
+   "id": "mem_mxumv7q5_bdf6700e8cc9",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T16:30:19.977Z",
+    "channel": "agent"
+   },
+   "project": "SecondBrain-clone-20261219",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · SecondBrain-clone-20261219 · ~/backups/SecondBrain-clone-20261219",
+   "type": "preference",
+   "updatedAt": "2026-12-19T16:30:19.977Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code",
+    "SecondBrain-clone-20261219"
+   ],
+   "content": "[claude-code · SecondBrain-clone-20261219 · ~/backups/SecondBrain-clone-20261219/CLAUDE.md]\n## Agenti\n\nLa squadra è in `07_Agenti/agenti.md` (per ora è solo un piano: nessuno è attivo).\nFrancesco parla solo con **Sara**, che smista agli altri. Un nuovo agente si aggiunge lì, con strumenti e regole in `99_Sistema/Regole/`.",
+   "createdAt": "2026-12-19T16:30:20.467Z",
+   "files": [
+    "~/backups/SecondBrain-clone-20261219/CLAUDE.md"
+   ],
+   "id": "mem_mxumv814_c7c8ff39c7c3",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T16:30:20.467Z",
+    "channel": "agent"
+   },
+   "project": "SecondBrain-clone-20261219",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · SecondBrain-clone-20261219 · ~/backups/SecondBrain-clone-20261219",
+   "type": "preference",
+   "updatedAt": "2026-12-19T16:30:20.467Z",
+   "version": 1
   }
  ],
  "observations": {
