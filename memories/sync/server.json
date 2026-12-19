@@ -40465,7 +40465,7 @@
     "~/.hermes/memories/USER.md"
    ],
    "id": "mem_mxul8zwc_135b0d47b168",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-19T15:45:04.034Z",
@@ -41184,6 +41184,36 @@
    "type": "preference",
    "updatedAt": "2026-12-19T17:15:04.857Z",
    "version": 1
+  },
+  {
+   "agentId": "import:hermes",
+   "concepts": [
+    "agent-memory-import",
+    "hermes"
+   ],
+   "content": "[hermes · ~/.hermes/memories/USER.md]\nFrancesco (Italian, ADHD): Italian responses, action-first, numbered steps, no preamble/closer, restate situation, 1 concrete next step. Tech: Termius, npx, cloudflared, git, docker, systemctl, curl, jq, SSH. Dislikes troubleshooting loops; wants first‑time working solutions with pre‑validated commands. Prefers passive tracking of repos/media/appointments/tasks; natural info extraction. Drone business: wedding/event videography. Gear: DJI Mini 2/3, awaiting Avata 2; Goggles 2, RC Motion 2, DJI FPV RC 2; custom 5\" \"Pino\" (planning O3/O4 Lite upgrade). A1‑A3 patentino + insured. Prefers neumorphism/glassmorphism dark UI with emerald/mint accents. Uses /DATA/AppData/ as root for all project folders and Docker containers. Prefers frequent status updates during longer tasks; dislikes unexplained pauses or silence. Prefers frontend/backend separated structure for full-stack projects. Prefers high-quality, modern UI design similar to Linear or Vercel.\n§\n\n§\nSecondBrain: /DATA/AppData/secondbrain. Source of truth. Read INDEX.md at start of each Telegram thread. Use session_search for past info.",
+   "createdAt": "2026-12-19T18:45:04.083Z",
+   "files": [
+    "~/.hermes/memories/USER.md"
+   ],
+   "id": "mem_mxuroh9e_c168a97576af",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T18:45:04.083Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxul8zwc_135b0d47b168",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxul8zwc_135b0d47b168"
+   ],
+   "title": "[hermes · ~/.hermes/memories/USER.md]\nFrancesco (Italian, ADHD): Italian respons",
+   "type": "preference",
+   "updatedAt": "2026-12-19T18:45:04.083Z",
+   "version": 6
   }
  ],
  "observations": {
