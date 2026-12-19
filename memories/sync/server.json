@@ -38899,7 +38899,7 @@
     "~/SecondBrain/CLAUDE.md"
    ],
    "id": "mem_mwtowrux_aa43ad1416d1",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-11-23T20:00:03.725Z",
@@ -38928,7 +38928,7 @@
     "~/SecondBrain/CLAUDE.md"
    ],
    "id": "mem_mwtowryq_0eee9cf13210",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-11-23T20:00:03.877Z",
@@ -38957,7 +38957,7 @@
     "~/SecondBrain/CLAUDE.md"
    ],
    "id": "mem_mwtows2q_be0201c5dbe7",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-11-23T20:00:04.015Z",
@@ -40354,7 +40354,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md"
    ],
    "id": "mem_mxuhe30o_12356967b990",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-19T13:57:02.916Z",
@@ -40539,6 +40539,215 @@
    "type": "preference",
    "updatedAt": "2026-12-19T16:00:07.394Z",
    "version": 5
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EPG setup](iptv-epg-setup.md) — Dispatcharr→Jellyfin chain, EPG sources, pitfalls, ffmpeg wrapper fix for live TV freeze/loop\n- [Server audit Nov 2026](server-audit-2026-11.md) — CPU hogs (hermes-webui loop, crowdsec healthcheck, GNOME), disk 87%, half-done folder migration\n- [Immich](immich.md) — stack foto in /DATA/AppData/immich-app, stato e cose da chiudere\n- [StreamingCommunity + Teldrive](streamingcommunity-teldrive.md) — panel loses moved files; mergerfs union fix (done 2026-11-12)\n- [HA Diorama 3D](home-assistant-diorama.md) — Casa 3D view, floor plan from Drive, Diorama config schema\n- [VidBee](vidbee.md) — downloader on 3010/3110, yt-dlp Alpine wrapper fix, no transcription in Docker, publish via CTM\n- [WhatsApp lettore + riassunti chat](whatsapp-lettore.md) — read-only reader, agente_chat v2 (2026-12-19) → HA card/notify, scripts lost 14/12 rebuilt, WA needs QR relogin\n- [Tuya local](tuya-local.md) — tuya_local fix Luce Camera, pending Smart IR/battery, how to edit root-owned HA storage\n- [Jarvis HA](jarvis-ha.md) — brain-mcp :8765, HA token file, agent/pipeline config via API, pending items\n- [Sono a casa → Emma](sono-a-casa-emma.md) — HA event + host service sends WhatsApp on arrival, guard vs flappy trackers, prova/attivo switch\n- [Khoj](khoj.md) — AI assistant on secondbrain notes, khoj.cheic2.it, local e5 embeddings, pending cron + CF Access\n- [Agent Reach](agent-reach.md) — internet/social CLI for agents, channel status, Reddit 403 + YouTube 429 pitfalls\n- [Teldrive updates](teldrive-updates.md) — never apply without consent; upgraded to :latest (2.0.19) 2026-12-14, rollback assets, rclone switch pending\n- [freellmapi](freellmapi.md) — free LLM API aggregator on :3001, keys per built-in provider, Sail needs Francesco's signup\n- [HA dashboard + perf](ha-dashboard-perf.md) — 2026-12-19 recorder slim, default dashboard casa-home (Mushroom/Bubble), Assist local intents, Jarvis LLM hang\n- [Reddit bisogni → app](reddit-bisogni.md) — script Arctic Shift ripetibile, report in 02_Progetti/idee-app-reddit, idea artigiani WhatsApp\n- [Second brain sync](secondbrain-sync.md) — 2 clones (~/SecondBrain synced every 15 min, /DATA/AppData/secondbrain NOT synced), backup 19/12, fix pending ok\n- [Second brain Memoria docs](secondbrain-memoria-docs.md) — 99_Sistema/Memoria/ = readable dump of all memory (19/12), unmerged-branch notes, keep updated",
+   "createdAt": "2026-12-19T16:15:04.302Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md"
+   ],
+   "id": "mem_mxumbkzi_d22b0fbe0fdf",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T16:15:04.302Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxuhe30o_12356967b990",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxuhe30o_12356967b990"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EP",
+   "type": "preference",
+   "updatedAt": "2026-12-19T16:15:04.302Z",
+   "version": 21
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/secondbrain-memoria-docs.md]\n2026-12-19: wrote 99_Sistema/Memoria/ (README index + 01 mini PC, 02 CTM, 03 HA, 04 rete, 05 progetti, 06 personale, 07 script, 08 regole/aperti) in the SecondBrain repo, pushed to main as fb3c311 from /DATA/AppData/secondbrain. Linked from INIZIA_QUI.md, CLAUDE.md, 99_Sistema/README.md. No secrets, policy numbers, plates or booking codes.\n\nFindings then: many notes live only on unmerged branches claude/project-thread-* (colite, serra, moto, borsa, jarvis, frigo); borsa dashboard not running; VidBee stopped; wa_invia and sono_a_casa scripts lost; backup-immich fails (Google Drive full); root disk 98%.\n\n**How to apply:** when a stable fact changes (port, service, rule), update the matching file there too. Related: [[secondbrain-sync]].",
+   "createdAt": "2026-12-19T16:15:04.546Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/secondbrain-memoria-docs.md"
+   ],
+   "id": "mem_mxumbl8w_60841bbdd692",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T16:15:04.546Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/secondbrain-memoria-d",
+   "type": "preference",
+   "updatedAt": "2026-12-19T16:15:04.546Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-pre-ape/memory/pre-ape-launch.md]\nLaunch plan doc (Claude Docs, 2026-12-19): https://claude.ai/artifact/FuSKqmySqEYWgaUYXEdVCE\n\nPricing approved by Francesco 2026-12-19; rest proposed: target = geometri certificatori in Lombardia (CENED export is the edge); price 19 €/mese o 190 €/anno, Studio 39 €/mese, 10 soci fondatori a 99 €/anno; pilot 7 Jan – 31 Mar 2027, go/no-go = ≥5 paganti + 8 utenti attivi.\n\nDoc has a \"Contatti\" tab (40 Lombardy APE studios from public sites, status dropdown) and a \"Video e pubblicità\" section: 5 YouTube tutorials + Shorts/Reels, CENED video first, no paid ads before March 2027.\n\nGaps found in code/config at 2026-12-19: no payments; no password reset / email verification (only register, login, accept-terms); `LEGAL_*` fields empty in production `.env`; app hosted at home via cloudflared tunnel; no studio logo on report.\n\n**Why:** later threads may pick up the technical to-dos (password reset, logo, VPS migration, Stripe).\n**How to apply:** check the doc for current decisions before starting launch-related work. Related: [[cened-xml-import]]",
+   "createdAt": "2026-12-19T16:15:04.821Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-pre-ape/memory/pre-ape-launch.md"
+   ],
+   "id": "mem_mxumbleb_412f0760e131",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T16:15:04.821Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-pre-ape/memory/pre-ape-launch.md",
+   "type": "preference",
+   "updatedAt": "2026-12-19T16:15:04.821Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code",
+    "SecondBrain"
+   ],
+   "content": "[claude-code · SecondBrain · ~/SecondBrain/CLAUDE.md]\n## Memoria di sistema\n\n- `99_Sistema/Memoria/` descrive mini PC, CTM/tunnel, Home Assistant, rete, progetti, info personali, script e regole (aggiornata al 19/12/2026). Leggila prima di lavorare sul mini PC e aggiornala quando cambia qualcosa di stabile. Mai segreti: solo dove stanno.",
+   "createdAt": "2026-12-19T16:15:05.043Z",
+   "files": [
+    "~/SecondBrain/CLAUDE.md"
+   ],
+   "id": "mem_mxumblj4_9448f5b3b363",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T16:15:05.043Z",
+    "channel": "agent"
+   },
+   "project": "SecondBrain",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · SecondBrain · ~/SecondBrain/CLAUDE.md]\n## Memoria di sistema\n\n- `",
+   "type": "preference",
+   "updatedAt": "2026-12-19T16:15:05.043Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code",
+    "SecondBrain"
+   ],
+   "content": "[claude-code · SecondBrain · ~/SecondBrain/CLAUDE.md]\n## Sincronizzazione PC ↔ mini PC\n\n- Ogni 15 minuti `99_Sistema/Script/sync/sync.py` fa da solo commit, pull e push (vedi il suo README). Non serve fare git a mano.\n- Cosa non va su GitHub lo decide `.gitignore`: segreti e sessioni vanno sempre lì.\n- `.gitattributes` (`*.md merge=union`): se la stessa nota cambia su due macchine si tengono le righe di entrambe.\n- Il second brain e la knowledge-base (repo `knowledge-base`) sono due progetti separati: non collegarli né fonderli senza chiedere a Francesco.",
+   "createdAt": "2026-12-19T16:15:05.178Z",
+   "files": [
+    "~/SecondBrain/CLAUDE.md"
+   ],
+   "id": "mem_mxumblnt_1671c9dd17e6",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T16:15:05.178Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mwtowrux_aa43ad1416d1",
+   "project": "SecondBrain",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mwtowrux_aa43ad1416d1"
+   ],
+   "title": "[claude-code · SecondBrain · ~/SecondBrain/CLAUDE.md]\n## Sincronizzazione PC ↔ m",
+   "type": "preference",
+   "updatedAt": "2026-12-19T16:15:05.178Z",
+   "version": 2
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code",
+    "SecondBrain"
+   ],
+   "content": "[claude-code · SecondBrain · ~/SecondBrain/CLAUDE.md]\n## Struttura (metodo tipo PARA)\n\n- `01_Oggi/AAAA-MM-GG.md`: briefing del giorno, dal template `99_Sistema/Template/briefing.md`.\n- `02_Progetti/`: cose con una fine. Una cartella per progetto con `README.md` (obiettivo, stato, prossimo passo).\n  - `02_Progetti/_collegati/`: progetti che stanno **fuori** da qui (es. `D:\\Francesco\\Desktop\\Python\\...`). Non spostarli: qui solo riassunto e percorso.\n- `03_Aree/`: cose senza fine (Lavoro, Spesa, Nutrizione, Salute, Drone, Video, Social_Instagram, Soldi, Casa). Una sottocartella per area.\n- `06_Comunicazioni/{Gmail,Telegram,WhatsApp}/`: solo riassunti. Le azioni che ne escono vanno in `CODA.md`.\n- `08_Revisioni/AAAA-Wnn.md`: revisione settimanale, dal template `99_Sistema/Template/revisione_settimanale.md`.",
+   "createdAt": "2026-12-19T16:15:05.372Z",
+   "files": [
+    "~/SecondBrain/CLAUDE.md"
+   ],
+   "id": "mem_mxumblum_cbf3f5f6f0ee",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T16:15:05.372Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mwtowryq_0eee9cf13210",
+   "project": "SecondBrain",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mwtowryq_0eee9cf13210"
+   ],
+   "title": "[claude-code · SecondBrain · ~/SecondBrain/CLAUDE.md]\n## Struttura (metodo tipo ",
+   "type": "preference",
+   "updatedAt": "2026-12-19T16:15:05.372Z",
+   "version": 2
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code",
+    "SecondBrain"
+   ],
+   "content": "[claude-code · SecondBrain · ~/SecondBrain/CLAUDE.md]\n## Agenti\n\nLa squadra è in `07_Agenti/agenti.md` (per ora è solo un piano: nessuno è attivo).\nFrancesco parla solo con **Sara**, che smista agli altri. Un nuovo agente si aggiunge lì, con strumenti e regole in `99_Sistema/Regole/`.",
+   "createdAt": "2026-12-19T16:15:05.606Z",
+   "files": [
+    "~/SecondBrain/CLAUDE.md"
+   ],
+   "id": "mem_mxumbm0q_73f939a0ee4f",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T16:15:05.606Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mwtows2q_be0201c5dbe7",
+   "project": "SecondBrain",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mwtows2q_be0201c5dbe7"
+   ],
+   "title": "[claude-code · SecondBrain · ~/SecondBrain/CLAUDE.md]\n## Agenti\n\nLa squadra è in",
+   "type": "preference",
+   "updatedAt": "2026-12-19T16:15:05.606Z",
+   "version": 2
   }
  ],
  "observations": {
