@@ -40177,7 +40177,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md"
    ],
    "id": "mem_mxudkkkl_817b1233c4aa",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-19T12:10:07.051Z",
@@ -40254,6 +40254,63 @@
    "type": "preference",
    "updatedAt": "2026-12-19T12:11:04.269Z",
    "version": 4
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EPG setup](iptv-epg-setup.md) — Dispatcharr→Jellyfin chain, EPG sources, pitfalls, ffmpeg wrapper fix for live TV freeze/loop\n- [Server audit Nov 2026](server-audit-2026-11.md) — CPU hogs (hermes-webui loop, crowdsec healthcheck, GNOME), disk 87%, half-done folder migration\n- [Immich](immich.md) — stack foto in /DATA/AppData/immich-app, stato e cose da chiudere\n- [StreamingCommunity + Teldrive](streamingcommunity-teldrive.md) — panel loses moved files; mergerfs union fix (done 2026-11-12)\n- [HA Diorama 3D](home-assistant-diorama.md) — Casa 3D view, floor plan from Drive, Diorama config schema\n- [VidBee](vidbee.md) — downloader on 3010/3110, yt-dlp Alpine wrapper fix, no transcription in Docker, publish via CTM\n- [WhatsApp lettore + riassunti chat](whatsapp-lettore.md) — read-only reader, agente_chat v2 (2026-12-19) → HA card/notify, scripts lost 14/12 rebuilt, WA needs QR relogin\n- [Tuya local](tuya-local.md) — tuya_local fix Luce Camera, pending Smart IR/battery, how to edit root-owned HA storage\n- [Jarvis HA](jarvis-ha.md) — brain-mcp :8765, HA token file, agent/pipeline config via API, pending items\n- [Sono a casa → Emma](sono-a-casa-emma.md) — HA event + host service sends WhatsApp on arrival, guard vs flappy trackers, prova/attivo switch\n- [Khoj](khoj.md) — AI assistant on secondbrain notes, khoj.cheic2.it, local e5 embeddings, pending cron + CF Access\n- [Agent Reach](agent-reach.md) — internet/social CLI for agents, channel status, Reddit 403 + YouTube 429 pitfalls\n- [Teldrive updates](teldrive-updates.md) — never apply without consent; upgraded to :latest (2.0.19) 2026-12-14, rollback assets, rclone switch pending\n- [freellmapi](freellmapi.md) — free LLM API aggregator on :3001, keys per built-in provider, Sail needs Francesco's signup\n- [HA dashboard + perf](ha-dashboard-perf.md) — 2026-12-19 recorder slim, default dashboard casa-home (Mushroom/Bubble), Assist local intents, Jarvis LLM hang\n- [Reddit bisogni → app](reddit-bisogni.md) — script Arctic Shift ripetibile, report in 02_Progetti/idee-app-reddit, idea artigiani WhatsApp",
+   "createdAt": "2026-12-19T13:15:04.125Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md"
+   ],
+   "id": "mem_mxufw3ie_713ce7211c9c",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T13:15:04.125Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxudkkkl_817b1233c4aa",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxudkkkl_817b1233c4aa"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EP",
+   "type": "preference",
+   "updatedAt": "2026-12-19T13:15:04.125Z",
+   "version": 19
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/reddit-bisogni.md]\n2026-12-19: Francesco vuole trovare su Reddit bisogni ricorrenti per creare un business con app. Non vuole richieste di conferma.\n\n- Script ripetibili: /DATA/AppData/secondbrain/99_Sistema/Script/reddit_bisogni/ (raccogli.py → analizza.py, output in ~/.cache/reddit_bisogni/<data>/). Usano Arctic Shift (vedi [[agent-reach]]); campo `permalink` non valido nell'API; posts/search con `query=` va in timeout, meglio scaricare per subreddit e filtrare in locale.\n- Report: /DATA/AppData/secondbrain/02_Progetti/idee-app-reddit/ (second brain canonico sul mini PC = /DATA/AppData/secondbrain, stesso inode di /mnt/disk1/secondbrain; ~/SecondBrain è un altro clone).\n- Risultato: segnale vero in r/smallbusiness, r/freelance, r/Landlord; r/SomebodyMakeThis/AppIdeas sono saturi di builder AI (commenti = lamentele). Top: pagamenti in ritardo, chiamate perse, preventivi senza risposta, messaggi WhatsApp/IG sparsi, scope creep.\n- Raccomandazione data: app italiana WhatsApp-first per artigiani (chiamata persa → preventivo con follow-up → sollecito). Prossimo passo suggerito: 3 domande a 5 artigiani.\n- GitHub search API non autenticata va spesso in rate limit: distanziare le richieste (~8 s).",
+   "createdAt": "2026-12-19T13:15:04.373Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/reddit-bisogni.md"
+   ],
+   "id": "mem_mxufw3t3_a9c3a8c5e593",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T13:15:04.373Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/reddit-bisogni.md]\n20",
+   "type": "preference",
+   "updatedAt": "2026-12-19T13:15:04.373Z",
+   "version": 1
   }
  ],
  "observations": {
