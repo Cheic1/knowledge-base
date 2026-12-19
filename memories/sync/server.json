@@ -10030,7 +10030,7 @@
     "~/.hermes/memories/USER.md"
    ],
    "id": "mem_mutxn8xd_2e772cfe96de",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-10-04T14:45:11.231Z",
@@ -40224,6 +40224,36 @@
    "type": "preference",
    "updatedAt": "2026-12-19T12:10:07.872Z",
    "version": 2
+  },
+  {
+   "agentId": "import:hermes",
+   "concepts": [
+    "agent-memory-import",
+    "hermes"
+   ],
+   "content": "[hermes · ~/.hermes/memories/USER.md]\nFrancesco (Italian, ADHD): Italian responses, action-first, numbered steps, no preamble/closer, restate situation, 1 concrete next step. Tech: Termius, npx, cloudflared, git, docker, systemctl, curl, jq, SSH. Dislikes troubleshooting loops; wants first‑time working solutions with pre‑validated commands. Prefers passive tracking of repos/media/appointments/tasks; natural info extraction. Drone business: wedding/event videography. Gear: DJI Mini 2/3, awaiting Avata 2; Goggles 2, RC Motion 2, DJI FPV RC 2; custom 5\" \"Pino\" (planning O3/O4 Lite upgrade). A1‑A3 patentino + insured. Prefers neumorphism/glassmorphism dark UI with emerald/mint accents. Uses /DATA/AppData/ as root for all project folders and Docker containers. Prefers frequent status updates during longer tasks; dislikes unexplained pauses or silence. Prefers frontend/backend separated structure for full-stack projects. Prefers high-quality, modern UI design similar to Linear or Vercel.\n§\nFrancesco (Italian) prefers action-first responses, numbered steps, restates situation in every turn, one concrete next step. Uses FreeLLMAPI (Docker omniroute, port 3001). Wants frequent status updates during longer tasks.",
+   "createdAt": "2026-12-19T12:11:04.269Z",
+   "files": [
+    "~/.hermes/memories/USER.md"
+   ],
+   "id": "mem_mxudlsn6_0594b675c31e",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T12:11:04.269Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mutxn8xd_2e772cfe96de",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mutxn8xd_2e772cfe96de"
+   ],
+   "title": "[hermes · ~/.hermes/memories/USER.md]\nFrancesco (Italian, ADHD): Italian respons",
+   "type": "preference",
+   "updatedAt": "2026-12-19T12:11:04.269Z",
+   "version": 4
   }
  ],
  "observations": {
