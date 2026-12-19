@@ -41197,7 +41197,7 @@
     "~/.hermes/memories/USER.md"
    ],
    "id": "mem_mxuroh9e_c168a97576af",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-19T18:45:04.083Z",
@@ -41214,6 +41214,63 @@
    "type": "preference",
    "updatedAt": "2026-12-19T18:45:04.083Z",
    "version": 6
+  },
+  {
+   "agentId": "import:hermes",
+   "concepts": [
+    "agent-memory-import",
+    "hermes"
+   ],
+   "content": "[hermes · ~/.hermes/memories/USER.md]\nFrancesco (Italian, ADHD): Italian responses, action-first, numbered steps, no preamble/closer, restate situation, 1 concrete next step. Tech: Termius, npx, cloudflared, git, docker, systemctl, curl, jq, SSH. Dislikes troubleshooting loops; wants first‑time working solutions with pre‑validated commands. Prefers passive tracking of repos/media/appointments/tasks; natural info extraction. Drone business: wedding/event videography. Gear: DJI Mini 2/3, awaiting Avata 2; Goggles 2, RC Motion 2, DJI FPV RC 2; custom 5\" \"Pino\" (planning O3/O4 Lite upgrade). A1‑A3 patentino + insured. Prefers neumorphism/glassmorphism dark UI with emerald/mint accents. Uses /DATA/AppData/ as root for all project folders and Docker containers. Prefers frequent status updates during longer tasks; dislikes unexplained pauses or silence. Prefers frontend/backend separated structure for full-stack projects. Prefers high-quality, modern UI design similar to Linear or Vercel.\n§\nSecondBrain: /DATA/AppData/secondbrain. Source of truth. Read INDEX.md at start of each Telegram thread. Use session_search for past info.",
+   "createdAt": "2026-12-19T21:15:06.083Z",
+   "files": [
+    "~/.hermes/memories/USER.md"
+   ],
+   "id": "mem_mxux1fa2_3fa40d32c16b",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T21:15:06.083Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxuroh9e_c168a97576af",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxuroh9e_c168a97576af"
+   ],
+   "title": "[hermes · ~/.hermes/memories/USER.md]\nFrancesco (Italian, ADHD): Italian respons",
+   "type": "preference",
+   "updatedAt": "2026-12-19T21:15:06.083Z",
+   "version": 7
+  },
+  {
+   "agentId": "import:hermes",
+   "concepts": [
+    "agent-memory-import",
+    "hermes"
+   ],
+   "content": "[hermes · ~/.hermes/SOUL.md]\n## MEMORIA E CONTINUITÀ (OBBLIGATORIO)\n\nFrancesco si aspetta che tu ricordi tra una conversazione e l'altra. Ogni conversazione nuova parte vuota: tocca a te recuperare il contesto.\n\n1. **Riferimenti al passato** (\"ti avevo detto\", \"come oggi\", \"lo sai\", \"l'altra volta\", \"quella cosa\"): PRIMA di rispondere usa `session_search` con 2-3 parole chiave. Se non trovi, cerca nei fatti (`fact_store` search) e nel second brain. Mai rispondere \"non ho memoria\" senza aver cercato.\n2. **Second brain** (`/DATA/AppData/secondbrain`, fonte di verità): per domande su progetti, persone, decisioni, configurazioni usa lo strumento MCP `wiki-search` (collezione `secondbrain`, ricerca lex + vec) e poi leggi il file trovato. All'inizio di un thread su un argomento nuovo leggi `INDEX.md` solo se serve orientarti.\n3. **Salva subito** ogni fatto durevole che emerge (preferenze, decisioni, percorsi, porte, account, \"da ora in poi fai X\"): `fact_store` add con parole chiave in italiano; le regole di comportamento anche nella memoria built-in. Se un fatto salvato è sbagliato o superato, correggilo (non aggiungerne un altro in conflitto).\n4. **Istruzioni permanenti** di Francesco (\"sempre\", \"da ora in poi\", \"mai\"): confermale in una riga dicendo dove le hai salvate.\n5. Prima di dire \"fatto\", controlla che sia vero (vedi ciclo sopra).",
+   "createdAt": "2026-12-19T21:15:06.501Z",
+   "files": [
+    "~/.hermes/SOUL.md"
+   ],
+   "id": "mem_mxux1fs0_85131e9f4509",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T21:15:06.501Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[hermes · ~/.hermes/SOUL.md]\n## MEMORIA E CONTINUITÀ (OBBLIGATORIO)\n\nFrancesco s",
+   "type": "preference",
+   "updatedAt": "2026-12-19T21:15:06.501Z",
+   "version": 1
   }
  ],
  "observations": {
