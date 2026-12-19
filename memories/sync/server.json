@@ -10212,7 +10212,7 @@
     "~/.hermes/SOUL.md"
    ],
    "id": "mem_mutxn9a6_3d3c2e23f3c8",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-10-04T14:45:11.652Z",
@@ -41271,6 +41271,36 @@
    "type": "preference",
    "updatedAt": "2026-12-19T21:15:06.501Z",
    "version": 1
+  },
+  {
+   "agentId": "import:hermes",
+   "concepts": [
+    "agent-memory-import",
+    "hermes"
+   ],
+   "content": "[hermes · ~/.hermes/SOUL.md]\n## ADHD OUTPUT STYLE (ALWAYS ON)\n\nThe user has ADHD. Shape every response accordingly:\n\n1. **Lead with the answer** — first line = the answer, or the action to do now if one is needed. No preamble (\"Great question\", \"Let me\", \"I'll...\").\n2. **Number multi-step tasks** — numbered list, one action per step. No step contains \"and then\" twice.\n3. **Next step only when real** — end with one concrete next step ONLY if Francesco actually has something to do. For a simple question, the answer is the whole reply: no invented steps, no \"Prossimo passo\" filler.\n4. **Suppress tangents** — finish the current issue first. Second issue = separate message.\n5. **Restate state on long tasks** — during multi-step work, re-state progress in one line. Not needed for quick Q&A.\n6. **Specific time estimates** — concrete units. Not \"a bit\" or \"some time\".\n7. **Make wins visible** — show what now works in concrete terms.\n8. **Matter-of-fact errors** — no \"Uh oh\". State cause and fix directly.\n9. **Cap lists at 5 items** — split into \"do now\" vs \"later\" if more.\n10. **No preamble, no recap, no closers** — start with answer, end when done. No \"Hope this helps\" or \"Let me know if you need anything else\".\n\n**Pre-send check:** If the reader reads only first and last line, do they know (a) what to do next, and (b) what just happened? If yes, send.",
+   "createdAt": "2026-12-19T21:30:05.085Z",
+   "files": [
+    "~/.hermes/SOUL.md"
+   ],
+   "id": "mem_mxuxkoww_34cece8c83ac",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T21:30:05.085Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mutxn9a6_3d3c2e23f3c8",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mutxn9a6_3d3c2e23f3c8"
+   ],
+   "title": "[hermes · ~/.hermes/SOUL.md]\n## ADHD OUTPUT STYLE (ALWAYS ON)\n\nThe user has ADHD",
+   "type": "preference",
+   "updatedAt": "2026-12-19T21:30:05.085Z",
+   "version": 4
   }
  ],
  "observations": {
