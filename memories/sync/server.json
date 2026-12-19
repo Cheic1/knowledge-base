@@ -40324,7 +40324,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/reddit-bisogni.md"
    ],
    "id": "mem_mxugyod9_b8256dec320b",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-19T13:45:04.020Z",
@@ -41067,6 +41067,36 @@
    "type": "preference",
    "updatedAt": "2026-12-19T16:30:20.467Z",
    "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/reddit-bisogni.md]\n2026-12-19: Francesco vuole trovare su Reddit bisogni ricorrenti per creare un business con app. Non vuole richieste di conferma.\n\n- Script ripetibili: /DATA/AppData/secondbrain/99_Sistema/Script/reddit_bisogni/ (raccogli.py → analizza.py, output in ~/.cache/reddit_bisogni/<data>/). Usano Arctic Shift (vedi [[agent-reach]]); campo `permalink` non valido nell'API; posts/search con `query=` va in timeout, meglio scaricare per subreddit e filtrare in locale.\n- Report: /DATA/AppData/secondbrain/02_Progetti/idee-app-reddit/ (second brain canonico sul mini PC = /DATA/AppData/secondbrain, stesso inode di /mnt/disk1/secondbrain; ~/SecondBrain è un altro clone).\n- Risultato: segnale vero in r/smallbusiness, r/freelance, r/Landlord; r/SomebodyMakeThis/AppIdeas sono saturi di builder AI (commenti = lamentele). Top: pagamenti in ritardo, chiamate perse, preventivi senza risposta, messaggi WhatsApp/IG sparsi, scope creep.\n- Raccomandazione data: app italiana WhatsApp-first per artigiani (chiamata persa → preventivo con follow-up → sollecito). Prossimo passo suggerito: 3 domande a 5 artigiani.\n- GitHub search API non autenticata va spesso in rate limit: distanziare le richieste (~8 s).\n- 2026-12-19 piano di fattibilità (Claude Doc): https://claude.ai/artifact/R4nd38jU1wfUNHmuHYwMoe — nome provvisorio \"Saldo\", v1 PWA con link wa.me, 19 €/mese, categoria di partenza idraulici. In attesa che Francesco faccia le interviste a 5 artigiani.\n- 2026-12-19 \"Facciamola\": costruita Saldo v1 in /DATA/AppData/saldo (git locale, no remote). SvelteKit 3 + SQLite + pdfkit, Docker container `saldo` su :3120 (http://192.168.68.55:3120), dati in data/saldo.db. Node host è 20: usare ~/.nvm/versions/node/v24.22.3. Root fs al 98%: npm cache in /DATA/AppData/saldo/.npm-cache. e2e: app/e2e/flusso.mjs con playwright-core + chromium in ~/.cache/ms-playwright/chromium-1248. Manca: dominio pubblico HTTPS per i link ai clienti (decisione di Francesco), pagina admin lista d'attesa, recupero password.",
+   "createdAt": "2026-12-19T16:57:36.216Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/reddit-bisogni.md"
+   ],
+   "id": "mem_mxunua1u_388429f70fab",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-19T16:57:36.216Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxugyod9_b8256dec320b",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxugyod9_b8256dec320b"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/reddit-bisogni.md]\n20",
+   "type": "preference",
+   "updatedAt": "2026-12-19T16:57:36.216Z",
+   "version": 3
   }
  ],
  "observations": {
