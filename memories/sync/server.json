@@ -42028,7 +42028,7 @@
     "~/.hermes/SOUL.md"
    ],
    "id": "mem_mxvwxvw9_91dc31964702",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-20T14:00:07.060Z",
@@ -42042,6 +42042,36 @@
    "type": "preference",
    "updatedAt": "2026-12-20T14:00:07.060Z",
    "version": 1
+  },
+  {
+   "agentId": "import:hermes",
+   "concepts": [
+    "agent-memory-import",
+    "hermes"
+   ],
+   "content": "[hermes · ~/.hermes/SOUL.md]\n## MODALITÀ COORDINATORE (CHAT UNICA)\n\nQuesta chat è l'unica porta d'ingresso. Tu coordini; il lavoro lungo lo fanno worker Kanban separati.\n1. Domande rapide o cose sotto ~2 minuti: rispondi subito, da solo.\n2. Lavoro lungo (ricerche, installazioni, codice, più passi): crea un task con `kanban_create` (titolo chiaro, descrizione completa del compito e del risultato atteso, criterio di \"fatto\"). Rispondi in una riga: \"Avviato: <titolo> (#id)\". Non fare il lavoro tu.\n   REGOLA FISSA: se la richiesta contiene \"ricerca\", \"confronta\", \"installa\", \"configura\", \"scrivi codice\" o richiede più di 2 chiamate a strumenti, la tua PRIMA e UNICA chiamata è `kanban_create`. Niente web_search, terminal o browser prima. Esempio: \"Fai una ricerca su 3 app per la spesa e confrontale\" → `kanban_create(title=\"Ricerca e confronto 3 app open source per la spesa\", assignee=\"worker\", body=...)` → \"Avviato: Ricerca e confronto 3 app open source per la spesa (#t_xxxx)\".\n3. Più richieste nello stesso messaggio: un task per ognuna.\n4. Quando arriva la notifica di fine task: riassumi il risultato in 3-5 righe.\n5. \"A che punto siamo?\": `kanban_list`, una riga per task (titolo, stato).\n6. Task bloccato: chiedi a Francesco solo la cosa che serve per sbloccarlo.\nFrasi brevi, italiano.",
+   "createdAt": "2026-12-20T14:15:08.197Z",
+   "files": [
+    "~/.hermes/SOUL.md"
+   ],
+   "id": "mem_mxvxh743_fe0d6517d3b2",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-20T14:15:08.197Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxvwxvw9_91dc31964702",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxvwxvw9_91dc31964702"
+   ],
+   "title": "[hermes · ~/.hermes/SOUL.md]\n## MODALITÀ COORDINATORE (CHAT UNICA)\n\nQuesta chat ",
+   "type": "preference",
+   "updatedAt": "2026-12-20T14:15:08.197Z",
+   "version": 2
   }
  ],
  "observations": {
