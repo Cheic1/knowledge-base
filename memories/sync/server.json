@@ -41998,7 +41998,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md"
    ],
    "id": "mem_mxvwxvbe_d80dc62285d1",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-20T14:00:06.372Z",
@@ -42072,6 +42072,63 @@
    "type": "preference",
    "updatedAt": "2026-12-20T14:15:08.197Z",
    "version": 2
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\nared gone; cloudflared-home user service keeps tunnel). Pending only: Aclide + Groq keys from Francesco.\n2026-12-20 13:30: Francesco OK'd (\"Installa\") plugin antigravity-oauth (~/.hermes/plugins/antigravity-oauth, uses agy CLI login; `hermes auth status antigravity-oauth` = logged in, 8 models). Fallback chain now: antigravity-oauth/gemini-4-hydrogen-medium → kilo-auto → deepseek Sail → glm Sail → auto; primary still z-aiglm-5.3free. SOUL v2 added (capire l'obiettivo dai vocali, diretto, memoria a livelli: conversazione / fact_store / second brain / impegni via cronjob). Offered Francesco to make Antigravity primary (better, 2-3x slower, uses Google plan quota).\n2026-12-20 14:00 slimming (Francesco: Hermes always exhausts limits): Telegram calls were 35-170k input tokens (median 79k). Removed unused toolsets from cli+telegram platform_toolsets: agency_agents, computer_use, image_gen, moa, spotify, video_gen, x_search (0 uses in 30 days; kanban kept — another thread's \"chat unica\"/coordinator mode needs it; kanban alone = 7.1k tokens). agent.verify_on_stop=false (it caused verification loops/extra calls), compression.threshold 0.35, session_reset idle 360 min, display.platforms.telegram.show_reasoning=false. SOUL: rule for short referential messages (\"vai, accetta tutte\") → look in last 2-3 replies, else ask one short question; Telegram ≤ ~10 lines. Another thread appends \"Modalità coordinatore\" to SOUL / sets kanban.default_assignee — don't touch it. Backups config.yaml.pre-slim-*, pre-tg-*.\n\n**Chat unica / coordinatore (2026-12-20):** kanban.default_assignee=default, auto_subscribe_on_create+notify_in_gateway true, dispatcher in gateway (60s). SOUL.md ha sezione \"MODALITÀ COORDINATORE (CHAT UNICA)\" + \"REGOLA FISSA\" (senza la regola fissa con esempio il modello ignorava e faceva la ricerca da sé). Backup *.bak-chatunica-2026-12-20 (vecchi: altra sessione ha cambiato i file dopo, non ripristinarli). Restart gateway attende il drain delle chat attive (~2-3 min). GLM free spesso 429, Antigravity va in timeout 60s → risponde kilo-auto.\n\n**Profilo worker (2026-12-20 pom.):** `~/.hermes/profiles/worker` (clone di default, SOUL con \"MODALITÀ WORKER\" al posto del coordinatore). Primario kilo-auto, fallback Antigravity; kanban.default_assignee=worker; agent.api_max_retries 1 nel default; providers.antigravity-oauth timeout 240s. Antigravity quota Google esaurita il 20/12 (429 RESOURCE_EXHAUSTED dopo 2m40s di attesa). Task piccolo: 312s (default) → 125s (worker kilo-auto). Backup *.bak-veloce-2026-12-20.\n**Mealie:** 16 ricette importate da me via API (piano alimentare C1-C4, R1-R11 + Stirati). Hermes il 20/12 aveva reimpostato la password Mealie di Francesco direttamente nel DB. Token API generabile da dentro il container con mealie.core.security.tokens.create_access_token. mealie.cheic2.it pubblico senza Cloudflare Access (solo login Mealie, signup off).",
+   "createdAt": "2026-12-20T14:30:05.972Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md"
+   ],
+   "id": "mem_mxvy0fvi_1682a9fcef1b",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-20T14:30:05.972Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxvwxvbe_d80dc62285d1",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxvwxvbe_d80dc62285d1"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\nared",
+   "type": "preference",
+   "updatedAt": "2026-12-20T14:30:05.972Z",
+   "version": 3
+  },
+  {
+   "agentId": "import:hermes",
+   "concepts": [
+    "agent-memory-import",
+    "hermes"
+   ],
+   "content": "[hermes · ~/.hermes/SOUL.md]\n## ACCESSI E PASSWORD\n\nMai cambiare password, utenti o permessi di un servizio (Mealie, Home Assistant, database, account) senza che Francesco lo chieda esplicitamente. Se ti manca un accesso o un token, fermati e chiediglielo in una riga: non aggirare il login modificando database o file di configurazione.",
+   "createdAt": "2026-12-20T14:30:06.298Z",
+   "files": [
+    "~/.hermes/SOUL.md"
+   ],
+   "id": "mem_mxvy0g48_e9eef714a0c8",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-20T14:30:06.298Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[hermes · ~/.hermes/SOUL.md]\n## ACCESSI E PASSWORD\n\nMai cambiare password, utent",
+   "type": "preference",
+   "updatedAt": "2026-12-20T14:30:06.298Z",
+   "version": 1
   }
  ],
  "observations": {
