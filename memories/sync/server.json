@@ -42438,6 +42438,33 @@
    "type": "preference",
    "updatedAt": "2026-12-20T19:01:33.461Z",
    "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\nto has its own state.db/fact store → no old chat history. Telegram switch via gateway.profile_routes (platform telegram, user_id/chat_id/thread_id → profile pulito; thread_id route can trial one DM topic). Asked Francesco: all Telegram vs one trial topic (recommended topic for a day). Default cron jobs (gas-price, travel-email) stay on default profile.\n2026-12-20 20:00: Francesco chose \"1\" → ALL Telegram routed to profile `pulito` via top-level `profile_routes` in ~/.hermes/config.yaml (name telegram-francesco-pulito, platform telegram, user_id \"217950359\", profile pulito; backup config.yaml.pre-route-pulito-*). Gateway restarted 20:00, route active. Rollback: remove profile_routes block + restart. Default profile still runs cron jobs (gas-price, travel-email). Kanban notifier subscriptions stamped \"default\" no longer deliver to Telegram; the other thread's \"chat unica\"/coordinator mode lived on default (told coordinator). Pending: Francesco's feedback on Telegram; Aclide/Groq keys.\n\n**Chat unica su profilo `pulito` (20/12 sera):** Telegram è instradato a `pulito` (profile_routes). Ho aggiunto `- kanban` alla lista toolset (anchor cli/telegram), sezione kanban (default_assignee worker, auto_subscribe, notify) e \"Chat unica (coordinatore)\" in coda al suo SOUL. Prova CLI: kanban_create in 28s, worker fatto in 155s. Le subscription create sotto profilo default per la chat Telegram non vengono consegnate (warning notifier: route pinna la chat a pulito). Backup *.bak-chatunica2-2026-12-20.",
+   "createdAt": "2026-12-20T19:15:03.706Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md"
+   ],
+   "id": "mem_mxw86wjl_d65b39cad302",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-20T19:15:03.706Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\nto h",
+   "type": "preference",
+   "updatedAt": "2026-12-20T19:15:03.706Z",
+   "version": 1
   }
  ],
  "observations": {
