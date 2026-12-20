@@ -42297,6 +42297,33 @@
    "type": "preference",
    "updatedAt": "2026-12-20T16:15:05.495Z",
    "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\n**Profilo worker (2026-12-20 pom.):** `~/.hermes/profiles/worker` (clone di default, SOUL con \"MODALITÀ WORKER\" al posto del coordinatore). Primario kilo-auto, fallback Antigravity; kanban.default_assignee=worker; agent.api_max_retries 1 nel default; providers.antigravity-oauth timeout 240s. Antigravity quota Google esaurita il 20/12 (429 RESOURCE_EXHAUSTED dopo 2m40s di attesa). Task piccolo: 312s (default) → 125s (worker kilo-auto). Backup *.bak-veloce-2026-12-20.\n**Mealie:** 16 ricette importate da me via API (piano alimentare C1-C4, R1-R11 + Stirati). Hermes il 20/12 aveva reimpostato la password Mealie di Francesco direttamente nel DB. Token API generabile da dentro il container con mealie.core.security.tokens.create_access_token. mealie.cheic2.it pubblico senza Cloudflare Access (solo login Mealie, signup off).\nCorrection: removing unused toolsets saved only ~1.7k tokens/call (image_gen/moa/spotify/x_search expose 0 tools; kanban=7.1k kept). Base CLI first call still ~28.8k. Gateway restarted 15:30 20/12. TODO: on 2026-12-21 compare Telegram tokens/day (freellmapi requests table, client_user_agent 'OpenAI/Python%') vs 19-20/12 (54M / ~7M).\n2026-12-20 16:10: Gmail recall failure. Gmail IS connected since 19/12 19:01 via Hermes hosted connector (connections toolset / manage_connections, Nous portal OAuth, alias checco98fra; tools connectors__gmail__*). Hermes forgot it (not saved to memory; session_search used hypothesis-biased query \"gmail password app credenziali ieri\" → only June hits) and invented IMAP/Google Cloud setup, left placeholder credentials.json + script in secondbrain/99_Sistema/Script/gmail/privato/ (offered to delete). Fix: explicit GMAIL entry in ~/.hermes/memories/MEMORY.md; SOUL rule: short neutral search queries, check manage_connections first for external services. Verified: fresh CLI session read 3 latest mail subjects; recalled Telegram topics answer from past session. Another thread added \"ACCESSI E PASSWORD\" section at end of SOUL.md. fact_store contains only benchmark \"mandarino-*\" fact (benchmark l9 writes it each run).\n2026-12-20 17:30: Francesco: \"Hermes fa schifo, non è utilizzabile\" → OK \"vai con il profilo pulito\". Created Hermes profile `pulito` (~/.hermes/profiles/pulito, alias `pulito` = `hermes -p pulito`, served by the same multiplexed gateway; default profile untouched). Contents: 23 curated skills copied into profile skills/ (Matt Pocock set, superpowers 4, agent-reach, second-brain-workflow, jellyfin-library-management, productivity/recipes, freellmapi-setup, autonomous-ai-agents), external_dirs [], toolsets cli/telegram = browser clarify code_execution connections cronjob delegation file homeassistant memory messaging session_search skills terminal todo tts video vision web (no kanban), holographic + antigravity-oauth plugins (holographic needed --yes-deps), wiki-search MCP, new short Italian SOUL.md, curated memories/MEMORY.md + USER.md, HASS_* copied into profile .env. First-call input ~15k tokens (default 28.8k). Model: z-aiglm-5.3free → kilo-auto → antigravity gemini-4-hydrogen-medium → deepseek Sail → auto. Antigravity quota exhausted on 20/12 evening (\"refused for billing/credits\" after ~156 s, all gemini models) — so it can't be primary. providers.antigravity-oauth.{stale,request}_timeout_seconds set (default profile already had 240). Benchmark run r4-pulito started; next: real cases then propose switching Telegram to pulito (needs Francesco ok; check how multiplexed gateway routes Telegram to a profile — profile_routes / multiplex_profiles in config).",
+   "createdAt": "2026-12-20T16:45:04.115Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md"
+   ],
+   "id": "mem_mxw2u0ia_aca442cbd342",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-20T16:45:04.115Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\n**Pr",
+   "type": "preference",
+   "updatedAt": "2026-12-20T16:45:04.115Z",
+   "version": 1
   }
  ],
  "observations": {
