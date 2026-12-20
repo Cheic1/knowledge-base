@@ -41545,7 +41545,7 @@
     "~/.hermes/memories/USER.md"
    ],
    "id": "mem_mxvpwfy2_a99484890120",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-20T10:43:02.376Z",
@@ -41901,6 +41901,90 @@
    "type": "preference",
    "updatedAt": "2026-12-20T13:42:33.662Z",
    "version": 2
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\nared gone; cloudflared-home user service keeps tunnel). Pending only: Aclide + Groq keys from Francesco.\n2026-12-20 13:30: Francesco OK'd (\"Installa\") plugin antigravity-oauth (~/.hermes/plugins/antigravity-oauth, uses agy CLI login; `hermes auth status antigravity-oauth` = logged in, 8 models). Fallback chain now: antigravity-oauth/gemini-4-hydrogen-medium → kilo-auto → deepseek Sail → glm Sail → auto; primary still z-aiglm-5.3free. SOUL v2 added (capire l'obiettivo dai vocali, diretto, memoria a livelli: conversazione / fact_store / second brain / impegni via cronjob). Offered Francesco to make Antigravity primary (better, 2-3x slower, uses Google plan quota).\n2026-12-20 14:00 slimming (Francesco: Hermes always exhausts limits): Telegram calls were 35-170k input tokens (median 79k). Removed unused toolsets from cli+telegram platform_toolsets: agency_agents, computer_use, image_gen, moa, spotify, video_gen, x_search (0 uses in 30 days; kanban kept — another thread's \"chat unica\"/coordinator mode needs it; kanban alone = 7.1k tokens). agent.verify_on_stop=false (it caused verification loops/extra calls), compression.threshold 0.35, session_reset idle 360 min, display.platforms.telegram.show_reasoning=false. SOUL: rule for short referential messages (\"vai, accetta tutte\") → look in last 2-3 replies, else ask one short question; Telegram ≤ ~10 lines. Another thread appends \"Modalità coordinatore\" to SOUL / sets kanban.default_assignee — don't touch it. Backups config.yaml.pre-slim-*, pre-tg-*.",
+   "createdAt": "2026-12-20T13:45:03.754Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md"
+   ],
+   "id": "mem_mxvweit8_226196fac0ee",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-20T13:45:03.754Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\nared",
+   "type": "preference",
+   "updatedAt": "2026-12-20T13:45:03.754Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:hermes",
+   "concepts": [
+    "agent-memory-import",
+    "hermes"
+   ],
+   "content": "[hermes · ~/.hermes/memories/USER.md]\nFrancesco (Italian, ADHD): Italian responses, action-first, numbered steps, no preamble/closer, restate situation, 1 concrete next step. Tech: Termius, npx, cloudflared, git, docker, systemctl, curl, jq, SSH. Dislikes troubleshooting loops; wants first‑time working solutions with pre‑validated commands. Prefers passive tracking of repos/media/appointments/tasks; natural info extraction. Drone business: wedding/event videography. Gear: DJI Mini 2/3, awaiting Avata 2; Goggles 2, RC Motion 2, DJI FPV RC 2; custom 5\" \"Pino\" (planning O3/O4 Lite upgrade). A1‑A3 patentino + insured. Prefers neumorphism/glassmorphism dark UI with emerald/mint accents. Uses /DATA/AppData/ as root for all project folders and Docker containers. Prefers frequent status updates during longer tasks; dislikes unexplained pauses or silence. Prefers frontend/backend separated structure for full-stack projects. Prefers high-quality, modern UI design similar to Linear or Vercel.\n§\nSecondBrain: /DATA/AppData/secondbrain. Source of truth. Read INDEX.md at start of each Telegram thread. Use session_search for past info.\n§\nGmail deve essere letta solo, non salvata automaticamente nel SecondBrain (sono troppe). Si crea una nota in 00_Inbox/ solo se il contenuto di un'email è rilevante e va conservato.\n§\nRisponde in italiano, stile ADHD: frasi brevi, step numerati, un'azione per step, nessun preambolo o chiusura, una cosa alla volta.\n§\nFrancesco vuole thread Telegram separati per argomento (ha detto: 'Apri un thread quando serve per i diversi argomenti').",
+   "createdAt": "2026-12-20T13:45:04.100Z",
+   "files": [
+    "~/.hermes/memories/USER.md"
+   ],
+   "id": "mem_mxvwej23_ead531cc14d1",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-20T13:45:04.100Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxvpwfy2_a99484890120",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxvpwfy2_a99484890120"
+   ],
+   "title": "[hermes · ~/.hermes/memories/USER.md]\nFrancesco (Italian, ADHD): Italian respons",
+   "type": "preference",
+   "updatedAt": "2026-12-20T13:45:04.100Z",
+   "version": 9
+  },
+  {
+   "agentId": "import:hermes",
+   "concepts": [
+    "agent-memory-import",
+    "hermes"
+   ],
+   "content": "[hermes · ~/.hermes/SOUL.md]\n## MODALITÀ COORDINATORE (CHAT UNICA)\n\nQuesta chat è l'unica porta d'ingresso. Tu coordini; il lavoro lungo lo fanno worker Kanban separati.\n1. Domande rapide o cose sotto ~2 minuti: rispondi subito, da solo.\n2. Lavoro lungo (ricerche, installazioni, codice, più passi): crea un task con `kanban_create` (titolo chiaro, descrizione completa del compito e del risultato atteso, criterio di \"fatto\"). Rispondi in una riga: \"Avviato: <titolo> (#id)\". Non fare il lavoro tu.\n3. Più richieste nello stesso messaggio: un task per ognuna.\n4. Quando arriva la notifica di fine task: riassumi il risultato in 3-5 righe.\n5. \"A che punto siamo?\": `kanban_list`, una riga per task (titolo, stato).\n6. Task bloccato: chiedi a Francesco solo la cosa che serve per sbloccarlo.\nFrasi brevi, italiano.",
+   "createdAt": "2026-12-20T13:45:04.560Z",
+   "files": [
+    "~/.hermes/SOUL.md"
+   ],
+   "id": "mem_mxvwejg3_b33d1338e7ba",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-20T13:45:04.560Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[hermes · ~/.hermes/SOUL.md]\n## MODALITÀ COORDINATORE (CHAT UNICA)\n\nQuesta chat ",
+   "type": "preference",
+   "updatedAt": "2026-12-20T13:45:04.560Z",
+   "version": 1
   }
  ],
  "observations": {
