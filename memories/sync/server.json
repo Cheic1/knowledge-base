@@ -41314,7 +41314,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md"
    ],
    "id": "mem_mxuy3ya3_5c0fda7039a2",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-19T21:45:03.686Z",
@@ -41428,7 +41428,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md"
    ],
    "id": "mem_mxvowgkh_0e729e762f0d",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-20T10:15:03.769Z",
@@ -41445,6 +41445,93 @@
    "type": "preference",
    "updatedAt": "2026-12-20T10:15:03.769Z",
    "version": 2
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EPG setup](iptv-epg-setup.md) — Dispatcharr→Jellyfin chain, EPG sources, pitfalls, ffmpeg wrapper fix for live TV freeze/loop\n- [Server audit Nov 2026](server-audit-2026-11.md) — CPU hogs (hermes-webui loop, crowdsec healthcheck, GNOME), disk 87%, half-done folder migration\n- [Immich](immich.md) — stack foto in /DATA/AppData/immich-app, stato e cose da chiudere\n- [StreamingCommunity + Teldrive](streamingcommunity-teldrive.md) — panel loses moved files; mergerfs union fix (done 2026-11-12)\n- [HA Diorama 3D](home-assistant-diorama.md) — Casa 3D view, floor plan from Drive, Diorama config schema\n- [VidBee](vidbee.md) — downloader on 3010/3110, yt-dlp Alpine wrapper fix, no transcription in Docker, publish via CTM\n- [WhatsApp lettore + riassunti chat](whatsapp-lettore.md) — read-only reader, agente_chat v2 (2026-12-19) → HA card/notify, scripts lost 14/12 rebuilt, WA needs QR relogin\n- [Tuya local](tuya-local.md) — tuya_local fix Luce Camera, pending Smart IR/battery, how to edit root-owned HA storage\n- [Jarvis HA](jarvis-ha.md) — brain-mcp :8765, HA token file, agent/pipeline config via API, pending items\n- [Sono a casa → Emma](sono-a-casa-emma.md) — HA event + host service sends WhatsApp on arrival, guard vs flappy trackers, prova/attivo switch\n- [Khoj](khoj.md) — AI assistant on secondbrain notes, khoj.cheic2.it, local e5 embeddings, pending cron + CF Access\n- [Agent Reach](agent-reach.md) — internet/social CLI for agents, channel status, Reddit 403 + YouTube 429 pitfalls\n- [Teldrive updates](teldrive-updates.md) — never apply without consent; upgraded to :latest (2.0.19) 2026-12-14, rollback assets, rclone switch pending\n- [freellmapi](freellmapi.md) — free LLM API aggregator on :3001, keys per built-in provider, Sail needs Francesco's signup\n- [HA dashboard + perf](ha-dashboard-perf.md) — 2026-12-19 recorder slim, default dashboard casa-home (Mushroom/Bubble), Assist local intents, Jarvis LLM hang\n- [Reddit bisogni → app](reddit-bisogni.md) — script Arctic Shift ripetibile, report in 02_Progetti/idee-app-reddit, idea artigiani WhatsApp\n- [Second brain sync](secondbrain-sync.md) — single copy /DATA/AppData/secondbrain, ~/SecondBrain symlink (19/12), sync every 15 min, old clone in ~/backups\n- [Second brain Memoria docs](secondbrain-memoria-docs.md) — 99_Sistema/Memoria/ = readable dump of all memory (19/12), unmerged-branch notes, keep updated\n- [Hermes Agent](hermes-agent.md) — routing kilo-auto + fallback via freellmapi, holographic memory + QMD secondbrain, STT it, GLM 5.3 free primary, gateway restarted 20/12",
+   "createdAt": "2026-12-20T10:30:04.239Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md"
+   ],
+   "id": "mem_mxvpfrck_efac3136c3a2",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-20T10:30:04.239Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxuy3ya3_5c0fda7039a2",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxuy3ya3_5c0fda7039a2"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EP",
+   "type": "preference",
+   "updatedAt": "2026-12-20T10:30:04.239Z",
+   "version": 25
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\nMemory fix 2026-12-19 evening (Francesco: \"non ha memoria tra i thread\"):\n- Causes: built-in memory full (2200 chars) + stale; model never called session_search; QMD index `kb` had only 11 docs; MCP agentmemory (npx standalone missing) and llm-wiki (/home/francesco/llm_wiki/mcp-server/dist missing) broken → disabled (enabled: false). STT via freellmapi whisper had no language → Italian voice notes transcribed as English.\n- Done: memory.provider holographic (plugin ~/.hermes/plugins/holographic, local SQLite memory_store.db, tools fact_store/fact_feedback; config plugins.hermes-memory-store mirror_memory_writes true, recall_indicator false); memory_char_limit 5000, user_char_limit 2500; stt.language 'it'; QMD collection `secondbrain` (/DATA/AppData/secondbrain, 391 md) added to index kb (~/.cache/qmd/kb.sqlite) — BM25 complete, vectors only partial (embed is CPU-heavy, 25 min timeout embedded ~32 docs).\n- SOUL.md: \"MEMORIA E CONTINUITÀ\" section (search sessions/facts/second brain before answering about the past, save durable facts) + softened ADHD rules (no invented \"Prossimo passo\" on simple Q&A).\n- Verified via `hermes chat -q`: recalled from another session the \"cartella second brain\" rule and audio instruction; answered second-brain question (artigiani WhatsApp) correctly with file paths.\n- Pending: gateway restart (blocked by live cloudflared home.yml tunnel started from Telegram); auto-refresh of QMD index — crontab edit and systemd user timer were both blocked by auto-mode classifier, need Francesco's ok.\n- Francesco pasted his Telegram bot token in a Hermes chat 19/12 18:10 (stored in state.db).\n\n2026-12-20: kilo-auto actually serves upstage/solar-mini and nvidia/nemotron-3.5-super-vl (weak) → Francesco unhappy with answers. OpenRouter key (OPENROUTER_API_KEY in ~/.hermes/.env) is NOT free tier (1000 free req/day unlocked) but balance -0.37$ (credits 10, usage 10.37). Primary set to provider openrouter, model z-ai/glm-5.3:free (backup config.yaml.pre-openrouter-*); free strong models are upstream-congested (glm-5.3:free 1/5 ok, intellect-4/glm-latest 0/5), so it mostly falls back to kilo-auto. Recommended: Francesco tops up 10$ + key spend limit, then add deepseek/deepseek-v4.1-flash (0.05$/M in, cache 0.018) as first fallback. Hermes token volume: 3-7M input/day typical, 54M on 19/12 (~75k tokens per call in long Telegram sessions). Added \"mathpock = Matt Pocock skills\" entry to Hermes MEMORY.md (Hermes had told him the skill didn't exist). Gateway restart still pending; duplicate cloudflared (home.yml) spawned by Hermes is redundant with cloudflared-home user service.\n2026-12-20 09:45: Francesco prefers everything through freellmapi → reverted primary to custom kilo-auto (fallbacks gemini-3-flash-preview, deepseek Sail, glm Sail, auto). freellmapi 'monthly' catalog only has 7 small OpenRouter :free models (rpd 50 assumed). Asked Francesco to add OpenRouter as Custom endpoint in freellmapi (glm-5.3:free, nemotron-3-ultra:free, optionally paid deepseek/deepseek-v4.1-flash after 10$ top-up) + Aclide (Qwen 3.8 Max free, €20/mo credits, no card) and Groq keys; then put them on top of Hermes chain. Abliterated: only qwen3.6-uncensored has tools; offered a separate /uncensored profile, not as primary.\n2026-12-20 10:00: Francesco added OpenRouter as freellmapi Custom endpoint (api_keys id 19; models 1786 z-ai/glm-5.3:free → exposed as `z-aiglm-5.3free`, 1787 ~z-ai/glm-latest:free, nemotron :free variants). I set ranks 1786=18, 1787=19, disabled paid 1791 nvidia/nemotron-3.5-lightning (no :free), restarted freellmapi. freellmapi `auto` still picks poolside/laguna-xs-2.1 regardless. Hermes primary now `z-aiglm-5.3free` (custom via freellmapi), fallbacks kilo-auto → deepseek Sail → glm Sail → auto. Test: correct answer, 2 calls, 23 s turn (hermes CLI itself takes ~5 min to start under load). glm-5.3:free success ~3/4 via freellmapi.\n2026-12-20 11:15: gateway restarted (hermes-gateway active, holographic active, duplicate cloudfl",
+   "createdAt": "2026-12-20T10:30:04.458Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md"
+   ],
+   "id": "mem_mxvpfrpp_0fa7630e147f",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-20T10:30:04.458Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxvowgkh_0e729e762f0d",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxvowgkh_0e729e762f0d"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\nMemo",
+   "type": "preference",
+   "updatedAt": "2026-12-20T10:30:04.458Z",
+   "version": 3
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\nared gone; cloudflared-home user service keeps tunnel). Pending only: Aclide + Groq keys from Francesco.",
+   "createdAt": "2026-12-20T10:30:04.921Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md"
+   ],
+   "id": "mem_mxvpfryr_b7ee2ea62bbc",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-20T10:30:04.921Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\nared",
+   "type": "preference",
+   "updatedAt": "2026-12-20T10:30:04.921Z",
+   "version": 1
   }
  ],
  "observations": {
