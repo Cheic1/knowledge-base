@@ -41401,7 +41401,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md"
    ],
    "id": "mem_mxvntvtl_f7c89f2a65c2",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-20T09:45:03.896Z",
@@ -41415,6 +41415,36 @@
    "type": "preference",
    "updatedAt": "2026-12-20T09:45:03.896Z",
    "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\nMemory fix 2026-12-19 evening (Francesco: \"non ha memoria tra i thread\"):\n- Causes: built-in memory full (2200 chars) + stale; model never called session_search; QMD index `kb` had only 11 docs; MCP agentmemory (npx standalone missing) and llm-wiki (/home/francesco/llm_wiki/mcp-server/dist missing) broken → disabled (enabled: false). STT via freellmapi whisper had no language → Italian voice notes transcribed as English.\n- Done: memory.provider holographic (plugin ~/.hermes/plugins/holographic, local SQLite memory_store.db, tools fact_store/fact_feedback; config plugins.hermes-memory-store mirror_memory_writes true, recall_indicator false); memory_char_limit 5000, user_char_limit 2500; stt.language 'it'; QMD collection `secondbrain` (/DATA/AppData/secondbrain, 391 md) added to index kb (~/.cache/qmd/kb.sqlite) — BM25 complete, vectors only partial (embed is CPU-heavy, 25 min timeout embedded ~32 docs).\n- SOUL.md: \"MEMORIA E CONTINUITÀ\" section (search sessions/facts/second brain before answering about the past, save durable facts) + softened ADHD rules (no invented \"Prossimo passo\" on simple Q&A).\n- Verified via `hermes chat -q`: recalled from another session the \"cartella second brain\" rule and audio instruction; answered second-brain question (artigiani WhatsApp) correctly with file paths.\n- Pending: gateway restart (blocked by live cloudflared home.yml tunnel started from Telegram); auto-refresh of QMD index — crontab edit and systemd user timer were both blocked by auto-mode classifier, need Francesco's ok.\n- Francesco pasted his Telegram bot token in a Hermes chat 19/12 18:10 (stored in state.db).\n\n2026-12-20: kilo-auto actually serves upstage/solar-mini and nvidia/nemotron-3.5-super-vl (weak) → Francesco unhappy with answers. OpenRouter key (OPENROUTER_API_KEY in ~/.hermes/.env) is NOT free tier (1000 free req/day unlocked) but balance -0.37$ (credits 10, usage 10.37). Primary set to provider openrouter, model z-ai/glm-5.3:free (backup config.yaml.pre-openrouter-*); free strong models are upstream-congested (glm-5.3:free 1/5 ok, intellect-4/glm-latest 0/5), so it mostly falls back to kilo-auto. Recommended: Francesco tops up 10$ + key spend limit, then add deepseek/deepseek-v4.1-flash (0.05$/M in, cache 0.018) as first fallback. Hermes token volume: 3-7M input/day typical, 54M on 19/12 (~75k tokens per call in long Telegram sessions). Added \"mathpock = Matt Pocock skills\" entry to Hermes MEMORY.md (Hermes had told him the skill didn't exist). Gateway restart still pending; duplicate cloudflared (home.yml) spawned by Hermes is redundant with cloudflared-home user service.\n2026-12-20 09:45: Francesco prefers everything through freellmapi → reverted primary to custom kilo-auto (fallbacks gemini-3-flash-preview, deepseek Sail, glm Sail, auto). freellmapi 'monthly' catalog only has 7 small OpenRouter :free models (rpd 50 assumed). Asked Francesco to add OpenRouter as Custom endpoint in freellmapi (glm-5.3:free, nemotron-3-ultra:free, optionally paid deepseek/deepseek-v4.1-flash after 10$ top-up) + Aclide (Qwen 3.8 Max free, €20/mo credits, no card) and Groq keys; then put them on top of Hermes chain. Abliterated: only qwen3.6-uncensored has tools; offered a separate /uncensored profile, not as primary.\n2026-12-20 10:00: Francesco added OpenRouter as freellmapi Custom endpoint (api_keys id 19; models 1786 z-ai/glm-5.3:free → exposed as `z-aiglm-5.3free`, 1787 ~z-ai/glm-latest:free, nemotron :free variants). I set ranks 1786=18, 1787=19, disabled paid 1791 nvidia/nemotron-3.5-lightning (no :free), restarted freellmapi. freellmapi `auto` still picks poolside/laguna-xs-2.1 regardless. Hermes primary now `z-aiglm-5.3free` (custom via freellmapi), fallbacks kilo-auto → deepseek Sail → glm Sail → auto. Test: correct answer, 2 calls, 23 s turn (hermes CLI itself takes ~5 min to start under load). glm-5.3:free success ~3/4 via freellmapi.",
+   "createdAt": "2026-12-20T10:15:03.769Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md"
+   ],
+   "id": "mem_mxvowgkh_0e729e762f0d",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-20T10:15:03.769Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxvntvtl_f7c89f2a65c2",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxvntvtl_f7c89f2a65c2"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\nMemo",
+   "type": "preference",
+   "updatedAt": "2026-12-20T10:15:03.769Z",
+   "version": 2
   }
  ],
  "observations": {
