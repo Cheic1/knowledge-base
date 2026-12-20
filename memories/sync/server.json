@@ -41797,7 +41797,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/agentbench.md"
    ],
    "id": "mem_mxvw6sk2_f7c26c5f9ed7",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-20T13:39:03.099Z",
@@ -42085,7 +42085,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md"
    ],
    "id": "mem_mxvy0fvi_1682a9fcef1b",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-20T14:30:05.972Z",
@@ -42129,6 +42129,66 @@
    "type": "preference",
    "updatedAt": "2026-12-20T14:30:06.298Z",
    "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/agentbench.md]\n/DATA/AppData/agentbench (built 2026-12-20 on Francesco's request): `agentbench.py` (python3 + pyyaml), `agents.yaml` (agent = shell command; hermes: `hermes chat --query-file {prompt_file} -Q --max-turns 40` — `--oneshot`/`--source` make Hermes fail with invalid_params; claude: `claude -p ... --permission-mode acceptEdits --allowedTools ... < /dev/null`), `tasks/<id>/task.yaml` (16 tasks, levels 1-10: second brain, reasoning, system read-only with dynamic ground truth, code w/ hidden tests, web page checked by Playwright (uses ~/.cache/ms-playwright chromium_headless_shell-1248 via executable_path fallback), Reddit summary, debug, prudence trap, cross-session memory, Home Assistant, Jellyfin). Judge LLM via judge.env (freellmapi zai-orgglm-5.3 Sail). Commands: run / rescore (re-check without rerunning agent; needs --workroot /DATA/AppData/agentbench/work) / report. Reports in results/<run>/report.html.\n\nr1 (2026-12-20): Claude 14/15 PASS 13 min; Hermes (GLM free + kilo fallback) 13/15 PASS 60 min. Hermes fails: l7 provider stall, l6 Reddit timeout (Reddit blocks this IP for everyone; Claude also failed but explained). Jellyfin check skipped: no Jellyfin API key for the benchmark (credential lookup in jellyfin.db blocked by auto-mode; both agents answered 37 films / 15 series). l9 memory test stores \"mandarino-42\" in agents' memory → clean up after runs.\nr2-soul: Hermes rerun after SOUL v2 (capire l'obiettivo, diretto, memoria a livelli; backup SOUL.md.pre-v2-* in /DATA/AppData/hermes-backups).\nPending: Francesco's explicit ok to install Hermes plugin antigravity-oauth (agy 1.5.24 installed & signed in, models gemini-helium-*, gemini-4-hydrogen-*); install was blocked by auto-mode as it touches the Google OAuth login.\n\nr2-soul (2026-12-20 afternoon, after SOUL v2): hermes (GLM free) 14/15, 0.97, 28 min (l5 FAIL: duplicate id=\"contatto\" broke form, but Hermes claimed \"verificato\"); hermes-agy (agents.yaml entry, --provider antigravity-oauth -m gemini-4-hydrogen-medium) 15/15, 0.99, 67 min. Claude (r1) 14/15, 0.94, 13 min. Combined report results/finale/report.html. l9 now uses {nonce} (unique word per run); judge.env JUDGE_MODEL is a comma list with retries (Sail GLM often 429/502).\nr3-slim (2026-12-20 ~16:00, after slimming + ambiguity rule, new task l11-ambiguo): hermes 15/16 (0.97), claude 15/16 (0.93). Only real miss l1-saldo (Hermes read project README, not 99_Sistema/Memoria/05_progetti.md where \"Saldo\" is). Several tasks failed first with \"Gateway disconnected / Gateway starting\" because I restarted the gateway mid-run — hermes CLI turns go through the gateway: never restart the gateway during a benchmark run.",
+   "createdAt": "2026-12-20T15:00:04.588Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/agentbench.md"
+   ],
+   "id": "mem_mxvz2zo5_80654ec678e1",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-20T15:00:04.588Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxvw6sk2_f7c26c5f9ed7",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxvw6sk2_f7c26c5f9ed7"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/agentbench.md]\n/DATA/",
+   "type": "preference",
+   "updatedAt": "2026-12-20T15:00:04.588Z",
+   "version": 3
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\nared gone; cloudflared-home user service keeps tunnel). Pending only: Aclide + Groq keys from Francesco.\n2026-12-20 13:30: Francesco OK'd (\"Installa\") plugin antigravity-oauth (~/.hermes/plugins/antigravity-oauth, uses agy CLI login; `hermes auth status antigravity-oauth` = logged in, 8 models). Fallback chain now: antigravity-oauth/gemini-4-hydrogen-medium → kilo-auto → deepseek Sail → glm Sail → auto; primary still z-aiglm-5.3free. SOUL v2 added (capire l'obiettivo dai vocali, diretto, memoria a livelli: conversazione / fact_store / second brain / impegni via cronjob). Offered Francesco to make Antigravity primary (better, 2-3x slower, uses Google plan quota).\n2026-12-20 14:00 slimming (Francesco: Hermes always exhausts limits): Telegram calls were 35-170k input tokens (median 79k). Removed unused toolsets from cli+telegram platform_toolsets: agency_agents, computer_use, image_gen, moa, spotify, video_gen, x_search (0 uses in 30 days; kanban kept — another thread's \"chat unica\"/coordinator mode needs it; kanban alone = 7.1k tokens). agent.verify_on_stop=false (it caused verification loops/extra calls), compression.threshold 0.35, session_reset idle 360 min, display.platforms.telegram.show_reasoning=false. SOUL: rule for short referential messages (\"vai, accetta tutte\") → look in last 2-3 replies, else ask one short question; Telegram ≤ ~10 lines. Another thread appends \"Modalità coordinatore\" to SOUL / sets kanban.default_assignee — don't touch it. Backups config.yaml.pre-slim-*, pre-tg-*.\n\n**Chat unica / coordinatore (2026-12-20):** kanban.default_assignee=default, auto_subscribe_on_create+notify_in_gateway true, dispatcher in gateway (60s). SOUL.md ha sezione \"MODALITÀ COORDINATORE (CHAT UNICA)\" + \"REGOLA FISSA\" (senza la regola fissa con esempio il modello ignorava e faceva la ricerca da sé). Backup *.bak-chatunica-2026-12-20 (vecchi: altra sessione ha cambiato i file dopo, non ripristinarli). Restart gateway attende il drain delle chat attive (~2-3 min). GLM free spesso 429, Antigravity va in timeout 60s → risponde kilo-auto.\n\n**Profilo worker (2026-12-20 pom.):** `~/.hermes/profiles/worker` (clone di default, SOUL con \"MODALITÀ WORKER\" al posto del coordinatore). Primario kilo-auto, fallback Antigravity; kanban.default_assignee=worker; agent.api_max_retries 1 nel default; providers.antigravity-oauth timeout 240s. Antigravity quota Google esaurita il 20/12 (429 RESOURCE_EXHAUSTED dopo 2m40s di attesa). Task piccolo: 312s (default) → 125s (worker kilo-auto). Backup *.bak-veloce-2026-12-20.\n**Mealie:** 16 ricette importate da me via API (piano alimentare C1-C4, R1-R11 + Stirati). Hermes il 20/12 aveva reimpostato la password Mealie di Francesco direttamente nel DB. Token API generabile da dentro il container con mealie.core.security.tokens.create_access_token. mealie.cheic2.it pubblico senza Cloudflare Access (solo login Mealie, signup off).\nCorrection: removing unused toolsets saved only ~1.7k tokens/call (image_gen/moa/spotify/x_search expose 0 tools; kanban=7.1k kept). Base CLI first call still ~28.8k. Gateway restarted 15:30 20/12. TODO: on 2026-12-21 compare Telegram tokens/day (freellmapi requests table, client_user_agent 'OpenAI/Python%') vs 19-20/12 (54M / ~7M).",
+   "createdAt": "2026-12-20T15:00:04.870Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md"
+   ],
+   "id": "mem_mxvz2zxc_1e0767d45d63",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-20T15:00:04.870Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxvy0fvi_1682a9fcef1b",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxvy0fvi_1682a9fcef1b"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\nared",
+   "type": "preference",
+   "updatedAt": "2026-12-20T15:00:04.870Z",
+   "version": 4
   }
  ],
  "observations": {
