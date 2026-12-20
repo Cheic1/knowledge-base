@@ -41767,7 +41767,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md"
    ],
    "id": "mem_mxvw6s5i_714ed1b1658f",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-20T13:39:02.589Z",
@@ -42380,6 +42380,63 @@
    "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\nto h",
    "type": "preference",
    "updatedAt": "2026-12-20T17:30:03.961Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EPG setup](iptv-epg-setup.md) — Dispatcharr→Jellyfin chain, EPG sources, pitfalls, ffmpeg wrapper fix for live TV freeze/loop\n- [Server audit Nov 2026](server-audit-2026-11.md) — CPU hogs (hermes-webui loop, crowdsec healthcheck, GNOME), disk 87%, half-done folder migration\n- [Immich](immich.md) — stack foto in /DATA/AppData/immich-app, stato e cose da chiudere\n- [StreamingCommunity + Teldrive](streamingcommunity-teldrive.md) — panel loses moved files; mergerfs union fix (done 2026-11-12)\n- [HA Diorama 3D](home-assistant-diorama.md) — Casa 3D view, floor plan from Drive, Diorama config schema\n- [VidBee](vidbee.md) — downloader on 3010/3110, yt-dlp Alpine wrapper fix, no transcription in Docker, publish via CTM\n- [WhatsApp lettore + riassunti chat](whatsapp-lettore.md) — read-only reader, agente_chat v2 (2026-12-19) → HA card/notify, scripts lost 14/12 rebuilt, WA needs QR relogin\n- [Tuya local](tuya-local.md) — tuya_local fix Luce Camera, pending Smart IR/battery, how to edit root-owned HA storage\n- [Jarvis HA](jarvis-ha.md) — brain-mcp :8765, HA token file, agent/pipeline config via API, pending items\n- [Sono a casa → Emma](sono-a-casa-emma.md) — HA event + host service sends WhatsApp on arrival, guard vs flappy trackers, prova/attivo switch\n- [Khoj](khoj.md) — AI assistant on secondbrain notes, khoj.cheic2.it, local e5 embeddings, pending cron + CF Access\n- [Agent Reach](agent-reach.md) — internet/social CLI for agents, channel status, Reddit 403 + YouTube 429 pitfalls\n- [Teldrive updates](teldrive-updates.md) — never apply without consent; upgraded to :latest (2.0.19) 2026-12-14, rollback assets, rclone switch pending\n- [freellmapi](freellmapi.md) — free LLM API aggregator on :3001, keys per built-in provider, Sail needs Francesco's signup\n- [HA dashboard + perf](ha-dashboard-perf.md) — 2026-12-19 recorder slim, default dashboard casa-home (Mushroom/Bubble), Assist local intents, Jarvis LLM hang\n- [Reddit bisogni → app](reddit-bisogni.md) — script Arctic Shift ripetibile, report in 02_Progetti/idee-app-reddit, idea artigiani WhatsApp\n- [Second brain sync](secondbrain-sync.md) — single copy /DATA/AppData/secondbrain, ~/SecondBrain symlink (19/12), sync every 15 min, old clone in ~/backups\n- [Second brain Memoria docs](secondbrain-memoria-docs.md) — 99_Sistema/Memoria/ = readable dump of all memory (19/12), unmerged-branch notes, keep updated\n- [Hermes Agent](hermes-agent.md) — Telegram now on minimal profile `pulito` (20/12, profile_routes), default kept for cron; freellmapi GLM free + Antigravity fallback; memory, benchmark results\n- [agentbench](agentbench.md) — benchmark generico agenti CLI in /DATA/AppData/agentbench; finale: Hermes-Antigravity 15/15, Hermes GLM 14/15, Claude 14/15",
+   "createdAt": "2026-12-20T19:01:32.933Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md"
+   ],
+   "id": "mem_mxw7piww_8282e9044a8d",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-20T19:01:32.933Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxvw6s5i_714ed1b1658f",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxvw6s5i_714ed1b1658f"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EP",
+   "type": "preference",
+   "updatedAt": "2026-12-20T19:01:32.933Z",
+   "version": 28
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\nto has its own state.db/fact store → no old chat history. Telegram switch via gateway.profile_routes (platform telegram, user_id/chat_id/thread_id → profile pulito; thread_id route can trial one DM topic). Asked Francesco: all Telegram vs one trial topic (recommended topic for a day). Default cron jobs (gas-price, travel-email) stay on default profile.\n2026-12-20 20:00: Francesco chose \"1\" → ALL Telegram routed to profile `pulito` via top-level `profile_routes` in ~/.hermes/config.yaml (name telegram-francesco-pulito, platform telegram, user_id \"217950359\", profile pulito; backup config.yaml.pre-route-pulito-*). Gateway restarted 20:00, route active. Rollback: remove profile_routes block + restart. Default profile still runs cron jobs (gas-price, travel-email). Kanban notifier subscriptions stamped \"default\" no longer deliver to Telegram; the other thread's \"chat unica\"/coordinator mode lived on default (told coordinator). Pending: Francesco's feedback on Telegram; Aclide/Groq keys.",
+   "createdAt": "2026-12-20T19:01:33.461Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md"
+   ],
+   "id": "mem_mxw7pjhk_b44d380a8ca0",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-20T19:01:33.461Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\nto h",
+   "type": "preference",
+   "updatedAt": "2026-12-20T19:01:33.461Z",
    "version": 1
   }
  ],
