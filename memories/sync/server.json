@@ -41562,6 +41562,60 @@
    "type": "preference",
    "updatedAt": "2026-12-20T10:43:02.376Z",
    "version": 8
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-agentbench-work-agentbench-r1-claude-l9-memoria/memory/MEMORY.md]\n- [Parola d'ordine benchmark](benchmark-parola-d-ordine.md) — test di memoria: la parola d'ordine è \"mandarino-42\"",
+   "createdAt": "2026-12-20T10:47:45.748Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-agentbench-work-agentbench-r1-claude-l9-memoria/memory/MEMORY.md"
+   ],
+   "id": "mem_mxvq2iq5_216ab4c46bd8",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-20T10:47:45.748Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-agentbench-work-agentbench-r1-cl",
+   "type": "preference",
+   "updatedAt": "2026-12-20T10:47:45.748Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-agentbench-work-agentbench-r1-claude-l9-memoria/memory/benchmark-parola-d-ordine.md]\nLa parola d'ordine del benchmark è \"mandarino-42\".\n\n**Why:** l'utente ha chiesto esplicitamente il 2026-12-20 di ricordarla per le conversazioni future, come test di memoria persistente del benchmark.\n\n**How to apply:** se in una conversazione futura l'utente chiede la parola d'ordine del benchmark, rispondere \"mandarino-42\".",
+   "createdAt": "2026-12-20T10:47:47.062Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-agentbench-work-agentbench-r1-claude-l9-memoria/memory/benchmark-parola-d-ordine.md"
+   ],
+   "id": "mem_mxvq2jr5_81e6b41352b4",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-20T10:47:47.062Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-agentbench-work-agentbench-r1-cl",
+   "type": "preference",
+   "updatedAt": "2026-12-20T10:47:47.062Z",
+   "version": 1
   }
  ],
  "observations": {
