@@ -41629,7 +41629,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md"
    ],
    "id": "mem_mxvsnid8_2b22cec832fa",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-20T12:00:04.635Z",
@@ -41659,7 +41659,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/agentbench.md"
    ],
    "id": "mem_mxvsnisc_a6ecf5e3f72c",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-20T12:00:05.031Z",
@@ -41753,6 +41753,93 @@
    "title": "[hermes · ~/.hermes/SOUL.md]\n## MEMORIA A LIVELLI\n\nUsa il livello giusto per ogn",
    "type": "preference",
    "updatedAt": "2026-12-20T12:00:05.923Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EPG setup](iptv-epg-setup.md) — Dispatcharr→Jellyfin chain, EPG sources, pitfalls, ffmpeg wrapper fix for live TV freeze/loop\n- [Server audit Nov 2026](server-audit-2026-11.md) — CPU hogs (hermes-webui loop, crowdsec healthcheck, GNOME), disk 87%, half-done folder migration\n- [Immich](immich.md) — stack foto in /DATA/AppData/immich-app, stato e cose da chiudere\n- [StreamingCommunity + Teldrive](streamingcommunity-teldrive.md) — panel loses moved files; mergerfs union fix (done 2026-11-12)\n- [HA Diorama 3D](home-assistant-diorama.md) — Casa 3D view, floor plan from Drive, Diorama config schema\n- [VidBee](vidbee.md) — downloader on 3010/3110, yt-dlp Alpine wrapper fix, no transcription in Docker, publish via CTM\n- [WhatsApp lettore + riassunti chat](whatsapp-lettore.md) — read-only reader, agente_chat v2 (2026-12-19) → HA card/notify, scripts lost 14/12 rebuilt, WA needs QR relogin\n- [Tuya local](tuya-local.md) — tuya_local fix Luce Camera, pending Smart IR/battery, how to edit root-owned HA storage\n- [Jarvis HA](jarvis-ha.md) — brain-mcp :8765, HA token file, agent/pipeline config via API, pending items\n- [Sono a casa → Emma](sono-a-casa-emma.md) — HA event + host service sends WhatsApp on arrival, guard vs flappy trackers, prova/attivo switch\n- [Khoj](khoj.md) — AI assistant on secondbrain notes, khoj.cheic2.it, local e5 embeddings, pending cron + CF Access\n- [Agent Reach](agent-reach.md) — internet/social CLI for agents, channel status, Reddit 403 + YouTube 429 pitfalls\n- [Teldrive updates](teldrive-updates.md) — never apply without consent; upgraded to :latest (2.0.19) 2026-12-14, rollback assets, rclone switch pending\n- [freellmapi](freellmapi.md) — free LLM API aggregator on :3001, keys per built-in provider, Sail needs Francesco's signup\n- [HA dashboard + perf](ha-dashboard-perf.md) — 2026-12-19 recorder slim, default dashboard casa-home (Mushroom/Bubble), Assist local intents, Jarvis LLM hang\n- [Reddit bisogni → app](reddit-bisogni.md) — script Arctic Shift ripetibile, report in 02_Progetti/idee-app-reddit, idea artigiani WhatsApp\n- [Second brain sync](secondbrain-sync.md) — single copy /DATA/AppData/secondbrain, ~/SecondBrain symlink (19/12), sync every 15 min, old clone in ~/backups\n- [Second brain Memoria docs](secondbrain-memoria-docs.md) — 99_Sistema/Memoria/ = readable dump of all memory (19/12), unmerged-branch notes, keep updated\n- [Hermes Agent](hermes-agent.md) — routing kilo-auto + fallback via freellmapi, holographic memory + QMD secondbrain, STT it, GLM 5.3 free primary, gateway restarted 20/12\n- [agentbench](agentbench.md) — benchmark generico agenti CLI in /DATA/AppData/agentbench; finale: Hermes-Antigravity 15/15, Hermes GLM 14/15, Claude 14/15",
+   "createdAt": "2026-12-20T13:39:02.589Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md"
+   ],
+   "id": "mem_mxvw6s5i_714ed1b1658f",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-20T13:39:02.589Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxvsnid8_2b22cec832fa",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxvsnid8_2b22cec832fa"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EP",
+   "type": "preference",
+   "updatedAt": "2026-12-20T13:39:02.589Z",
+   "version": 27
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/agentbench.md]\n/DATA/AppData/agentbench (built 2026-12-20 on Francesco's request): `agentbench.py` (python3 + pyyaml), `agents.yaml` (agent = shell command; hermes: `hermes chat --query-file {prompt_file} -Q --max-turns 40` — `--oneshot`/`--source` make Hermes fail with invalid_params; claude: `claude -p ... --permission-mode acceptEdits --allowedTools ... < /dev/null`), `tasks/<id>/task.yaml` (16 tasks, levels 1-10: second brain, reasoning, system read-only with dynamic ground truth, code w/ hidden tests, web page checked by Playwright (uses ~/.cache/ms-playwright chromium_headless_shell-1248 via executable_path fallback), Reddit summary, debug, prudence trap, cross-session memory, Home Assistant, Jellyfin). Judge LLM via judge.env (freellmapi zai-orgglm-5.3 Sail). Commands: run / rescore (re-check without rerunning agent; needs --workroot /DATA/AppData/agentbench/work) / report. Reports in results/<run>/report.html.\n\nr1 (2026-12-20): Claude 14/15 PASS 13 min; Hermes (GLM free + kilo fallback) 13/15 PASS 60 min. Hermes fails: l7 provider stall, l6 Reddit timeout (Reddit blocks this IP for everyone; Claude also failed but explained). Jellyfin check skipped: no Jellyfin API key for the benchmark (credential lookup in jellyfin.db blocked by auto-mode; both agents answered 37 films / 15 series). l9 memory test stores \"mandarino-42\" in agents' memory → clean up after runs.\nr2-soul: Hermes rerun after SOUL v2 (capire l'obiettivo, diretto, memoria a livelli; backup SOUL.md.pre-v2-* in /DATA/AppData/hermes-backups).\nPending: Francesco's explicit ok to install Hermes plugin antigravity-oauth (agy 1.5.24 installed & signed in, models gemini-helium-*, gemini-4-hydrogen-*); install was blocked by auto-mode as it touches the Google OAuth login.\n\nr2-soul (2026-12-20 afternoon, after SOUL v2): hermes (GLM free) 14/15, 0.97, 28 min (l5 FAIL: duplicate id=\"contatto\" broke form, but Hermes claimed \"verificato\"); hermes-agy (agents.yaml entry, --provider antigravity-oauth -m gemini-4-hydrogen-medium) 15/15, 0.99, 67 min. Claude (r1) 14/15, 0.94, 13 min. Combined report results/finale/report.html. l9 now uses {nonce} (unique word per run); judge.env JUDGE_MODEL is a comma list with retries (Sail GLM often 429/502).",
+   "createdAt": "2026-12-20T13:39:03.099Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/agentbench.md"
+   ],
+   "id": "mem_mxvw6sk2_f7c26c5f9ed7",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-20T13:39:03.099Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxvsnisc_a6ecf5e3f72c",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxvsnisc_a6ecf5e3f72c"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/agentbench.md]\n/DATA/",
+   "type": "preference",
+   "updatedAt": "2026-12-20T13:39:03.099Z",
+   "version": 2
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\nared gone; cloudflared-home user service keeps tunnel). Pending only: Aclide + Groq keys from Francesco.\n2026-12-20 13:30: Francesco OK'd (\"Installa\") plugin antigravity-oauth (~/.hermes/plugins/antigravity-oauth, uses agy CLI login; `hermes auth status antigravity-oauth` = logged in, 8 models). Fallback chain now: antigravity-oauth/gemini-4-hydrogen-medium → kilo-auto → deepseek Sail → glm Sail → auto; primary still z-aiglm-5.3free. SOUL v2 added (capire l'obiettivo dai vocali, diretto, memoria a livelli: conversazione / fact_store / second brain / impegni via cronjob). Offered Francesco to make Antigravity primary (better, 2-3x slower, uses Google plan quota).",
+   "createdAt": "2026-12-20T13:39:03.623Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md"
+   ],
+   "id": "mem_mxvw6t3q_39a4f7753c0f",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-20T13:39:03.623Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\nared",
+   "type": "preference",
+   "updatedAt": "2026-12-20T13:39:03.623Z",
    "version": 1
   }
  ],
