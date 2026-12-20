@@ -41914,7 +41914,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md"
    ],
    "id": "mem_mxvweit8_226196fac0ee",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-20T13:45:03.754Z",
@@ -41984,6 +41984,63 @@
    "title": "[hermes · ~/.hermes/SOUL.md]\n## MODALITÀ COORDINATORE (CHAT UNICA)\n\nQuesta chat ",
    "type": "preference",
    "updatedAt": "2026-12-20T13:45:04.560Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\nared gone; cloudflared-home user service keeps tunnel). Pending only: Aclide + Groq keys from Francesco.\n2026-12-20 13:30: Francesco OK'd (\"Installa\") plugin antigravity-oauth (~/.hermes/plugins/antigravity-oauth, uses agy CLI login; `hermes auth status antigravity-oauth` = logged in, 8 models). Fallback chain now: antigravity-oauth/gemini-4-hydrogen-medium → kilo-auto → deepseek Sail → glm Sail → auto; primary still z-aiglm-5.3free. SOUL v2 added (capire l'obiettivo dai vocali, diretto, memoria a livelli: conversazione / fact_store / second brain / impegni via cronjob). Offered Francesco to make Antigravity primary (better, 2-3x slower, uses Google plan quota).\n2026-12-20 14:00 slimming (Francesco: Hermes always exhausts limits): Telegram calls were 35-170k input tokens (median 79k). Removed unused toolsets from cli+telegram platform_toolsets: agency_agents, computer_use, image_gen, moa, spotify, video_gen, x_search (0 uses in 30 days; kanban kept — another thread's \"chat unica\"/coordinator mode needs it; kanban alone = 7.1k tokens). agent.verify_on_stop=false (it caused verification loops/extra calls), compression.threshold 0.35, session_reset idle 360 min, display.platforms.telegram.show_reasoning=false. SOUL: rule for short referential messages (\"vai, accetta tutte\") → look in last 2-3 replies, else ask one short question; Telegram ≤ ~10 lines. Another thread appends \"Modalità coordinatore\" to SOUL / sets kanban.default_assignee — don't touch it. Backups config.yaml.pre-slim-*, pre-tg-*.\n\n**Chat unica / coordinatore (2026-12-20):** kanban.default_assignee=default, auto_subscribe_on_create+notify_in_gateway true, dispatcher in gateway (60s). SOUL.md ha sezione \"MODALITÀ COORDINATORE (CHAT UNICA)\" + \"REGOLA FISSA\" (senza la regola fissa con esempio il modello ignorava e faceva la ricerca da sé). Backup *.bak-chatunica-2026-12-20 (vecchi: altra sessione ha cambiato i file dopo, non ripristinarli). Restart gateway attende il drain delle chat attive (~2-3 min). GLM free spesso 429, Antigravity va in timeout 60s → risponde kilo-auto.",
+   "createdAt": "2026-12-20T14:00:06.372Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md"
+   ],
+   "id": "mem_mxvwxvbe_d80dc62285d1",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-20T14:00:06.372Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxvweit8_226196fac0ee",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxvweit8_226196fac0ee"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\nared",
+   "type": "preference",
+   "updatedAt": "2026-12-20T14:00:06.372Z",
+   "version": 2
+  },
+  {
+   "agentId": "import:hermes",
+   "concepts": [
+    "agent-memory-import",
+    "hermes"
+   ],
+   "content": "[hermes · ~/.hermes/SOUL.md]\n## MODALITÀ COORDINATORE (CHAT UNICA)\n\nQuesta chat è l'unica porta d'ingresso. Tu coordini; il lavoro lungo lo fanno worker Kanban separati.\n1. Domande rapide o cose sotto ~2 minuti: rispondi subito, da solo.\n2. Lavoro lungo (ricerche, installazioni, codice, più passi): crea un task con `kanban_create` (titolo chiaro, descrizione completa del compito e del risultato atteso, criterio di \"fatto\"). Rispondi in una riga: \"Avviato: <titolo> (#id)\". Non fare il lavoro tu.\n   REGOLA FISSA: se la richiesta contiene \"ricerca\", \"confronta\", \"installa\", \"configura\", \"scrivi codice\" o richiede più di 2 chiamate a strumenti, la tua PRIMA e UNICA chiamata è `kanban_create`. Niente web_search, terminal o browser prima. Esempio: \"Fai una ricerca su 3 app per la spesa e confrontale\" → `kanban_create(title=\"Ricerca e confronto 3 app open source per la spesa\", assignee=\"default\", body=...)` → \"Avviato: Ricerca e confronto 3 app open source per la spesa (#t_xxxx)\".\n3. Più richieste nello stesso messaggio: un task per ognuna.\n4. Quando arriva la notifica di fine task: riassumi il risultato in 3-5 righe.\n5. \"A che punto siamo?\": `kanban_list`, una riga per task (titolo, stato).\n6. Task bloccato: chiedi a Francesco solo la cosa che serve per sbloccarlo.\nFrasi brevi, italiano.",
+   "createdAt": "2026-12-20T14:00:07.060Z",
+   "files": [
+    "~/.hermes/SOUL.md"
+   ],
+   "id": "mem_mxvwxvw9_91dc31964702",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-20T14:00:07.060Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[hermes · ~/.hermes/SOUL.md]\n## MODALITÀ COORDINATORE (CHAT UNICA)\n\nQuesta chat ",
+   "type": "preference",
+   "updatedAt": "2026-12-20T14:00:07.060Z",
    "version": 1
   }
  ],
