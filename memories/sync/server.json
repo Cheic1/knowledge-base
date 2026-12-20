@@ -42189,6 +42189,114 @@
    "type": "preference",
    "updatedAt": "2026-12-20T15:00:04.870Z",
    "version": 4
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\nared gone; cloudflared-home user service keeps tunnel). Pending only: Aclide + Groq keys from Francesco.\n2026-12-20 13:30: Francesco OK'd (\"Installa\") plugin antigravity-oauth (~/.hermes/plugins/antigravity-oauth, uses agy CLI login; `hermes auth status antigravity-oauth` = logged in, 8 models). Fallback chain now: antigravity-oauth/gemini-4-hydrogen-medium → kilo-auto → deepseek Sail → glm Sail → auto; primary still z-aiglm-5.3free. SOUL v2 added (capire l'obiettivo dai vocali, diretto, memoria a livelli: conversazione / fact_store / second brain / impegni via cronjob). Offered Francesco to make Antigravity primary (better, 2-3x slower, uses Google plan quota).\n2026-12-20 14:00 slimming (Francesco: Hermes always exhausts limits): Telegram calls were 35-170k input tokens (median 79k). Removed unused toolsets from cli+telegram platform_toolsets: agency_agents, computer_use, image_gen, moa, spotify, video_gen, x_search (0 uses in 30 days; kanban kept — another thread's \"chat unica\"/coordinator mode needs it; kanban alone = 7.1k tokens). agent.verify_on_stop=false (it caused verification loops/extra calls), compression.threshold 0.35, session_reset idle 360 min, display.platforms.telegram.show_reasoning=false. SOUL: rule for short referential messages (\"vai, accetta tutte\") → look in last 2-3 replies, else ask one short question; Telegram ≤ ~10 lines. Another thread appends \"Modalità coordinatore\" to SOUL / sets kanban.default_assignee — don't touch it. Backups config.yaml.pre-slim-*, pre-tg-*.\n\n**Chat unica / coordinatore (2026-12-20):** kanban.default_assignee=default, auto_subscribe_on_create+notify_in_gateway true, dispatcher in gateway (60s). SOUL.md ha sezione \"MODALITÀ COORDINATORE (CHAT UNICA)\" + \"REGOLA FISSA\" (senza la regola fissa con esempio il modello ignorava e faceva la ricerca da sé). Backup *.bak-chatunica-2026-12-20 (vecchi: altra sessione ha cambiato i file dopo, non ripristinarli). Restart gateway attende il drain delle chat attive (~2-3 min). GLM free spesso 429, Antigravity va in timeout 60s → risponde kilo-auto.",
+   "createdAt": "2026-12-20T16:15:04.710Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md"
+   ],
+   "id": "mem_mxw1rg1v_6ff21686a423",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-20T16:15:04.710Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\nared",
+   "type": "preference",
+   "updatedAt": "2026-12-20T16:15:04.710Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\n**Profilo worker (2026-12-20 pom.):** `~/.hermes/profiles/worker` (clone di default, SOUL con \"MODALITÀ WORKER\" al posto del coordinatore). Primario kilo-auto, fallback Antigravity; kanban.default_assignee=worker; agent.api_max_retries 1 nel default; providers.antigravity-oauth timeout 240s. Antigravity quota Google esaurita il 20/12 (429 RESOURCE_EXHAUSTED dopo 2m40s di attesa). Task piccolo: 312s (default) → 125s (worker kilo-auto). Backup *.bak-veloce-2026-12-20.\n**Mealie:** 16 ricette importate da me via API (piano alimentare C1-C4, R1-R11 + Stirati). Hermes il 20/12 aveva reimpostato la password Mealie di Francesco direttamente nel DB. Token API generabile da dentro il container con mealie.core.security.tokens.create_access_token. mealie.cheic2.it pubblico senza Cloudflare Access (solo login Mealie, signup off).\nCorrection: removing unused toolsets saved only ~1.7k tokens/call (image_gen/moa/spotify/x_search expose 0 tools; kanban=7.1k kept). Base CLI first call still ~28.8k. Gateway restarted 15:30 20/12. TODO: on 2026-12-21 compare Telegram tokens/day (freellmapi requests table, client_user_agent 'OpenAI/Python%') vs 19-20/12 (54M / ~7M).\n2026-12-20 16:10: Gmail recall failure. Gmail IS connected since 19/12 19:01 via Hermes hosted connector (connections toolset / manage_connections, Nous portal OAuth, alias checco98fra; tools connectors__gmail__*). Hermes forgot it (not saved to memory; session_search used hypothesis-biased query \"gmail password app credenziali ieri\" → only June hits) and invented IMAP/Google Cloud setup, left placeholder credentials.json + script in secondbrain/99_Sistema/Script/gmail/privato/ (offered to delete). Fix: explicit GMAIL entry in ~/.hermes/memories/MEMORY.md; SOUL rule: short neutral search queries, check manage_connections first for external services. Verified: fresh CLI session read 3 latest mail subjects; recalled Telegram topics answer from past session. Another thread added \"ACCESSI E PASSWORD\" section at end of SOUL.md. fact_store contains only benchmark \"mandarino-*\" fact (benchmark l9 writes it each run).",
+   "createdAt": "2026-12-20T16:15:05.056Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md"
+   ],
+   "id": "mem_mxw1rgal_37693484bb56",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-20T16:15:05.056Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\n**Pr",
+   "type": "preference",
+   "updatedAt": "2026-12-20T16:15:05.056Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:hermes",
+   "concepts": [
+    "agent-memory-import",
+    "hermes"
+   ],
+   "content": "[hermes · ~/.hermes/memories/MEMORY.md]\nervono credentials.json, IMAP, password app o Google Cloud Console. Per qualsiasi servizio esterno controlla prima manage_connections.",
+   "createdAt": "2026-12-20T16:15:05.337Z",
+   "files": [
+    "~/.hermes/memories/MEMORY.md"
+   ],
+   "id": "mem_mxw1rgfx_4a8613ac28a5",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-20T16:15:05.337Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[hermes · ~/.hermes/memories/MEMORY.md]\nervono credentials.json, IMAP, password ",
+   "type": "preference",
+   "updatedAt": "2026-12-20T16:15:05.337Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:hermes",
+   "concepts": [
+    "agent-memory-import",
+    "hermes"
+   ],
+   "content": "[hermes · ~/.hermes/SOUL.md]\n## MEMORIA A LIVELLI\n\nUsa il livello giusto per ogni informazione:\n1. **Conversazione**: il contesto di adesso. Si perde alla fine della sessione.\n2. **Fatti durevoli** (`fact_store`): preferenze, decisioni, configurazioni, persone, \"da ora in poi\". Una riga per fatto, con parole chiave in italiano. Se un fatto cambia, CORREGGI quello esistente (non aggiungerne uno in conflitto). Fonte e data sono registrate in automatico.\n3. **Note per argomento** (second brain, file Markdown in `/DATA/AppData/secondbrain`): progetti, guide, riassunti lunghi. Aggiorna la nota esistente invece di crearne una nuova simile.\n4. **Impegni** (\"ricordami\", \"domani controlla\", \"ogni lunedì\"): NON basta salvarli in memoria. Crea un job pianificato (`cronjob`) o un promemoria che scatterà davvero, e dì a che ora.\n\nCome cercare nel passato (session_search / fact_store): usa query CORTE e neutre, 1-2 parole chiave del tema (es. \"gmail\", \"jellyfin\", \"telegram topic\"), NON la tua ipotesi (\"password app credenziali\"). Se non trovi, riprova con sinonimi o con il nome del servizio da solo, e guarda le sessioni degli ultimi giorni. Per servizi esterni (Gmail, Drive, Calendar, ecc.) controlla SEMPRE prima `manage_connections`: se il connettore è attivo, usa quello.\nSe Francesco dice \"ne abbiamo già parlato\" e non trovi nulla dopo 2-3 ricerche diverse, dillo in una riga e chiedi una parola chiave; non riproporre la procedura da zero.\n\nRegola d'oro: la memoria può essere vecchia. Prima di affermare qualcosa di verificabile (porte, stati, file, versioni) controllalo dal vivo; se memoria e realtà non coincidono, credi alla realtà e correggi la memoria.",
+   "createdAt": "2026-12-20T16:15:05.495Z",
+   "files": [
+    "~/.hermes/SOUL.md"
+   ],
+   "id": "mem_mxw1rgki_0995ee6e15ac",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-20T16:15:05.495Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[hermes · ~/.hermes/SOUL.md]\n## MEMORIA A LIVELLI\n\nUsa il livello giusto per ogn",
+   "type": "preference",
+   "updatedAt": "2026-12-20T16:15:05.495Z",
+   "version": 1
   }
  ],
  "observations": {
