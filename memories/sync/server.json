@@ -42555,6 +42555,33 @@
    "type": "preference",
    "updatedAt": "2026-12-20T20:15:04.483Z",
    "version": 3
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/streamingcommunity-teldrive.md]\n**2026-12-22:** teldrive-media.service (user unit) now uses `--cache-dir /DATA/AppData/cache/rclone` (was ~/.cache/rclone on the 98%-full root disk). Backup of unit: teldrive-media.service.bak-20261222. Root disk (107G LV) is separate from /DATA (sdc1, 1.8T): Docker data-root is on /DATA, so docker prune doesn't free root. Snap/journald cleanup needs sudo (password) — Francesco must run it.",
+   "createdAt": "2026-12-21T23:30:05.289Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/streamingcommunity-teldrive.md"
+   ],
+   "id": "mem_mxxwqrmn_7451d663a958",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-21T23:30:05.289Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/streamingcommunity-te",
+   "type": "preference",
+   "updatedAt": "2026-12-21T23:30:05.289Z",
+   "version": 1
   }
  ],
  "observations": {
