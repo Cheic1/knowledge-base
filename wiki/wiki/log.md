@@ -59,6 +59,14 @@
 ### 2026-11-17
 [11:47] MEM-BUG: Lentezza Outlook su PC aziendale (i5-10310U, 16GB, Leonardo): causa storica indi [mem_mwkmojpw_4bcbfc1c1f60]
 
+
+### 2026-12-04
+[09:27] MEM-BUG: File .bat Windows sotto 'chcp 65001': i caratteri accentati (è, à) desincronizza [mem_mx8s5s7p_74e22b1fb4bd]
+
+
+### 2026-12-22
+[16:15] MEM-BUG: Progetto knowledge-base (C:\Users\49359\OneDrive - LEONARDO S.P.A\knowledge-base [mem_mxywnhn6_5a4dcb17907d]
+
 ---
 
-*Ultimo aggiornamento: 2026-11-17*
+*Ultimo aggiornamento: 2026-12-22*
