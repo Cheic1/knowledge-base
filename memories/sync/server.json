@@ -43099,6 +43099,60 @@
    "type": "preference",
    "updatedAt": "2026-12-22T18:45:04.301Z",
    "version": 10
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-pre-ape/memory/MEMORY.md]\n- [CENED XML import](cened-xml-import.md) — CENED+2 import needs engine hash; no forging, needs ARIA licence\n- [Pre-APE launch plan](pre-ape-launch.md) — go-to-market doc link, proposed pricing/target, commercial gaps\n- [Pre-APE ops on mini PC](pre-ape-ops.md) — backup cron/paths, demo account file, stopped test stack, missing LEGAL_*",
+   "createdAt": "2026-12-22T19:30:04.269Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-pre-ape/memory/MEMORY.md"
+   ],
+   "id": "mem_mxz3lx3z_376f94268271",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-22T19:30:04.269Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-pre-ape/memory/MEMORY.md]\n- [CEN",
+   "type": "preference",
+   "updatedAt": "2026-12-22T19:30:04.269Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-pre-ape/memory/pre-ape-ops.md]\nState as of 2026-12-22 (set up for the first surveyor testers):\n- Daily backup: cron 02:45 runs `scripts/backup_db.sh` → `/DATA/AppData/backups/pre-ape/pre_ape_*.dump` (14-day rotation), log `~/logs/pre-ape-backup.log`; `DOCUMENTS_ENCRYPTION_KEY.txt` (600) sits next to the dumps. Restore was tested once.\n- Demo account `prova@preape.it` (6 sample surveys); password only in `DEMO_CREDENZIALI.txt` (600, gitignored). The older `demo@preape.it` also exists, password unknown.\n- The test stack `pre-ape-test-*` (port 7033) is stopped with restart=no. Its /tmp source dir is gone; its volume `pre-ape-test_pgdata` is kept.\n- The `LEGAL_*` vars are missing from `.env`, so the legal pages show \"[da completare: …]\" placeholders.\n\n**Why:** the user wants the app ready to show to surveyors without being asked for confirmations.\n**How to apply:** check these before touching backups or the demo account. The mini PC runs under heavy IO load: pytest takes about 9 minutes and the image build about 25 minutes. Related: [[pre-ape-launch]]",
+   "createdAt": "2026-12-22T19:30:04.985Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-pre-ape/memory/pre-ape-ops.md"
+   ],
+   "id": "mem_mxz3lxlx_301e068a43b8",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-22T19:30:04.985Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-pre-ape/memory/pre-ape-ops.md]\nS",
+   "type": "preference",
+   "updatedAt": "2026-12-22T19:30:04.985Z",
+   "version": 1
   }
  ],
  "observations": {
