@@ -38783,7 +38783,7 @@
     "~/SecondBrain/CLAUDE.md"
    ],
    "id": "mem_mwtowrc6_6f0c9ec4caeb",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-11-23T20:00:03.063Z",
@@ -38812,7 +38812,7 @@
     "~/SecondBrain/CLAUDE.md"
    ],
    "id": "mem_mwtowrhe_ff4615a40219",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-11-23T20:00:03.237Z",
@@ -38841,7 +38841,7 @@
     "~/SecondBrain/CLAUDE.md"
    ],
    "id": "mem_mwtowrl4_94c63ed82a8e",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-11-23T20:00:03.391Z",
@@ -40637,7 +40637,7 @@
     "~/SecondBrain/CLAUDE.md"
    ],
    "id": "mem_mxumblj4_9448f5b3b363",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-19T16:15:05.043Z",
@@ -40730,7 +40730,7 @@
     "~/SecondBrain/CLAUDE.md"
    ],
    "id": "mem_mxumbm0q_73f939a0ee4f",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-19T16:15:05.606Z",
@@ -42612,6 +42612,253 @@
    "type": "preference",
    "updatedAt": "2026-12-22T01:00:08.677Z",
    "version": 4
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code",
+    "SecondBrain"
+   ],
+   "content": "[claude-code · SecondBrain · ~/orca-workspaces/SecondBrain/CLAUDE.md]\n# CLAUDE.md\n\nThis file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.",
+   "createdAt": "2026-12-22T01:30:06.279Z",
+   "files": [
+    "~/orca-workspaces/SecondBrain/CLAUDE.md"
+   ],
+   "id": "mem_mxy112dm_8cb09744e008",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-22T01:30:06.279Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mwtowrc6_6f0c9ec4caeb",
+   "project": "SecondBrain",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mwtowrc6_6f0c9ec4caeb"
+   ],
+   "title": "[claude-code · SecondBrain · ~/orca-workspaces/SecondBrain/CLAUDE.md]\n# CLAUDE.m",
+   "type": "preference",
+   "updatedAt": "2026-12-22T01:30:06.279Z",
+   "version": 2
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code",
+    "SecondBrain"
+   ],
+   "content": "[claude-code · SecondBrain · ~/orca-workspaces/SecondBrain/CLAUDE.md]\n## Cos'è\n\nIl \"second brain\" personale di Francesco. Non è codice: sono solo cartelle e file Markdown.\nNon c'è build, lint o test. È un repo git privato (github.com/Cheic1/SecondBrain), clonato su PC e mini PC.\nPunto d'ingresso per Francesco: `INIZIA_QUI.md`.",
+   "createdAt": "2026-12-22T01:30:06.855Z",
+   "files": [
+    "~/orca-workspaces/SecondBrain/CLAUDE.md"
+   ],
+   "id": "mem_mxy112v6_06b915de8778",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-22T01:30:06.855Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mwtowrhe_ff4615a40219",
+   "project": "SecondBrain",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mwtowrhe_ff4615a40219"
+   ],
+   "title": "[claude-code · SecondBrain · ~/orca-workspaces/SecondBrain/CLAUDE.md]\n## Cos'è\n\n",
+   "type": "preference",
+   "updatedAt": "2026-12-22T01:30:06.855Z",
+   "version": 2
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code",
+    "SecondBrain"
+   ],
+   "content": "[claude-code · SecondBrain · ~/orca-workspaces/SecondBrain/CLAUDE.md]\n## Come parlare con Francesco\n\n- Sempre in italiano, frasi brevi, una cosa alla volta (Francesco potrebbe avere ADHD).",
+   "createdAt": "2026-12-22T01:30:07.285Z",
+   "files": [
+    "~/orca-workspaces/SecondBrain/CLAUDE.md"
+   ],
+   "id": "mem_mxy1138n_91af3eb7814a",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-22T01:30:07.285Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mwtowrl4_94c63ed82a8e",
+   "project": "SecondBrain",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mwtowrl4_94c63ed82a8e"
+   ],
+   "title": "[claude-code · SecondBrain · ~/orca-workspaces/SecondBrain/CLAUDE.md]\n## Come pa",
+   "type": "preference",
+   "updatedAt": "2026-12-22T01:30:07.285Z",
+   "version": 2
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code",
+    "SecondBrain"
+   ],
+   "content": "[claude-code · SecondBrain · ~/orca-workspaces/SecondBrain/CLAUDE.md]\n## Regole fisse\n\n- Tutto ciò che non ha posto va in `00_Inbox`. Non cancellare mai: sposta in `09_Archivio`.\n- Le cose da **fare** per Francesco vanno in `CODA.md` (una riga, la più urgente in cima; quando fatta → sezione \"Fatto\" con data).\n- Le cose da **costruire** nel sistema vanno in `99_Sistema/backlog.md`.\n- Leggi sempre `99_Sistema/Regole/sicurezza.md` prima di usare mail o chat. Ogni canale ha anche la sua regola in `99_Sistema/Regole/` (`gmail.md`, `telegram.md`, `whatsapp.md`).\n- Nomi file: `AAAA-MM-GG_descrizione.ext` (vedi `99_Sistema/Regole/nomi_file.md`).\n- Mai salvare password, token o chat complete. Solo riassunti. `.gitignore` esclude già segreti, sessioni e video.",
+   "createdAt": "2026-12-22T01:30:07.725Z",
+   "files": [
+    "~/orca-workspaces/SecondBrain/CLAUDE.md"
+   ],
+   "id": "mem_mxy113na_905b8d03c4fe",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-22T01:30:07.725Z",
+    "channel": "agent"
+   },
+   "project": "SecondBrain",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · SecondBrain · ~/orca-workspaces/SecondBrain/CLAUDE.md]\n## Regole ",
+   "type": "preference",
+   "updatedAt": "2026-12-22T01:30:07.725Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code",
+    "SecondBrain"
+   ],
+   "content": "[claude-code · SecondBrain · ~/orca-workspaces/SecondBrain/CLAUDE.md]\n## Memoria di sistema\n\n- `99_Sistema/Memoria/` descrive mini PC, CTM/tunnel, Home Assistant, rete, progetti, info personali, script e regole (aggiornata al 19/12/2026). Leggila prima di lavorare sul mini PC e aggiornala quando cambia qualcosa di stabile. Mai segreti: solo dove stanno.",
+   "createdAt": "2026-12-22T01:30:08.333Z",
+   "files": [
+    "~/orca-workspaces/SecondBrain/CLAUDE.md"
+   ],
+   "id": "mem_mxy11401_1761f60b6cc4",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-22T01:30:08.333Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxumblj4_9448f5b3b363",
+   "project": "SecondBrain",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxumblj4_9448f5b3b363"
+   ],
+   "title": "[claude-code · SecondBrain · ~/orca-workspaces/SecondBrain/CLAUDE.md]\n## Memoria",
+   "type": "preference",
+   "updatedAt": "2026-12-22T01:30:08.333Z",
+   "version": 2
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code",
+    "SecondBrain"
+   ],
+   "content": "[claude-code · SecondBrain · ~/orca-workspaces/SecondBrain/CLAUDE.md]\n## Sincronizzazione PC ↔ mini PC\n\n- Ogni 15 minuti `99_Sistema/Script/sync/sync.py` fa da solo commit, pull e push (vedi il suo README). Non serve fare git a mano.\n- Cosa non va su GitHub lo decide `.gitignore`: segreti e sessioni vanno sempre lì.\n- `.gitattributes` (`*.md merge=union`): se la stessa nota cambia su due macchine si tengono le righe di entrambe.\n- Il second brain e la knowledge-base (repo `knowledge-base`) sono due progetti separati: non collegarli né fonderli senza chiedere a Francesco.",
+   "createdAt": "2026-12-22T01:30:08.695Z",
+   "files": [
+    "~/orca-workspaces/SecondBrain/CLAUDE.md"
+   ],
+   "id": "mem_mxy1149z_17e5abeb081d",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-22T01:30:08.695Z",
+    "channel": "agent"
+   },
+   "project": "SecondBrain",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · SecondBrain · ~/orca-workspaces/SecondBrain/CLAUDE.md]\n## Sincron",
+   "type": "preference",
+   "updatedAt": "2026-12-22T01:30:08.695Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code",
+    "SecondBrain"
+   ],
+   "content": "[claude-code · SecondBrain · ~/orca-workspaces/SecondBrain/CLAUDE.md]\n## Struttura (metodo tipo PARA)\n\n- `01_Oggi/AAAA-MM-GG.md`: briefing del giorno, dal template `99_Sistema/Template/briefing.md`.\n- `02_Progetti/`: cose con una fine. Una cartella per progetto con `README.md` (obiettivo, stato, prossimo passo).\n  - `02_Progetti/_collegati/`: progetti che stanno **fuori** da qui (es. `D:\\Francesco\\Desktop\\Python\\...`). Non spostarli: qui solo riassunto e percorso.\n- `03_Aree/`: cose senza fine (Lavoro, Spesa, Nutrizione, Salute, Drone, Video, Social_Instagram, Soldi, Casa). Una sottocartella per area.\n- `06_Comunicazioni/{Gmail,Telegram,WhatsApp}/`: solo riassunti. Le azioni che ne escono vanno in `CODA.md`.\n- `08_Revisioni/AAAA-Wnn.md`: revisione settimanale, dal template `99_Sistema/Template/revisione_settimanale.md`.",
+   "createdAt": "2026-12-22T01:30:09.207Z",
+   "files": [
+    "~/orca-workspaces/SecondBrain/CLAUDE.md"
+   ],
+   "id": "mem_mxy114py_859532a965c5",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-22T01:30:09.207Z",
+    "channel": "agent"
+   },
+   "project": "SecondBrain",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · SecondBrain · ~/orca-workspaces/SecondBrain/CLAUDE.md]\n## Struttu",
+   "type": "preference",
+   "updatedAt": "2026-12-22T01:30:09.207Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code",
+    "SecondBrain"
+   ],
+   "content": "[claude-code · SecondBrain · ~/orca-workspaces/SecondBrain/CLAUDE.md]\n## Agenti\n\nLa squadra è in `07_Agenti/agenti.md` (per ora è solo un piano: nessuno è attivo).\nFrancesco parla solo con **Sara**, che smista agli altri. Un nuovo agente si aggiunge lì, con strumenti e regole in `99_Sistema/Regole/`.",
+   "createdAt": "2026-12-22T01:30:09.662Z",
+   "files": [
+    "~/orca-workspaces/SecondBrain/CLAUDE.md"
+   ],
+   "id": "mem_mxy1151s_3714b13f8ab5",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-22T01:30:09.662Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxumbm0q_73f939a0ee4f",
+   "project": "SecondBrain",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxumbm0q_73f939a0ee4f"
+   ],
+   "title": "[claude-code · SecondBrain · ~/orca-workspaces/SecondBrain/CLAUDE.md]\n## Agenti\n",
+   "type": "preference",
+   "updatedAt": "2026-12-22T01:30:09.662Z",
+   "version": 3
   }
  ],
  "observations": {
