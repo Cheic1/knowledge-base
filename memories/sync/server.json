@@ -43022,7 +43022,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/immich.md"
    ],
    "id": "mem_mxyyscaz_d6607cc666be",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-22T17:15:05.161Z",
@@ -43039,6 +43039,36 @@
    "type": "preference",
    "updatedAt": "2026-12-22T17:15:05.161Z",
    "version": 8
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/immich.md]\nStato al 2026-11-12: Immich v3.4.1, IMMICH_VERSION=release (aggiornato 2026-11-12, backup .env in .env.bak-2026-11-12) attivo in /DATA/AppData/immich-app (compose + .env, upload in ./upload ~9.8G, porta 2283, dominio immich-server.cheic2.it via NPM proxy host 24). 4 container healthy, backup DB automatici giornalieri in upload/backups.\n- Utenti: checco98fra@gmail.com (1160 asset, ultimo upload 2026-11-09), emmafrr98@gmail.com (0 asset).\n- Aperti: 19 foto in recupero-da-gallery-2026-11-11 (55M) NON ancora importate; vecchia istanza v2.0.1 in /DATA/AppData/Gallery/immich (3.3G, owner root) da eliminare dopo verifica; 2 asset con data 1970.\n**How to apply:** chiedere a Francesco prima di importare/cancellare. Vedi [[server-audit-2026-11]].\n- 2026-11-12: \"New External Library\" (vuota) eliminata via SQL su richiesta di Francesco.\n- Backup: user timer backup-immich.timer (~03:30) -> /home/francesco/teldrive/backup-immich.sh: foto (no thumbs/encoded-video) -> teldrive:/Backup/immich/current (+old/<data> 90gg), dump DB -> teldrive:/Backup/immich/db-dumps, DB+config Teldrive cifrati gpg -> gdrive:BackUp/teldrive-server. Log /home/francesco/teldrive/backup-immich.log. Attenzione: gdrive usa il client_id condiviso di rclone, in dismissione nel 2026.\n- Disco: entrambe le installazioni su /dev/sdc1 (1.8T, montato /DATA/AppData), non sul disco di sistema.\n- 2026-12-22: prova import con immich-go v0.32.0 (~/.local/bin/immich-go). Campione 10 foto (copie da Drive FotoGrigliata2026) + script in /DATA/AppData/google-takeout/immich-prova/prova.sh (dry|vero, album \"Prova immich-go\", tag sessione). Chiave API (di Francesco) in ~/.config/immich-go/apikey. Prova 22/12 riuscita: 10 foto in album \"Prova immich-go\", 0 errori. Spazio /DATA/AppData 633G liberi. Per il Takeout Foto usare `upload from-google-photos`.\n- 2026-12-22: aggiornato a **v4.0.1** (IMMICH_VERSION=v4, aggiunto ./cache:/cache). Postgres lasciato a pg14 (pg19 opzionale, obbligatorio da v5). Backup pre-upgrade (DB dump + .env + compose + images.txt) in immich-app/backup-pre-v4-2026-12-22. immich-go 0.32 funziona con v4. ghcr.io dava \"toomanyrequests\": riprovare il pull a mano.\n- 2026-12-22 08:19: avviato caricamento di tutto /DATA/AppData/google-takeout/drive (tmux \"immich\", script immich-prova/carica-drive.sh, --folder-as-tags + tag sessione {immich-go}/2026-12-22 08-19-xx per rollback). Log in immich-prova/log/. Rilanciare a fine copia rclone (salta i già presenti). Poi: elenco doppioni (prima 38 gruppi/95 asset) senza cancellare.\n- 2026-12-22: immich-server.cheic2.it e khoj.cheic2.it rispondono 530 (Cloudflare) pur con cloudflared attivo: non legato a Immich.\n- 2026-12-22 14:49: il primo caricamento si era fermato alle 08:37 dopo 112 file (immich-go di default si ferma al primo errore; 8 errori: 1 file vuoto DJI_0068.MP4 + timeout per server sovraccarico). Rilanciato con --on-errors=continue --concurrent-tasks=2. Modello CLIP configurato = ViT-SO400M-16-SigLIP2-384 (pesantissimo per il Celeron, timeout ML): proporre modello più leggero. Copia rclone Drive al 75% ma a ~18 KiB/s (quasi ferma).\n- 2026-12-22 15:00: CLIP cambiato (ok di Francesco) da ViT-SO400M-16-SigLIP2-384 a **ViT-B-16-SigLIP2__webli** (multilingue, leggero). Config precedente salvata in backup-pre-v4-2026-12-22/system-config-before-clip-change.json. Smart search \"tutte\" accodato ma i job restano in pausa finché gira immich-go (--pause-immich-jobs default true): verificare che ripartano a fine caricamento.\n- 2026-12-22 18:15: Francesco NON vuole le foto del telefono di Emma: escluso EmmaPhotoUSA/TelefonoEmma (--ban-file, mai caricato). Da chiarire 'Convertire emma' (1912 già caricati).\n- 2026-12-22 18:25: 'Convertire emma' = foto di Emma: escluso (--ban-file) e 1900 asset spostati nel cestino Immich (recuperabili 30gg, elenco id in immich-prova/log/cestinate-convertire-emma.json).",
+   "createdAt": "2026-12-22T17:30:03.507Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/immich.md"
+   ],
+   "id": "mem_mxyzbky4_79aa08da4762",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-22T17:30:03.507Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxyyscaz_d6607cc666be",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxyyscaz_d6607cc666be"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/immich.md]\nStato al 2",
+   "type": "preference",
+   "updatedAt": "2026-12-22T17:30:03.507Z",
+   "version": 9
   }
  ],
  "observations": {
