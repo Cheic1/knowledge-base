@@ -42508,7 +42508,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/freellmapi.md"
    ],
    "id": "mem_mxwac2pq_635decd1e636",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-20T20:15:04.193Z",
@@ -42902,7 +42902,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md"
    ],
    "id": "mem_mxydcuse_458b72a58450",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-22T07:15:09.879Z",
@@ -43180,6 +43180,66 @@
    "type": "preference",
    "updatedAt": "2026-12-23T13:00:06.050Z",
    "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/freellmapi.md]\n/DATA/AppData/freellmapi (compose + .env with ENCRYPTION_KEY). DB /app/server/data/freeapi.db (better-sqlite3 in /app/node_modules; table api_keys, keys encrypted). Many providers are built in (dist/providers/*.js, e.g. sail.js); any OpenAI-compatible one can be added as platform 'custom' with base URL. Keys as of 2026-12-18: aihorde, aisense, custom, google, halx, keenable, kilo, mistral, nvidia, openrouter, orcarouter, ovh, parallel, unorouter.\n\nEarlier note: Sail Research (from r/FreeAICredits post: $5/month free, card required) is built in but needs Francesco to sign up at app.sailresearch.com and give/insert the API key. Free-provider posts are read via [[agent-reach]] arctic-shift helper.\n\n2026-12-18 update: Francesco added the Sail key (platform 'sail', id 17, healthy). But install uses the free 'monthly' catalog (settings catalog_applied_tier), which has NO sail models (premium only), so the router can't use it. Sail supports OpenAI chat/completions at https://api.sailresearch.com/v1 (12 models: Kimi K3/K3.1-Pro, GLM-5.3(+Flash), DeepSeek V4/V4.1 Flash, Gemma-4-31B, Qwen3.6-35B-A3B, Inkling-2-Mini, Ergo). Fix: add as Custom endpoint in dashboard (asked Francesco). Dashboard API needs a session (requireAuth); auto-mode blocks minting a session in the DB, so dashboard changes must be done by Francesco or with his credentials.\n\n2026-12-19: Francesco added Sail as Custom endpoint (api_keys id 18, base https://api.sailresearch.com/v1, 12 models incl. DeepSeek V4/V4.1 Flash, Kimi K3, GLM-5.3); requests through it succeed (~16 s). The old platform 'sail' key id 17 is invalid (401) and disabled. Router strategy 'smartest' (lower intelligence_rank = preferred) mostly picks nvidia poolside/laguna-xs-2.1 (ok, 1-26 s). The hang that blocked Jarvis was nvidia z-ai/glm-5.3-flash (rank 23): 66 timeouts at 180 s + 37 client aborts, no success since 2026-12-18 12:51. Disabled it directly in DB (models id 1586 enabled=0); re-enable with the same UPDATE set enabled=1 if NVIDIA recovers. The router caches models in memory: after a DB change, `docker restart freellmapi` (done 15:4x UTC; one more glm timeout happened at 15:35 before the restart).\n\n2026-12-19 later: Google models in freellmapi have rpd_limit 20 per key (gemini-3-flash-preview exhausted after one Hermes task). High-volume free options: kilo-auto/free (200/hr), nvidia (40 RPM, but nemotron-ultra 503/429 often). Model quotas readable from DB table models (rpm_limit, rpd_limit, intelligence_rank) via `docker exec freellmapi node -e` with better-sqlite3 readonly. Hermes routing: see [[hermes-agent]].\n\n2026-12-20 21:20: freellmapi supports named chains: model string `auto:<profile name>` uses table profiles/profile_models (routing_strategy 'priority' = order). Created profile \"hermes\" (id 3, priority, auto_include_new_models 0) with model ids [1786 OR glm-5.3:free, 1243 unorouter glm-5.3:free, 836 gemini-3-flash-preview, 1258 gemini-3.8-flash, 829 kilo nemotron-ultra:free, 784 ovh Qwen3.5-397B, 1305 ovh Qwen3.8-27B, 993 gemini-3.6-flash, 830 kilo-auto, 1789 nemotron-super-vl:free, 1766 Sail DeepSeek V4.1 Flash, 1769 Sail GLM-5.3] and \"hermes-vista\" (id 4: 836, 1258, 993, 830) for vision. Active default profile stays id 1. DB backup /app/server/data/freeapi.db.bak-pre-hermes-profile-20261220. Francesco can reorder from dashboard.\n\n2026-12-23: gratuiti verificati via API: OpenRouter `z-ai/glm-5.3:free` (+ ~z-ai/glm-latest:free, nemotron, intellect-4) ma NESSUN DeepSeek V4.1 free; OpenCode Zen (https://opencode.ai/zen/v1/models) `deepseek-v4.1-flash-free`, `big-pickle`, `mimo-v2.6-flash-free` (+ nemotron, iceman, hy4-flash-free), GLM 5.3 solo a pagamento. Catalogo freellmapi ora 925 modelli (qualcuno ha importato il catalogo OpenRouter completo, anche a pagamento, ed esiste profilo auto:test e key 20 custom opencode.ai/inference/openai/v1). Sotto carico IO (copia Takeout) `docker exec` resta appeso per >15 min; /v1/models via HTTP risponde in ~50 s.",
+   "createdAt": "2026-12-23T14:45:06.622Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/freellmapi.md"
+   ],
+   "id": "mem_my08vbbu_779ef3c9a3d2",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-23T14:45:06.622Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxwac2pq_635decd1e636",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxwac2pq_635decd1e636"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/freellmapi.md]\n/DATA/",
+   "type": "preference",
+   "updatedAt": "2026-12-23T14:45:06.622Z",
+   "version": 4
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\nto has its own state.db/fact store → no old chat history. Telegram switch via gateway.profile_routes (platform telegram, user_id/chat_id/thread_id → profile pulito; thread_id route can trial one DM topic). Asked Francesco: all Telegram vs one trial topic (recommended topic for a day). Default cron jobs (gas-price, travel-email) stay on default profile.\n2026-12-20 20:00: Francesco chose \"1\" → ALL Telegram routed to profile `pulito` via top-level `profile_routes` in ~/.hermes/config.yaml (name telegram-francesco-pulito, platform telegram, user_id \"217950359\", profile pulito; backup config.yaml.pre-route-pulito-*). Gateway restarted 20:00, route active. Rollback: remove profile_routes block + restart. Default profile still runs cron jobs (gas-price, travel-email). Kanban notifier subscriptions stamped \"default\" no longer deliver to Telegram; the other thread's \"chat unica\"/coordinator mode lived on default (told coordinator). Pending: Francesco's feedback on Telegram; Aclide/Groq keys.\n\n**Chat unica su profilo `pulito` (20/12 sera):** Telegram è instradato a `pulito` (profile_routes). Ho aggiunto `- kanban` alla lista toolset (anchor cli/telegram), sezione kanban (default_assignee worker, auto_subscribe, notify) e \"Chat unica (coordinatore)\" in coda al suo SOUL. Prova CLI: kanban_create in 28s, worker fatto in 155s. Le subscription create sotto profilo default per la chat Telegram non vengono consegnate (warning notifier: route pinna la chat a pulito). Backup *.bak-chatunica2-2026-12-20.\n2026-12-20 21:00: pulito needed Telegram pairing (allowlist is per profile); approved Francesco 217950359 with `hermes -p pulito pairing approve telegram <code>` after his explicit ok. Another thread added a 'Chat unica (coordinatore)' section with kanban_create to pulito SOUL.md (pulito has no kanban toolset unless they added it).\n2026-12-20 21:20: pulito model now custom freellmapi 'auto:hermes' (named chain, see [[freellmapi]]), fallbacks antigravity hydrogen → auto; auxiliary.vision 'auto:hermes-vista'. Francesco wants everything via freellmapi with custom chains.\n\n**API server esposto (2026-12-22):** Francesco: \"Esponi la gateway Port di Hermes e crea un ctm\". In ~/.hermes/.env: API_SERVER_ENABLED=true, API_SERVER_KEY (64 hex, solo nel file), HOST 0.0.0.0 (serve: NPM in docker raggiunge l'host via 172.17.0.1), PORT 8642. Backup /DATA/AppData/hermes-backups/.env.pre-apiserver-*. CTM: voce `hermes` → localhost:8642, autostart on → https://hermes.cheic2.it (OpenAI-compatible, model id `hermes-agent`; /health pubblico 200, /v1/* 401 senza Bearer). Cloudflare Access NON attivo: nessun token API Cloudflare sul server, va creato da Francesco in Zero Trust (app hermes.cheic2.it, policy email + Service Auth con service token per i client API). Rollback: togliere le 4 righe API_SERVER_* + restart gateway, delete hermes in CTM. Restart gateway: rifiuta se gira un cron (aspettare), avvio ~3 min.\n\n**2026-12-23 router unico freellmapi (Francesco: \"freellmapi principale di hermes, router per tutto\"):** default, pulito e worker ora tutti `model: custom auto:hermes` (freellmapi) con unica riserva `auto` (freellmapi); tolto antigravity-oauth dai fallback. Il default aveva `auto:test` e api_key sbagliata (era l'URL). Backup config.yaml.pre-router-1223*. Gateway da riavviare per applicare. freellmapi era spento dalle 04:04 UTC del 23/12 (SIGTERM, unless-stopped → resta giù): se Hermes non risponde controllare prima `docker ps -a | grep freellmapi`.",
+   "createdAt": "2026-12-23T14:45:08.001Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md"
+   ],
+   "id": "mem_my08vchb_d1e20c746d07",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-23T14:45:08.001Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_mxydcuse_458b72a58450",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_mxydcuse_458b72a58450"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\nto h",
+   "type": "preference",
+   "updatedAt": "2026-12-23T14:45:08.001Z",
+   "version": 5
   }
  ],
  "observations": {
