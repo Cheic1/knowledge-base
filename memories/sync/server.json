@@ -71279,7 +71279,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/freellmapi.md"
    ],
    "id": "mem_my0dp57z_c066fba654a3",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-23T17:00:17.144Z",
@@ -85045,6 +85045,63 @@
    "type": "preference",
    "updatedAt": "2026-12-23T17:05:59.861Z",
    "version": 7
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/freellmapi.md]\n/DATA/AppData/freellmapi (compose + .env with ENCRYPTION_KEY). DB /app/server/data/freeapi.db (better-sqlite3 in /app/node_modules; table api_keys, keys encrypted). Many providers are built in (dist/providers/*.js, e.g. sail.js); any OpenAI-compatible one can be added as platform 'custom' with base URL. Keys as of 2026-12-18: aihorde, aisense, custom, google, halx, keenable, kilo, mistral, nvidia, openrouter, orcarouter, ovh, parallel, unorouter.\n\nEarlier note: Sail Research (from r/FreeAICredits post: $5/month free, card required) is built in but needs Francesco to sign up at app.sailresearch.com and give/insert the API key. Free-provider posts are read via [[agent-reach]] arctic-shift helper.\n\n2026-12-18 update: Francesco added the Sail key (platform 'sail', id 17, healthy). But install uses the free 'monthly' catalog (settings catalog_applied_tier), which has NO sail models (premium only), so the router can't use it. Sail supports OpenAI chat/completions at https://api.sailresearch.com/v1 (12 models: Kimi K3/K3.1-Pro, GLM-5.3(+Flash), DeepSeek V4/V4.1 Flash, Gemma-4-31B, Qwen3.6-35B-A3B, Inkling-2-Mini, Ergo). Fix: add as Custom endpoint in dashboard (asked Francesco). Dashboard API needs a session (requireAuth); auto-mode blocks minting a session in the DB, so dashboard changes must be done by Francesco or with his credentials.\n\n2026-12-19: Francesco added Sail as Custom endpoint (api_keys id 18, base https://api.sailresearch.com/v1, 12 models incl. DeepSeek V4/V4.1 Flash, Kimi K3, GLM-5.3); requests through it succeed (~16 s). The old platform 'sail' key id 17 is invalid (401) and disabled. Router strategy 'smartest' (lower intelligence_rank = preferred) mostly picks nvidia poolside/laguna-xs-2.1 (ok, 1-26 s). The hang that blocked Jarvis was nvidia z-ai/glm-5.3-flash (rank 23): 66 timeouts at 180 s + 37 client aborts, no success since 2026-12-18 12:51. Disabled it directly in DB (models id 1586 enabled=0); re-enable with the same UPDATE set enabled=1 if NVIDIA recovers. The router caches models in memory: after a DB change, `docker restart freellmapi` (done 15:4x UTC; one more glm timeout happened at 15:35 before the restart).\n\n2026-12-19 later: Google models in freellmapi have rpd_limit 20 per key (gemini-3-flash-preview exhausted after one Hermes task). High-volume free options: kilo-auto/free (200/hr), nvidia (40 RPM, but nemotron-ultra 503/429 often). Model quotas readable from DB table models (rpm_limit, rpd_limit, intelligence_rank) via `docker exec freellmapi node -e` with better-sqlite3 readonly. Hermes routing: see [[hermes-agent]].\n\n2026-12-20 21:20: freellmapi supports named chains: model string `auto:<profile name>` uses table profiles/profile_models (routing_strategy 'priority' = order). Created profile \"hermes\" (id 3, priority, auto_include_new_models 0) with model ids [1786 OR glm-5.3:free, 1243 unorouter glm-5.3:free, 836 gemini-3-flash-preview, 1258 gemini-3.8-flash, 829 kilo nemotron-ultra:free, 784 ovh Qwen3.5-397B, 1305 ovh Qwen3.8-27B, 993 gemini-3.6-flash, 830 kilo-auto, 1789 nemotron-super-vl:free, 1766 Sail DeepSeek V4.1 Flash, 1769 Sail GLM-5.3] and \"hermes-vista\" (id 4: 836, 1258, 993, 830) for vision. Active default profile stays id 1. DB backup /app/server/data/freeapi.db.bak-pre-hermes-profile-20261220. Francesco can reorder from dashboard.",
+   "createdAt": "2026-12-23T19:00:10.891Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/freellmapi.md"
+   ],
+   "id": "mem_my0hzc9f_f6782d4a76b4",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-23T19:00:10.891Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_my0dp57z_c066fba654a3",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_my0dp57z_c066fba654a3"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/freellmapi.md]\n/DATA/",
+   "type": "preference",
+   "updatedAt": "2026-12-23T19:00:10.891Z",
+   "version": 8
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/freellmapi.md]\n2026-12-23: gratuiti verificati via API: OpenRouter `z-ai/glm-5.3:free` (+ ~z-ai/glm-latest:free, nemotron, intellect-4) ma NESSUN DeepSeek V4.1 free; OpenCode Zen (https://opencode.ai/zen/v1/models) `deepseek-v4.1-flash-free`, `big-pickle`, `mimo-v2.6-flash-free` (+ nemotron, iceman, hy4-flash-free), GLM 5.3 solo a pagamento. Catalogo freellmapi ora 925 modelli (qualcuno ha importato il catalogo OpenRouter completo, anche a pagamento, ed esiste profilo auto:test e key 20 custom opencode.ai/inference/openai/v1). Sotto carico IO (copia Takeout) `docker exec` resta appeso per >15 min; /v1/models via HTTP risponde in ~50 s.\n2026-12-23 sera: profilo \"hermes\" (id 3) rifatto: 1786 OR glm-5.3:free, 1243 unorouter glm-5.3:free, 1793 OpenCode deepseek-v4.1-flash-free, 1787 OR glm-latest:free, 1878 OC mimo-v2.6-flash-free, 1798 OC big-pickle, 830 kilo-auto, 784/1305 ovh Qwen, 836/1258/993 gemini, 829 kilo nemotron-ultra, 1766/1769 Sail (pagamento, ultimi). Spenti i modelli non-free delle key 19 (OpenRouter custom, 443) e 20 (OpenCode custom, 94): lista id in /app/server/data/disabled-paid-20261223.json, backup DB freeapi.db.bak-pre-router-20261223. OpenCode free via API → 429 \"Free usage limit reached… subscribe to OpenCode Go\" (quasi inutilizzabile fuori dall'app). OR glm-5.3:free ~40% successo (429 upstream). Profilo 5 \"Test\" (auto_include, 1123 modelli) creato da altra sessione il 21/12. Container \"8364cbe80152_freellmapi\" in stato Created = residuo di un docker compose up interrotto, da rimuovere.",
+   "createdAt": "2026-12-23T19:00:12.680Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/freellmapi.md"
+   ],
+   "id": "mem_my0hzeyg_9c223180b24e",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-23T19:00:12.680Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/freellmapi.md]\n2026-1",
+   "type": "preference",
+   "updatedAt": "2026-12-23T19:00:12.680Z",
+   "version": 1
   }
  ],
  "observations": {
