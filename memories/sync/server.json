@@ -85145,7 +85145,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md"
    ],
    "id": "mem_my0iily0_58758a60f635",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-23T19:15:10.261Z",
@@ -85279,6 +85279,63 @@
    "type": "preference",
    "updatedAt": "2026-12-23T21:45:21.433Z",
    "version": 2
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\n**2026-12-23 router unico freellmapi (Francesco: \"freellmapi principale di hermes, router per tutto\"):** default, pulito e worker ora tutti `model: custom auto:hermes` (freellmapi) con unica riserva `auto` (freellmapi); tolto antigravity-oauth dai fallback. Il default aveva `auto:test` e api_key sbagliata (era l'URL). Backup config.yaml.pre-router-1223*. Gateway da riavviare per applicare. freellmapi era spento dalle 04:04 UTC del 23/12 (SIGTERM, unless-stopped → resta giù): se Hermes non risponde controllare prima `docker ps -a | grep freellmapi`.\n**2026-12-23 disco / pieno per colpa di Hermes:** il bot Telegram di Hermes è in un canale (-1003596236930, forse upload Teldrive) e il gateway scarica ogni documento in ~/.hermes/cache/documents PRIMA di rifiutarlo (\"Unauthorized user\" in gateway.log): 10.5k file/15 GB in un giorno, root a 0 MB. Channel post = non-gruppo → allowed_chats non lo filtra. Delete bloccato da auto-mode: sto spostando i file in /DATA/AppData/hermes-backups/telegram-docs-quarantena-20261223 (lista /DATA/AppData/arr/.claude-baddocs.txt); chiesto a Francesco ok per cancellarli e di togliere il bot dal canale. Svuotate cache npm/uv/pip (1.1 GB).\n2026-12-23 20:05: gateway riavviato, test API :8642 ok (model=auto:hermes, 6.7 s). Quarantena 15 GB cancellata il 23/12 su richiesta di Francesco. Bot ancora nel canale -1003596236930 → la cache documents si riempie ~1 GB/h finché non lo toglie.",
+   "createdAt": "2026-12-23T22:00:08.949Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md"
+   ],
+   "id": "mem_my0oes5n_584c8133e9db",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-23T22:00:08.949Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_my0iily0_58758a60f635",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_my0iily0_58758a60f635"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\n**20",
+   "type": "preference",
+   "updatedAt": "2026-12-23T22:00:08.949Z",
+   "version": 3
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/immich.md]\nG): non recuperabili da Drive.\n- 2026-12-23: 2° giro upload finito (20.611 file visti, 14.519 caricati, 20 errori = file vuoti/corrotti). Immich 18.731 foto + 1.203 video. Job ML in corso. Copia rclone 88% (pid 3004844). tmux 'immich-dopo-copia' rilancia carica-drive.sh automaticamente a fine copia.\n- 2026-12-23 15:00: disco / a 989M e /DATA/AppData al 96% (87G liberi). Disattivato tmux immich-dopo-copia: NON rilanciare carica-drive.sh senza ok di Francesco e spazio liberato. Immich ~229G = doppione dei file in google-takeout/drive.\n- 2026-12-23 22:00: su richiesta di Francesco tolti (ban in carica-drive.sh + 7.811 asset nel cestino, id in immich-prova/log/cestinate-2026-12-23.txt): Foto/fotoclau, Foto/Anna, bk anna/claudia/alex, FotoLaureaNaomiiii, FotoNaoLaurea, VideoCampi2026, CasaViaPisa. TelefonoEmma resta escluso (frase ambigua \"aggiungi anche telefono Emma\": chiesto conferma). Immich dopo: 11.361 foto + 775 video. Inviato elenco cartelle restanti con link Drive per la revisione di Francesco.\n- 2026-12-23 22:10: creati 61 album dalle cartelle Drive (nome = percorso con ' / ', ImmaginiFamiglia e Mega/Foto al 3° livello, saltate cartelle <3 file). Elenco id in immich-prova/log/album-creati-2026-12-23.json.",
+   "createdAt": "2026-12-23T22:00:10.564Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/immich.md"
+   ],
+   "id": "mem_my0oetce_81dca4d86dd0",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-23T22:00:10.564Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/immich.md]\nG): non re",
+   "type": "preference",
+   "updatedAt": "2026-12-23T22:00:10.564Z",
+   "version": 1
   }
  ],
  "observations": {
