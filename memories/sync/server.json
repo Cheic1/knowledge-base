@@ -43153,6 +43153,33 @@
    "type": "preference",
    "updatedAt": "2026-12-22T19:30:04.985Z",
    "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/immich.md]\nG): non recuperabili da Drive.\n- 2026-12-23: 2° giro upload finito (20.611 file visti, 14.519 caricati, 20 errori = file vuoti/corrotti). Immich 18.731 foto + 1.203 video. Job ML in corso. Copia rclone 88% (pid 3004844). tmux 'immich-dopo-copia' rilancia carica-drive.sh automaticamente a fine copia.",
+   "createdAt": "2026-12-23T13:00:06.050Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/immich.md"
+   ],
+   "id": "mem_my054azs_5484d0a65479",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-23T13:00:06.050Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/immich.md]\nG): non re",
+   "type": "preference",
+   "updatedAt": "2026-12-23T13:00:06.050Z",
+   "version": 1
   }
  ],
  "observations": {
