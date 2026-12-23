@@ -85322,7 +85322,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/immich.md"
    ],
    "id": "mem_my0oetce_81dca4d86dd0",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-23T22:00:10.564Z",
@@ -85336,6 +85336,36 @@
    "type": "preference",
    "updatedAt": "2026-12-23T22:00:10.564Z",
    "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/immich.md]\nG): non recuperabili da Drive.\n- 2026-12-23: 2° giro upload finito (20.611 file visti, 14.519 caricati, 20 errori = file vuoti/corrotti). Immich 18.731 foto + 1.203 video. Job ML in corso. Copia rclone 88% (pid 3004844). tmux 'immich-dopo-copia' rilancia carica-drive.sh automaticamente a fine copia.\n- 2026-12-23 15:00: disco / a 989M e /DATA/AppData al 96% (87G liberi). Disattivato tmux immich-dopo-copia: NON rilanciare carica-drive.sh senza ok di Francesco e spazio liberato. Immich ~229G = doppione dei file in google-takeout/drive.\n- 2026-12-23 22:00: su richiesta di Francesco tolti (ban in carica-drive.sh + 7.811 asset nel cestino, id in immich-prova/log/cestinate-2026-12-23.txt): Foto/fotoclau, Foto/Anna, bk anna/claudia/alex, FotoLaureaNaomiiii, FotoNaoLaurea, VideoCampi2026, CasaViaPisa. TelefonoEmma resta escluso (frase ambigua \"aggiungi anche telefono Emma\": chiesto conferma). Immich dopo: 11.361 foto + 775 video. Inviato elenco cartelle restanti con link Drive per la revisione di Francesco.\n- 2026-12-23 22:10: creati 61 album dalle cartelle Drive (nome = percorso con ' / ', ImmaginiFamiglia e Mega/Foto al 3° livello, saltate cartelle <3 file). Elenco id in immich-prova/log/album-creati-2026-12-23.json.\n- 2026-12-23 23:10: tolto anche Mega (ban '/Mega/', 1345 asset nel cestino, 11 album Mega cancellati).",
+   "createdAt": "2026-12-23T22:15:06.956Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/immich.md"
+   ],
+   "id": "mem_my0oy1er_f47be9d87347",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-23T22:15:06.956Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_my0oetce_81dca4d86dd0",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_my0oetce_81dca4d86dd0"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/immich.md]\nG): non re",
+   "type": "preference",
+   "updatedAt": "2026-12-23T22:15:06.956Z",
+   "version": 2
   }
  ],
  "observations": {
