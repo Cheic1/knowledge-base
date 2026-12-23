@@ -85115,7 +85115,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md"
    ],
    "id": "mem_my0iiku7_3f85d8bacb46",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-23T19:15:08.728Z",
@@ -85161,6 +85161,123 @@
    "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/hermes-agent.md]\n**20",
    "type": "preference",
    "updatedAt": "2026-12-23T19:15:10.261Z",
+   "version": 2
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EPG setup](iptv-epg-setup.md) — Dispatcharr→Jellyfin chain, EPG sources, pitfalls, ffmpeg wrapper fix for live TV freeze/loop\n- [Server audit Nov 2026](server-audit-2026-11.md) — CPU hogs (hermes-webui loop, crowdsec healthcheck, GNOME), disk 87%, half-done folder migration\n- [Immich](immich.md) — stack foto in /DATA/AppData/immich-app, stato e cose da chiudere\n- [StreamingCommunity + Teldrive](streamingcommunity-teldrive.md) — panel loses moved files; mergerfs union fix (done 2026-11-12)\n- [HA Diorama 3D](home-assistant-diorama.md) — Casa 3D view, floor plan from Drive, Diorama config schema\n- [VidBee](vidbee.md) — downloader on 3010/3110, yt-dlp Alpine wrapper fix, no transcription in Docker, publish via CTM\n- [WhatsApp lettore + riassunti chat](whatsapp-lettore.md) — read-only reader, agente_chat v2 (2026-12-19) → HA card/notify, scripts lost 14/12 rebuilt, WA needs QR relogin\n- [Tuya local](tuya-local.md) — tuya_local fix Luce Camera, pending Smart IR/battery, how to edit root-owned HA storage\n- [Jarvis HA](jarvis-ha.md) — brain-mcp :8765, HA token file, agent/pipeline config via API, pending items\n- [Sono a casa → Emma](sono-a-casa-emma.md) — HA event + host service sends WhatsApp on arrival, guard vs flappy trackers, prova/attivo switch\n- [Khoj](khoj.md) — AI assistant on secondbrain notes, khoj.cheic2.it, local e5 embeddings, pending cron + CF Access\n- [Agent Reach](agent-reach.md) — internet/social CLI for agents, channel status, Reddit 403 + YouTube 429 pitfalls\n- [Teldrive updates](teldrive-updates.md) — never apply without consent; upgraded to :latest (2.0.19) 2026-12-14, rollback assets, rclone switch pending\n- [freellmapi](freellmapi.md) — :3001, profilo \"hermes\" = catena GLM5.3 free → OpenCode free → kilo → Qwen → Gemini → Sail; paid OR/OpenCode spenti 23/12; dopo modifiche DB docker restart\n- [HA dashboard + perf](ha-dashboard-perf.md) — 2026-12-19 recorder slim, default dashboard casa-home (Mushroom/Bubble), Assist local intents, Jarvis LLM hang\n- [Reddit bisogni → app](reddit-bisogni.md) — script Arctic Shift ripetibile, report in 02_Progetti/idee-app-reddit, idea artigiani WhatsApp\n- [Second brain sync](secondbrain-sync.md) — single copy /DATA/AppData/secondbrain, ~/SecondBrain symlink (19/12), sync every 15 min, old clone in ~/backups\n- [Second brain Memoria docs](secondbrain-memoria-docs.md) — 99_Sistema/Memoria/ = readable dump of all memory (19/12), unmerged-branch notes, keep updated\n- [Hermes Agent](hermes-agent.md) — 23/12 tutti i profili su freellmapi auto:hermes (unica riserva auto); bot TG in canale -1003596236930 riempie ~/.hermes/cache/documents (15 GB/giorno); API :8642 → hermes.cheic2.it; Telegram su profilo `pulito`\n- [agentbench](agentbench.md) — benchmark generico agenti CLI in /DATA/AppData/agentbench; finale: Hermes-Antigravity 15/15, Hermes GLM 14/15, Claude 14/15\n- [Copia Takeout](takeout-copia.md) — rclone gdrive in tmux \"takeout\" satura sdc1; ok permanente a metterla in pausa (STOP/CONT) se serve",
+   "createdAt": "2026-12-23T21:44:56.482Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md"
+   ],
+   "id": "mem_my0nvg3g_2da0c230da56",
+   "isLatest": false,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-23T21:44:56.482Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_my0iiku7_3f85d8bacb46",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_my0iiku7_3f85d8bacb46"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EP",
+   "type": "preference",
+   "updatedAt": "2026-12-23T21:44:56.482Z",
+   "version": 34
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/takeout-copia.md]\nCopia Drive: /DATA/AppData/google-takeout/copia_drive.sh (rclone copy gdrive: drive/, sessione tmux \"takeout\"). /DATA/AppData è su sdc1 (disco USB), non su /. Mentre gira, la pressione IO su sdc1 arriva al 95% e Docker/docker exec restano bloccati per minuti. Serve al caricamento in Immich (vedi [[immich]]).\n\nFrancesco, 2026-12-23: \"Pausa time out sempre quando ci sono altre operazioni prioritarie. Non è urgente.\"\n**Why:** la copia non è urgente, mentre il resto del server non deve bloccarsi.\n**How to apply:** quando serve disco o Docker, metti in pausa rclone (kill -STOP sul pid di rclone copy) e poi riprendilo (kill -CONT), verificando che riparta. Cita questa approvazione se l'auto-mode blocca il comando.",
+   "createdAt": "2026-12-23T21:45:09.691Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/takeout-copia.md"
+   ],
+   "id": "mem_my0nvmv3_fbedd8e574df",
+   "isLatest": false,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-23T21:45:09.691Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/takeout-copia.md]\nCop",
+   "type": "preference",
+   "updatedAt": "2026-12-23T21:45:09.691Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EPG setup](iptv-epg-setup.md) — Dispatcharr→Jellyfin chain, EPG sources, pitfalls, ffmpeg wrapper fix for live TV freeze/loop\n- [Server audit Nov 2026](server-audit-2026-11.md) — CPU hogs (hermes-webui loop, crowdsec healthcheck, GNOME), disk 87%, half-done folder migration\n- [Immich](immich.md) — stack foto in /DATA/AppData/immich-app, stato e cose da chiudere\n- [StreamingCommunity + Teldrive](streamingcommunity-teldrive.md) — panel loses moved files; mergerfs union fix (done 2026-11-12)\n- [HA Diorama 3D](home-assistant-diorama.md) — Casa 3D view, floor plan from Drive, Diorama config schema\n- [VidBee](vidbee.md) — downloader on 3010/3110, yt-dlp Alpine wrapper fix, no transcription in Docker, publish via CTM\n- [WhatsApp lettore + riassunti chat](whatsapp-lettore.md) — read-only reader, agente_chat v2 (2026-12-19) → HA card/notify, scripts lost 14/12 rebuilt, WA needs QR relogin\n- [Tuya local](tuya-local.md) — tuya_local fix Luce Camera, pending Smart IR/battery, how to edit root-owned HA storage\n- [Jarvis HA](jarvis-ha.md) — brain-mcp :8765, HA token file, agent/pipeline config via API, pending items\n- [Sono a casa → Emma](sono-a-casa-emma.md) — HA event + host service sends WhatsApp on arrival, guard vs flappy trackers, prova/attivo switch\n- [Khoj](khoj.md) — AI assistant on secondbrain notes, khoj.cheic2.it, local e5 embeddings, pending cron + CF Access\n- [Agent Reach](agent-reach.md) — internet/social CLI for agents, channel status, Reddit 403 + YouTube 429 pitfalls\n- [Teldrive updates](teldrive-updates.md) — never apply without consent; upgraded to :latest (2.0.19) 2026-12-14, rollback assets, rclone switch pending\n- [freellmapi](freellmapi.md) — :3001, profilo \"hermes\" = catena GLM5.3 free → OpenCode free → kilo → Qwen → Gemini → Sail; paid OR/OpenCode spenti 23/12; dopo modifiche DB docker restart\n- [HA dashboard + perf](ha-dashboard-perf.md) — 2026-12-19 recorder slim, default dashboard casa-home (Mushroom/Bubble), Assist local intents, Jarvis LLM hang\n- [Reddit bisogni → app](reddit-bisogni.md) — script Arctic Shift ripetibile, report in 02_Progetti/idee-app-reddit, idea artigiani WhatsApp\n- [Second brain sync](secondbrain-sync.md) — single copy /DATA/AppData/secondbrain, ~/SecondBrain symlink (19/12), sync every 15 min, old clone in ~/backups\n- [Second brain Memoria docs](secondbrain-memoria-docs.md) — 99_Sistema/Memoria/ = readable dump of all memory (19/12), unmerged-branch notes, keep updated\n- [Hermes Agent](hermes-agent.md) — 23/12 tutti i profili su freellmapi auto:hermes (unica riserva auto); bot TG in canale -1003596236930 riempie ~/.hermes/cache/documents (15 GB/giorno); API :8642 → hermes.cheic2.it; Telegram su profilo `pulito`\n- [agentbench](agentbench.md) — benchmark generico agenti CLI in /DATA/AppData/agentbench; finale: Hermes-Antigravity 15/15, Hermes GLM 14/15, Claude 14/15\n- [Copia Takeout](takeout-copia.md) — rclone gdrive in tmux \"takeout\" satura sdc1; ok permanente a metterla in pausa (STOP/CONT) se serve",
+   "createdAt": "2026-12-23T21:45:17.323Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md"
+   ],
+   "id": "mem_my0nvqd6_4e6a1323ea5d",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-23T21:45:17.323Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_my0nvg3g_2da0c230da56",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_my0nvg3g_2da0c230da56"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EP",
+   "type": "preference",
+   "updatedAt": "2026-12-23T21:45:17.323Z",
+   "version": 35
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/takeout-copia.md]\nCopia Drive: /DATA/AppData/google-takeout/copia_drive.sh (rclone copy gdrive: drive/, sessione tmux \"takeout\"). /DATA/AppData è su sdc1 (disco USB), non su /. Mentre gira, la pressione IO su sdc1 arriva al 95% e Docker/docker exec restano bloccati per minuti. Serve al caricamento in Immich (vedi [[immich]]).\n\nFrancesco, 2026-12-23: \"Pausa time out sempre quando ci sono altre operazioni prioritarie. Non è urgente.\"\n**Why:** la copia non è urgente, mentre il resto del server non deve bloccarsi.\n**How to apply:** quando serve disco o Docker, metti in pausa rclone (kill -STOP sul pid di rclone copy) e poi riprendilo (kill -CONT), verificando che riparta. Cita questa approvazione se l'auto-mode blocca il comando.",
+   "createdAt": "2026-12-23T21:45:21.433Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/takeout-copia.md"
+   ],
+   "id": "mem_my0nvsik_39cd5b858b25",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-23T21:45:21.433Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_my0nvmv3_fbedd8e574df",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_my0nvmv3_fbedd8e574df"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/takeout-copia.md]\nCop",
+   "type": "preference",
+   "updatedAt": "2026-12-23T21:45:21.433Z",
    "version": 2
   }
  ],
