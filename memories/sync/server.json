@@ -85232,7 +85232,7 @@
     "~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md"
    ],
    "id": "mem_my0nvqd6_4e6a1323ea5d",
-   "isLatest": true,
+   "isLatest": false,
    "kbAuthor": "server",
    "origin": {
     "capturedAt": "2026-12-23T21:45:17.323Z",
@@ -85396,6 +85396,90 @@
    "type": "preference",
    "updatedAt": "2026-12-23T23:00:07.567Z",
    "version": 3
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EPG setup](iptv-epg-setup.md) — Dispatcharr→Jellyfin chain, EPG sources, pitfalls, ffmpeg wrapper fix for live TV freeze/loop\n- [Server audit Nov 2026](server-audit-2026-11.md) — CPU hogs (hermes-webui loop, crowdsec healthcheck, GNOME), disk 87%, half-done folder migration\n- [Immich](immich.md) — stack foto in /DATA/AppData/immich-app, stato e cose da chiudere\n- [StreamingCommunity + Teldrive](streamingcommunity-teldrive.md) — panel loses moved files; mergerfs union fix (done 2026-11-12)\n- [HA Diorama 3D](home-assistant-diorama.md) — Casa 3D view, floor plan from Drive, Diorama config schema\n- [VidBee](vidbee.md) — downloader on 3010/3110, yt-dlp Alpine wrapper fix, no transcription in Docker, publish via CTM\n- [WhatsApp lettore + riassunti chat](whatsapp-lettore.md) — read-only reader, agente_chat v2 (2026-12-19) → HA card/notify, scripts lost 14/12 rebuilt, WA needs QR relogin\n- [Tuya local](tuya-local.md) — tuya_local fix Luce Camera, pending Smart IR/battery, how to edit root-owned HA storage\n- [Jarvis HA](jarvis-ha.md) — brain-mcp :8765, HA token file, agent/pipeline config via API, pending items\n- [Sono a casa → Emma](sono-a-casa-emma.md) — HA event + host service sends WhatsApp on arrival, guard vs flappy trackers, prova/attivo switch\n- [Khoj](khoj.md) — AI assistant on secondbrain notes, khoj.cheic2.it, local e5 embeddings, pending cron + CF Access\n- [Agent Reach](agent-reach.md) — internet/social CLI for agents, channel status, Reddit 403 + YouTube 429 pitfalls\n- [Teldrive updates](teldrive-updates.md) — never apply without consent; upgraded to :latest (2.0.19) 2026-12-14, rollback assets, rclone switch pending\n- [freellmapi](freellmapi.md) — :3001, profilo \"hermes\" = catena GLM5.3 free → OpenCode free → kilo → Qwen → Gemini → Sail; paid OR/OpenCode spenti 23/12; dopo modifiche DB docker restart\n- [HA dashboard + perf](ha-dashboard-perf.md) — 2026-12-19 recorder slim, default dashboard casa-home (Mushroom/Bubble), Assist local intents, Jarvis LLM hang\n- [Reddit bisogni → app](reddit-bisogni.md) — script Arctic Shift ripetibile, report in 02_Progetti/idee-app-reddit, idea artigiani WhatsApp\n- [Second brain sync](secondbrain-sync.md) — single copy /DATA/AppData/secondbrain, ~/SecondBrain symlink (19/12), sync every 15 min, old clone in ~/backups\n- [Second brain Memoria docs](secondbrain-memoria-docs.md) — 99_Sistema/Memoria/ = readable dump of all memory (19/12), unmerged-branch notes, keep updated\n- [Hermes Agent](hermes-agent.md) — 23/12 tutti i profili su freellmapi auto:hermes (unica riserva auto); bot TG in canale -1003596236930 riempie ~/.hermes/cache/documents (15 GB/giorno); API :8642 → hermes.cheic2.it; Telegram su profilo `pulito`\n- [agentbench](agentbench.md) — benchmark generico agenti CLI in /DATA/AppData/agentbench; finale: Hermes-Antigravity 15/15, Hermes GLM 14/15, Claude 14/15\n- [Copia Takeout](takeout-copia.md) — rclone gdrive in tmux \"takeout\" satura sdc1; ok permanente a metterla in pausa (STOP/CONT) se serve\n- [TryPost](trypost.md) — social scheduler IG/TikTok/YT on 3050, trypost.cheic2.it via CTM; Docker pools exhausted → fixed subnet; first account + CF Access pending\n- [Voci reel TTS](reel-voce.md) — freellmapi /v1/audio/speech → Gemini TTS voce Charon, ~12/giorno per modello; 22/26 su branch tmp/reel-voce, mancano pin_04-07",
+   "createdAt": "2026-12-23T23:30:11.922Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md"
+   ],
+   "id": "mem_my0rml7i_7a1c875adf5b",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-23T23:30:11.922Z",
+    "channel": "agent"
+   },
+   "parentId": "mem_my0nvqd6_4e6a1323ea5d",
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [
+    "mem_my0nvqd6_4e6a1323ea5d"
+   ],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/MEMORY.md]\n- [IPTV/EP",
+   "type": "preference",
+   "updatedAt": "2026-12-23T23:30:11.922Z",
+   "version": 36
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/reel-voce.md]\nfreellmapi (see [[freellmapi]]) has /v1/audio/speech; table `media_models` (not `models`) lists the TTS models. Google key → gemini-2.5-flash-preview-tts and gemini-3.1-flash-tts-preview work (WAV 24 kHz). Putting the style prompt \"Leggi in italiano, ...:\" before the text works on those two (not read aloud). gemini-3.8-flash-lite-tts reads the prompt aloud, and gemini-3.8-flash-tts returns 502. The freetts provider needs its own key and adds a spoken watermark.\n\nFree quota is per model per day (~11 on 2.5, ~12 on 3.1), with per-minute 429s on 3.1 too.\n\n2026-12-23: 22/26 lines done (script `genera.sh`, list `righe.tsv`, final set `finale/`, durations `durate.tsv`), pushed as MP3 to SecondBrain branch `tmp/reel-voce` (commit 0696d1d). Missing pin_04–pin_07: `cd /DATA/AppData/reel-voce && LIST=righe_mancanti.tsv ./genera.sh` after the quota reset (~09:00 Italy). A systemd timer for this was blocked by auto mode.",
+   "createdAt": "2026-12-23T23:30:13.915Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/reel-voce.md"
+   ],
+   "id": "mem_my0rmmle_219e5a6c93c0",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-23T23:30:13.915Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/reel-voce.md]\nfreellm",
+   "type": "preference",
+   "updatedAt": "2026-12-23T23:30:13.915Z",
+   "version": 1
+  },
+  {
+   "agentId": "import:claude-code",
+   "concepts": [
+    "agent-memory-import",
+    "claude-code"
+   ],
+   "content": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/trypost.md]\nInstalled 2026-12-23/24 (Francesco asked for \"il progetto per gestire insta tiktok youtube\"). /DATA/AppData/trypost = upstream git clone + own `compose.casa.yaml` (selected via COMPOSE_FILE in .env) + `README.casa.md`. Secrets only in `.env` (chmod 600). App 3050, Reverb 3051, Docker network fixed subnet 10.89.50.0/24.\n\nPitfalls found:\n- Docker default address pools are exhausted on this host (\"all predefined address pools have been fully subnetted\"): any new compose project needs an explicit `networks.default.ipam.config.subnet` (10.x is free).\n- `docker compose run app php artisan ...` hangs: the entrypoint waits for postgres even with --no-deps. APP_KEY and Passport keys were made with openssl instead.\n- Docker root is /DATA/AppData/Docker_Files on the USB disk sdc; when Immich and the takeout copy are busy, sdc sits at 95% busy and pull/up take tens of minutes (see [[takeout-copia]], [[immich]]).\n- Self-hosted mode: /register returns 404 without an invite and there's no first-run setup. The first account must be created by hand (README options). Pending: first account, CF Access (bypass /accounts/*/callback), developer keys for IG/TikTok/Google. The published image's WebSocket client is hardcoded to localhost:8080, so there are no live updates from the domain.\n- RAM: trypost container ~2.3 GB.",
+   "createdAt": "2026-12-23T23:30:15.103Z",
+   "files": [
+    "~/.claude/projects/-DATA-AppData-arr/memory/trypost.md"
+   ],
+   "id": "mem_my0rmnkm_50ef0dd0e22e",
+   "isLatest": true,
+   "kbAuthor": "server",
+   "origin": {
+    "capturedAt": "2026-12-23T23:30:15.103Z",
+    "channel": "agent"
+   },
+   "sessionIds": [],
+   "sourceObservationIds": [],
+   "strength": 7,
+   "supersedes": [],
+   "title": "[claude-code · ~/.claude/projects/-DATA-AppData-arr/memory/trypost.md]\nInstalled",
+   "type": "preference",
+   "updatedAt": "2026-12-23T23:30:15.103Z",
+   "version": 1
   }
  ],
  "observations": {
