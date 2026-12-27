@@ -9,6 +9,8 @@
 // rimandato (stato in ~/.agentmemory/imported-agent-memories.json); un blocco
 // modificato viene risalvato e agentmemory lo marca come nuova versione della
 // memoria precedente (supersession per similarita').
+// Lo stato si scrive dopo OGNI blocco: un giro interrotto (kb-auto-sync lo ferma dopo
+// 10 minuti) riprende da dove era arrivato invece di risalvare tutto da capo.
 //
 // Blocchi che sembrano contenere segreti (API key, token, chiavi private)
 // vengono SALTATI: le memorie finiscono nel repo git.
@@ -28,6 +30,8 @@ import path from 'node:path';
 
 const HOME = os.homedir();
 const STATE_FILE = path.join(HOME, '.agentmemory', 'imported-agent-memories.json');
+const LOCK_FILE = `${STATE_FILE}.lock`;
+const LOCK_STALE_MS = 5 * 60 * 1000; // il lock si rinnova ad ogni blocco (una richiesta dura al massimo 60 s)
 const MAX_CHUNK = 4000;
 
 // File globali per agente (percorsi relativi alla home). '*' = tutti i file della cartella.
@@ -174,10 +178,50 @@ async function remember(body) {
   return res.json();
 }
 
+// Scrittura atomica: con il disco pieno resta il registro precedente, non un file vuoto.
+// Se fallisce ci si ferma: senza registro ogni giro risalverebbe gli stessi blocchi.
+function saveState(state) {
+  try {
+    fs.mkdirSync(path.dirname(STATE_FILE), { recursive: true });
+    fs.writeFileSync(`${STATE_FILE}.tmp`, JSON.stringify(state, null, 1));
+    fs.renameSync(`${STATE_FILE}.tmp`, STATE_FILE);
+  } catch (e) {
+    log(`ERRORE: registro non scrivibile (${e.code || e.message}), mi fermo`);
+    process.exit(1);
+  }
+}
+
+// Un solo giro alla volta: cron e hook di Claude Code possono partire insieme.
+// Un lock vuoto, di un processo morto o non rinnovato da tempo non vale.
+function takeLock() {
+  fs.mkdirSync(path.dirname(LOCK_FILE), { recursive: true });
+  for (let i = 0; i < 2; i++) {
+    try {
+      fs.writeFileSync(LOCK_FILE, String(process.pid), { flag: 'wx' });
+      process.on('exit', () => { try { fs.unlinkSync(LOCK_FILE); } catch { /* gia' tolto */ } });
+      return true;
+    } catch (e) {
+      if (e.code !== 'EEXIST') { log(`ERRORE: lock non scrivibile (${e.code})`); process.exit(1); }
+    }
+    let alive = false;
+    try {
+      const pid = Number(fs.readFileSync(LOCK_FILE, 'utf8'));
+      if (pid > 0 && Date.now() - fs.statSync(LOCK_FILE).mtimeMs < LOCK_STALE_MS) { process.kill(pid, 0); alive = true; }
+    } catch { /* processo morto o lock appena tolto */ }
+    if (alive) return false;
+    try { fs.unlinkSync(LOCK_FILE); } catch { /* gia' tolto */ }
+  }
+  return false;
+}
+
+const renewLock = () => { try { fs.utimesSync(LOCK_FILE, new Date(), new Date()); } catch { /* non blocca il giro */ } };
+
 async function main() {
   const a = parseArgs(process.argv.slice(2));
+  if (!a.dryRun && !takeLock()) { log("un altro import e' gia' in corso: salto questo giro"); return; }
   let state = {};
   try { state = JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')); } catch { /* primo giro */ }
+  if (!a.dryRun) saveState(state); // prova subito che il registro sia scrivibile
 
   const seen = new Set();
   const sources = [...collectGlobal(), ...a.roots.flatMap((r) => collectProjects(r, a.depth))]
@@ -202,6 +246,7 @@ async function main() {
       }
       const content = `[${src.agent}${src.project ? ` · ${src.project}` : ''} · ${rel}]\n${c}`;
       if (a.dryRun) { fileSaved++; continue; }
+      renewLock();
       try {
         await remember({
           content,
@@ -212,6 +257,7 @@ async function main() {
           agentId: `import:${src.agent}`,
         });
         state[key] = hash;
+        saveState(state);
         fileSaved++;
       } catch (e) {
         stats.errors++;
@@ -223,10 +269,6 @@ async function main() {
     if (fileSaved) log(`${a.dryRun ? 'da importare' : 'importato'}: ${rel} [${src.agent}] ${fileSaved}/${chunks.length} blocchi`);
   }
 
-  if (!a.dryRun) {
-    fs.mkdirSync(path.dirname(STATE_FILE), { recursive: true });
-    fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 1));
-  }
   log(`fatto: ${stats.saved} blocchi ${a.dryRun ? 'da importare' : 'importati'}, ${stats.unchanged} invariati, `
     + `${stats.secrets} saltati per segreti, ${stats.errors} errori`);
   if (stats.saved && !a.dryRun) log('ora lancia node scripts/memory-sync.mjs per portarli sugli altri PC');
