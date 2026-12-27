@@ -193,13 +193,41 @@ function newer(remote, local) {
   return ts(remote) > ts(local);
 }
 
+// Toglie da `picked` le memorie con id nuovo ma identiche (testo, progetto, tipo, agente)
+// a una gia' presente qui o gia' scelta: lo stesso testo puo' nascere con id diversi su
+// piu' PC, e senza questo filtro i doppioni ripuliti qui tornerebbero dagli altri.
+// Se quella locale e' superata e quella in arrivo e' attuale, si importa.
+const sameMemory = (m) => JSON.stringify([m.content ?? '', m.project ?? '', m.type ?? '', m.agentId ?? '']);
+
+function dropDuplicates(picked, localList) {
+  const ids = new Set(localList.map((m) => String(m.id)));
+  const known = new Map(); // memoria -> c'e' una copia attuale
+  const add = (m) => known.set(sameMemory(m), known.get(sameMemory(m)) || m.isLatest !== false);
+  localList.forEach(add);
+  const out = [];
+  // prima le attuali, cosi' di piu' copie resta quella
+  for (const m of [...picked].sort((x, y) => (x.isLatest === false) - (y.isLatest === false))) {
+    const current = known.get(sameMemory(m));
+    if (!ids.has(String(m.id)) && current !== undefined && (current || m.isLatest === false)) continue;
+    out.push(m);
+    add(m);
+  }
+  return out;
+}
+
 // Record di `remote` mancanti o piu' recenti rispetto a `local`
 function delta(remote, local) {
   const out = {};
   let count = 0;
+  let duplicates = 0;
   for (const [name, key] of Object.entries(KEYED)) {
     const loc = new Map((local[name] || []).map((x) => [String(x[key]), x]));
-    const picked = (remote[name] || []).filter((x) => newer(x, loc.get(String(x[key]))));
+    let picked = (remote[name] || []).filter((x) => newer(x, loc.get(String(x[key]))));
+    if (name === 'memories') {
+      const kept = dropDuplicates(picked, local.memories || []);
+      duplicates = picked.length - kept.length;
+      picked = kept;
+    }
     if (picked.length) { out[name] = picked; count += picked.length; }
   }
   out.observations = {};
@@ -209,7 +237,7 @@ function delta(remote, local) {
     if (picked.length) { out.observations[sid] = picked; count += picked.length; }
   }
   for (const name of REQUIRED) out[name] ??= [];
-  return { payload: out, count };
+  return { payload: out, count, duplicates };
 }
 
 // ---------------------------------------------------------------- passi ---
@@ -227,7 +255,8 @@ async function stepImport(ctx, dryRun) {
       log(`salto ${f}: versione ${remote.version} != locale ${local.version}`);
       continue;
     }
-    const { payload, count } = delta(remote, local);
+    const { payload, count, duplicates } = delta(remote, local);
+    if (duplicates) log(`${other}: ${duplicates} doppioni saltati`);
     if (!count) { log(`${other}: niente di nuovo`); continue; }
     log(`${other}: ${count} record nuovi o aggiornati`);
     if (dryRun) continue;
@@ -320,9 +349,11 @@ function lock() {
     fs.writeSync(fd, String(process.pid));
     fs.closeSync(fd);
   } catch {
+    // lock vuoto: appena creato da un'altra sync, oppure rimasto cosi' per il disco pieno
+    // (Number('') e' 0, e kill(0, 0) riesce sempre)
     const pid = Number(fs.readFileSync(file, 'utf8'));
-    let alive = false;
-    try { process.kill(pid, 0); alive = pid !== process.pid; } catch { /* morto */ }
+    let alive = !pid && Date.now() - fs.statSync(file).mtimeMs < 10000;
+    if (pid > 0) try { process.kill(pid, 0); alive = pid !== process.pid; } catch { /* morto */ }
     if (alive) die(`un altro memory-sync e' gia' in corso (pid ${pid})`);
     fs.writeFileSync(file, String(process.pid));
   }

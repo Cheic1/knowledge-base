@@ -76,3 +76,40 @@ test('memory-sync: migra i vecchi file di main su kb-data e scambia le memorie t
     assert.equal(git(r.origin, 'rev-list', '--count', 'kb-data'), '4');
   } finally { amA.srv.close(); amB.srv.close(); }
 });
+
+test('memory-sync: non reimporta memorie con testo gia presente, ma prende quelle nuove', async () => {
+  const files = repoFiles();
+  const mem = (id, content, extra = {}) => ({ id, content, type: 'fact', project: 'p', updatedAt: '2026-01-01T00:00:00Z', ...extra });
+  files['memories/sync/altro-pc.json'] = JSON.stringify({ version: '0.9.29', sessions: [], summaries: [], observations: {},
+    memories: [
+      mem('r1', 'uguale'), mem('r2', 'uguale', { isLatest: false }),       // gia' qui con un altro id
+      mem('r3', 'nuova', { isLatest: false }), mem('r4', 'nuova'),         // doppione nel file: resta l'attuale
+      mem('r5', 'uguale', { project: 'q' }),                               // stesso testo, altro progetto
+      mem('r6', 'tornata attuale'),                                        // qui c'e' solo superata
+      mem('l1', 'uguale', { updatedAt: '2026-05-01T00:00:00Z' }),          // stesso id, piu' recente
+    ] });
+  const r = makeRemote(files);
+  const a = clone(r.origin, path.join(r.root, 'a'));
+  const am = await fakeAgentmemory([mem('l1', 'uguale'), mem('l2', 'tornata attuale', { isLatest: false })]);
+  try {
+    const s = await sync(a, tmpdir('kb-home-'), am, 'pc-a');
+    assert.equal(s.code, 0, s.out);
+    assert.deepEqual(am.imports.flatMap((d) => d.memories.map((m) => m.id)).sort(), ['l1', 'r4', 'r5', 'r6']);
+    assert.match(s.out, /altro-pc: 3 doppioni saltati/);
+  } finally { am.srv.close(); }
+});
+
+test('memory-sync: un lock vuoto e vecchio (disco pieno) non ferma la sync', async () => {
+  const r = makeRemote(repoFiles());
+  const a = clone(r.origin, path.join(r.root, 'a'));
+  const lock = path.join(a, '.memory-sync.lock');
+  write(lock, '');
+  const old = new Date(Date.now() - 60000);
+  fs.utimesSync(lock, old, old);
+  const am = await fakeAgentmemory([]);
+  try {
+    const s = await sync(a, tmpdir('kb-home-'), am, 'pc-a');
+    assert.equal(s.code, 0, s.out);
+    assert.ok(!fs.existsSync(lock));
+  } finally { am.srv.close(); }
+});
